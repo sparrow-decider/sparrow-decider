@@ -1,17 +1,70 @@
 Sparrow Decider
 Copyright 2026 Vivek Raja P S. Code licensed under Apache-2.0 (see LICENSE).
 
-Some Sparrow Decider model weights are fine-tuned from third-party weights released under the MIT licence:
+Independent project. Not affiliated with Google, AWS or the Strands team.
 
-- sparrow-micro, sparrow-nano: potion-base-8M / Model2Vec (MinishLab), Copyright (c) 2024 Thomas van Dongen. https://github.com/MinishLab/model2vec
-- sparrow-tiny, sparrow-small: Ettin encoders, Copyright (c) 2025 Johns Hopkins University Center for Language and Speech Processing. https://huggingface.co/jhu-clsp
 
-Their MIT notices apply to the corresponding weights.
+In the Python package and in this repository
+--------------------------------------------
 
-Unofficial community project. Not an AWS or Strands product.
+Some Sparrow Decider model weights are fine-tuned from third-party weights released under the MIT licence.
+The Python package holds two of them, sparrow-nano-general and sparrow-nano-robot.
 
-bench/massive/*.jsonl are derived from Amazon MASSIVE 1.1 (en-US test split), Copyright Amazon.com,
-Inc. or its affiliates, licensed CC BY 4.0. https://github.com/alexa/massive
+- sparrow-nano, sparrow-micro: potion-base-8M / Model2Vec (MinishLab), Copyright (c) 2024 Thomas van Dongen.
+  https://github.com/MinishLab/model2vec
+- sparrow-tiny, sparrow-small: Ettin encoders, Copyright (c) 2025 Johns Hopkins University Center for Language
+  and Speech Processing. https://huggingface.co/jhu-clsp
 
-c/sparrow/port/esp32s3/esp_nn_dot_s8_esp32s3.S is from ESP-NN (https://github.com/espressif/esp-nn),
-Copyright Espressif Systems (Shanghai) CO LTD, licensed Apache-2.0.
+The full MIT text is at the end of this file. It applies to the weights and files named above and below as MIT.
+The text for potion-base-8M is also in LICENSES/LICENSE-potion-base-8M.txt.
+
+Question format, prompt layout and answer shapes follow Strands Decider, licensed Apache-2.0.
+https://github.com/strands-labs/strands-decider
+The teacher of the text models was the author's own unofficial fine-tune of a 4B model, made with that
+project. It is not one of that project's releases. sparrow-pico-rover was taught by the public Strands
+Decider 2B.
+
+
+In this repository only, not in the Python package
+--------------------------------------------------
+
+- examples/support-desk/online-store.sparrow is sparrow-nano-general tuned on extra-messages.csv, described
+  below, and on 1,000 messages from the
+  Action-Based Conversations Dataset (ABCD v1.1), MIT, Copyright (c) 2021 ASAPP Research.
+  https://github.com/asappresearch/abcd
+  The ABCD messages themselves are not included. The licence is also in
+  examples/support-desk/evaluation/ABCD-LICENSE.txt.
+- examples/support-desk/extra-messages.csv and evaluation/extra-dev.csv were written for this project with the
+  help of an AI assistant, and evaluation/new-topics-test.csv by an AI agent. They hold no customer messages and
+  none from ABCD. Apache-2.0. See examples/support-desk/extra-messages-LICENSE.txt.
+- site/www/assets/demo/*.bin are the two nano models in another format. The MIT notice above applies.
+- bench/massive/*.jsonl, and the counts in bench/results/massive-*.json, are derived from Amazon MASSIVE 1.1
+  (en-US), Copyright Amazon.com, Inc. or its affiliates, licensed CC BY 4.0. The rows were changed into
+  multiple-choice questions. https://github.com/alexa/massive
+- c/sparrow/port/esp32s3/esp_nn_dot_s8_esp32s3.S is from ESP-NN (https://github.com/espressif/esp-nn),
+  Copyright Espressif Systems (Shanghai) CO LTD, licensed Apache-2.0.
+- site/www/assets/fonts/ holds Inter, JetBrains Mono and Sora, each under the SIL Open Font License 1.1. The
+  licences are in that folder.
+- CODE_OF_CONDUCT.md is adapted from the Contributor Covenant, CC BY 4.0.
+
+
+MIT License
+-----------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

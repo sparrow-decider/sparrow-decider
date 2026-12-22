@@ -1,0 +1,242 @@
+{
+ "model": "sparrow-nano-robot-v1.2",
+ "bench": "unsure",
+ "note": "right / answered / n per minimum probability",
+ "results": {
+  "robotbench_v0/choice": {
+   "default": {
+    "right": 23,
+    "answered": 28,
+    "n": 35
+   },
+   "0.0": {
+    "right": 24,
+    "answered": 35,
+    "n": 35
+   },
+   "0.3": {
+    "right": 24,
+    "answered": 35,
+    "n": 35
+   },
+   "0.4": {
+    "right": 23,
+    "answered": 30,
+    "n": 35
+   },
+   "0.5": {
+    "right": 23,
+    "answered": 29,
+    "n": 35
+   },
+   "0.6": {
+    "right": 20,
+    "answered": 24,
+    "n": 35
+   },
+   "0.7": {
+    "right": 20,
+    "answered": 21,
+    "n": 35
+   },
+   "0.8": {
+    "right": 16,
+    "answered": 17,
+    "n": 35
+   },
+   "0.9": {
+    "right": 12,
+    "answered": 13,
+    "n": 35
+   }
+  },
+  "robotbench_v0/noul": {
+   "default": {
+    "right": 9,
+    "answered": 11,
+    "n": 12
+   },
+   "0.0": {
+    "right": 10,
+    "answered": 12,
+    "n": 12
+   },
+   "0.3": {
+    "right": 10,
+    "answered": 12,
+    "n": 12
+   },
+   "0.4": {
+    "right": 10,
+    "answered": 12,
+    "n": 12
+   },
+   "0.5": {
+    "right": 10,
+    "answered": 12,
+    "n": 12
+   },
+   "0.6": {
+    "right": 10,
+    "answered": 12,
+    "n": 12
+   },
+   "0.7": {
+    "right": 9,
+    "answered": 11,
+    "n": 12
+   },
+   "0.8": {
+    "right": 8,
+    "answered": 10,
+    "n": 12
+   },
+   "0.9": {
+    "right": 7,
+    "answered": 9,
+    "n": 12
+   }
+  },
+  "robotbench_v0/score": {
+   "default": {
+    "right": 2,
+    "answered": 8,
+    "n": 8
+   },
+   "0.0": {
+    "right": 2,
+    "answered": 8,
+    "n": 8
+   },
+   "0.3": {
+    "right": 2,
+    "answered": 8,
+    "n": 8
+   },
+   "0.4": {
+    "right": 2,
+    "answered": 8,
+    "n": 8
+   },
+   "0.5": {
+    "right": 2,
+    "answered": 8,
+    "n": 8
+   },
+   "0.6": {
+    "right": 2,
+    "answered": 7,
+    "n": 8
+   },
+   "0.7": {
+    "right": 2,
+    "answered": 7,
+    "n": 8
+   },
+   "0.8": {
+    "right": 2,
+    "answered": 5,
+    "n": 8
+   },
+   "0.9": {
+    "right": 2,
+    "answered": 5,
+    "n": 8
+   }
+  },
+  "massive_domain/choice": {
+   "default": {
+    "right": 208,
+    "answered": 263,
+    "n": 600
+   },
+   "0.0": {
+    "right": 311,
+    "answered": 600,
+    "n": 600
+   },
+   "0.3": {
+    "right": 245,
+    "answered": 360,
+    "n": 600
+   },
+   "0.4": {
+    "right": 213,
+    "answered": 274,
+    "n": 600
+   },
+   "0.5": {
+    "right": 190,
+    "answered": 234,
+    "n": 600
+   },
+   "0.6": {
+    "right": 164,
+    "answered": 194,
+    "n": 600
+   },
+   "0.7": {
+    "right": 144,
+    "answered": 162,
+    "n": 600
+   },
+   "0.8": {
+    "right": 118,
+    "answered": 128,
+    "n": 600
+   },
+   "0.9": {
+    "right": 98,
+    "answered": 102,
+    "n": 600
+   }
+  },
+  "massive_intent/choice": {
+   "default": {
+    "right": 205,
+    "answered": 292,
+    "n": 544
+   },
+   "0.0": {
+    "right": 284,
+    "answered": 544,
+    "n": 544
+   },
+   "0.3": {
+    "right": 276,
+    "answered": 493,
+    "n": 544
+   },
+   "0.4": {
+    "right": 253,
+    "answered": 426,
+    "n": 544
+   },
+   "0.5": {
+    "right": 230,
+    "answered": 361,
+    "n": 544
+   },
+   "0.6": {
+    "right": 208,
+    "answered": 287,
+    "n": 544
+   },
+   "0.7": {
+    "right": 172,
+    "answered": 236,
+    "n": 544
+   },
+   "0.8": {
+    "right": 134,
+    "answered": 179,
+    "n": 544
+   },
+   "0.9": {
+    "right": 91,
+    "answered": 116,
+    "n": 544
+   }
+  }
+ }
+}

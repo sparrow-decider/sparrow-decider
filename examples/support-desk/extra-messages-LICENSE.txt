@@ -1,0 +1,9 @@
+extra-messages.csv, evaluation/extra-dev.csv
+  Written by the Sparrow Decider authors with the help of an AI assistant, 2026-12-23. No customer wrote them.
+
+evaluation/new-topics-test.csv
+  Written and labelled by a separate AI agent, 2026-12-23. It was given the team list and topic names only, not the model or
+  the training messages. No customer wrote them. It has been used once and is no longer a fresh test.
+
+Licence: Apache License 2.0, the same as the rest of this repository. See LICENSE in the top folder.
+These files hold no messages from ABCD. The ready-made model was tuned on ABCD too: see evaluation/ABCD-LICENSE.txt.

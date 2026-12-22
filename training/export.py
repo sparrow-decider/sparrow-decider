@@ -102,7 +102,7 @@ def main():
     cfg = {"name": a.name or os.path.basename(a.out).removesuffix(".sparrow"), "base": enc_name,
            "encoder": {"hidden": c.hidden_size, "layers": c.num_hidden_layers, "heads": c.num_attention_heads,
                        "window": c.local_attention, "theta": float(theta), "global_every": c.global_attn_every_n_layers},
-           "max_len": args["max_len"], "vocab": len(keep),
+           "max_len": args["max_len"], "vocab": len(keep), "branch": bool(args.get("branch")),
            "temperature_by_kind": json.loads(a.temps) if a.temps else {}}
     tk = {"pieces": [id2p[o] for o in keep], "merges": tj["model"]["merges"], "added": added}
     buf = io.BytesIO()

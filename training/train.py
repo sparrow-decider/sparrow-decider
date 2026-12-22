@@ -18,12 +18,14 @@ import torch.nn.functional as F
 from transformers import AutoTokenizer
 
 sys.path.insert(0, os.path.dirname(__file__))
+import data as _data  # noqa: E402
+from branch import roles_positions  # noqa: E402
 from data import encode, load_rows, set_prune, target  # noqa: E402
 from model import build_model  # noqa: E402
 
 
 def collate(tok, rows, max_len, rng, shuffle=True):
-    ids_l, sp_l, ans_l, tg_l, perm_l, w_l, qs_l = [], [], [], [], [], [], []
+    ids_l, sp_l, ans_l, tg_l, perm_l, w_l, qs_l, rp_l = [], [], [], [], [], [], [], []
     for r in rows:
         n = len(r["options"])
         perm = list(range(n))
@@ -35,6 +37,8 @@ def collate(tok, rows, max_len, rng, shuffle=True):
             ins = rng.choice(r["instruction_variants"])
         ids, sp, ans, qs = encode(tok, r["kind"], r["state"], ins, opts, max_len)
         qs_l.append(qs)
+        if _data.BRANCH:
+            rp_l.append(roles_positions(len(ids), sp))
         t = target(r)
         ids_l.append(ids); sp_l.append(sp); ans_l.append(ans)
         tg_l.append([t[i] for i in perm]); perm_l.append(perm); w_l.append(float(r.get("weight", 1.0)))
@@ -47,7 +51,15 @@ def collate(tok, rows, max_len, rng, shuffle=True):
         k = len(sp_l[b])
         sp[b, :k] = torch.tensor(sp_l[b]); om[b, :k] = True; tg[b, :k] = torch.tensor(tg_l[b])
         sp[b, k:] = torch.tensor([0, 1])
-    return dict(ids=ids, attn=attn, ospans=sp, omask=om, ans=torch.tensor(ans_l), qs=torch.tensor(qs_l)), tg, torch.tensor(w_l), perm_l
+    x = dict(ids=ids, attn=attn, ospans=sp, omask=om, ans=torch.tensor(ans_l), qs=torch.tensor(qs_l))
+    if _data.BRANCH:
+        roles = torch.full((B, T), -1, dtype=torch.long)       # P everywhere = plain attention
+        pos = torch.arange(T).repeat(B, 1)
+        for b, rp in enumerate(rp_l):
+            if rp is not None:
+                roles[b, :len(rp[0])] = torch.tensor(rp[0]); pos[b, :len(rp[1])] = torch.tensor(rp[1])
+        x["roles"], x["pos"] = roles, pos
+    return x, tg, torch.tensor(w_l), perm_l
 
 
 def batches(rows, tok_budget, tok_len):
@@ -82,7 +94,11 @@ def main():
     ap.add_argument("--arch", default="pointer", choices=["pointer", "static"])
     ap.add_argument("--keep", help="json list of kept token ids (pruned-vocab training)")
     ap.add_argument("--layers", default=None, help="keep only these encoder layers, e.g. 0,3,6")
+    ap.add_argument("--branch", action="store_true", help="options cannot attend to each other (training/branch.py)")
+    ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
+    _data.BRANCH = a.branch
+    torch.manual_seed(a.seed)
     os.makedirs(a.out, exist_ok=True)
     dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(a.encoder)
@@ -115,7 +131,7 @@ def main():
     bl = batches(rows, a.tok_budget, tl)
     total = int(len(bl) * a.epochs)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, s / max(1, total * 0.05)) * max(0.0, 0.5 * (1 + math.cos(math.pi * s / total))))
-    rng = random.Random(0)
+    rng = random.Random(a.seed)
     step, t0 = 0, time.time()
     print(f"rows {len(rows)} batches/epoch {len(bl)} steps {total} dev {dev}", flush=True)
     model.train()

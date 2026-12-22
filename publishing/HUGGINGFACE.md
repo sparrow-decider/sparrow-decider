@@ -57,20 +57,20 @@ Source files (sha256 verified by `upload.py` before upload):
 
 | File | Source |
 |---|---|
-| nano-general v1.1 `.sparrow` / `.spb`, nano-robot v1.2 `.sparrow` / `.spb`, `sparrow-pico-rover-v1.1.h` | `~/sparrow-decider-lab/release-assets-v0.2.0/` |
-| micro-general v1.1 `.sparrow` / `.spb`, tiny-general v1.0, small-general v1.0 | `~/sparrow-decider-lab/release-assets/` (identical to `release/`) |
+| nano-general v1.1 `.sparrow` / `.spb`, nano-robot v1.2 `.sparrow` / `.spb`, `sparrow-pico-rover-v1.1.h` | `$SPARROW_LAB/release-assets-v0.2.0/` |
+| micro-general v1.1 `.sparrow` / `.spb`, tiny-general v1.0, small-general v1.0 | `$SPARROW_LAB/release-assets/` (identical to `release/`) |
 | `rover.json` | `c/examples/specs/rover.json` |
 
 ## 2. One-time setup (owner)
 
 1. **(owner)** Sign up at https://huggingface.co/join with `vivek@sparrowdecider.com` (or add it
-   as a verified email on an existing account). The mailbox must work first (see `CHECKLIST.md`).
+   as a verified email on an existing account). The mailbox must work first.
 2. **(owner)** Create the org: https://huggingface.co/organizations/new -> name `sparrow-decider`,
    full name "Sparrow Decider", type "Community" (or "Non-profit"/"Company" as you prefer),
    homepage `https://sparrowdecider.com`, GitHub `sparrow-decider`. Upload the logo from
    `site/brand/previews/logo-mark-512-light.png`.
 3. **(owner)** In the org card (Settings -> Organization card) add one paragraph and the line
-   "Unofficial community project. Not an AWS or Strands product."
+   "Independent project. Not affiliated with Google, AWS or the Strands team."
    Add "Contact: vivek@sparrowdecider.com". Every model card already has a Contact section with
    this address.
 4. **(owner)** Create a **fine-grained** token at https://huggingface.co/settings/tokens with
@@ -112,7 +112,7 @@ Single repo: `--only sparrow-nano-robot`. Different file locations: `--lab-dir P
 
 ```bash
 ORG=sparrow-decider
-LAB=~/sparrow-decider-lab
+LAB=$SPARROW_LAB
 REPO=~/sparrow-decider
 
 # per repo; example: nano-robot
@@ -134,7 +134,7 @@ Collection:
 
 ```bash
 hf collections create "Sparrow Decider" --namespace $ORG --private \
-  --description "Decision models from 47 MB down to a few KB. Unofficial; not an AWS or Strands product."
+  --description "Decision models from 47 MB down to a few KB. Independent project; not affiliated with Google, AWS or the Strands team."
 # prints the slug, e.g. sparrow-decider/sparrow-decider-<id>
 SLUG=sparrow-decider/sparrow-decider-xxxxxxxx
 for r in sparrow-nano-general sparrow-nano-robot sparrow-micro-general sparrow-tiny-general sparrow-small-general sparrow-pico-rover; do
@@ -160,8 +160,8 @@ Order (the script adds them in this order, with a short note each):
 5. `sparrow-tiny-general`: 17.9 MB
 6. `sparrow-small-general`: 47 MB
 
-Description (max 150 chars): "Decision models from 47 MB down to a few KB. Unofficial; not an AWS
-or Strands product." (88 chars).
+Description (max 150 chars): "Decision models from 47 MB down to a few KB. Independent project; not affiliated
+with Google, AWS or the Strands team."
 
 ## 6. Releasing a new model version later
 

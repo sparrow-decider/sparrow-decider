@@ -3,7 +3,7 @@
 This folder deploys `site/www` as a private S3 bucket behind CloudFront (with Origin Access Control). It can also set up a custom domain: an ACM certificate, the apex and `www` records in Route 53, and a redirect from `www` to the apex.
 
 ```bash
-python3 site/www/_build/build.py                  # regenerate the pages from site/facts.json
+python3 site/www/_build/build.py --final          # regenerate the pages; without --final they carry a DRAFT bar
 cd site/infra && npm install
 npx cdk deploy --profile <aws-profile>            # CloudFront URL only
 npx cdk deploy --profile <aws-profile> -c domain=sparrowdecider.com -c zoneId=<Route 53 hosted zone id>

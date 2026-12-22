@@ -92,7 +92,7 @@ function handler(event) {
     });
 
     new s3deploy.BucketDeployment(this, "Deploy", {
-      sources: [s3deploy.Source.asset(path.join(__dirname, "..", "..", "www"), { exclude: ["_shots", "_shots/*", "_build", "_build/*"] })],
+      sources: [s3deploy.Source.asset(path.join(__dirname, "..", "..", "www"), { exclude: ["_shots", "_shots/*", "_build", "_build/*", "**/_build", "**/_build/**"] })],
       destinationBucket: bucket,
       distribution: dist,
       distributionPaths: ["/*"],

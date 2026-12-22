@@ -1,7 +1,21 @@
 # Publishing `sparrow-decider` to PyPI
 
-Prepared 2026-10-23 for version 0.2.0. Nothing here has been uploaded. Commands that need an
+**To release a version, follow [RELEASE-0.3.0.md](RELEASE-0.3.0.md).** This page is the one-time setup, written on
+2026-10-23 for version 0.2.0. Commands that need an
 account or a token are marked **(owner)**.
+
+## The order of a release
+
+GitHub shows the README of `main`, and its first example must work with the version on PyPI. So `main` moves last:
+
+1. The release commit goes to a test branch. CI and TestPyPI run from there.
+2. The GitHub release puts its tag on that commit and starts the upload to PyPI.
+3. The workflow installs the new version from PyPI and runs the README's first example.
+4. When that passes, `main` moves to the same commit.
+
+The commands are in [RELEASE-0.3.0.md](RELEASE-0.3.0.md). `tests/readme_gate.sh` is the check in step 3. CI and the build
+job also run it, on the wheel built from the same commit. The `pypi` environment accepts the branch `main` and tags
+that start with `v`, so the tag does not have to be on `main`.
 
 ## 0. Status checked on 2026-10-23
 
@@ -47,8 +61,7 @@ deleted. Nothing was written to the repo.
    maintainers = [{ name = "Vivek Raja P S", email = "vivek@sparrowdecider.com" }]
    ```
    Use the same address for the PyPI and TestPyPI accounts (or at least as a verified secondary
-   address), so security notices reach the project mailbox. The mailbox must work first (see
-   `CHECKLIST.md` step 0).
+   address), so security notices reach the project mailbox. The mailbox must work first.
 6. The `Decider.load` docstring in `python/sparrow_decider/__init__.py` says
    `Decider.load("nano-robot")  # bundled sparrow-nano-robot-v1.1`; the bundled one is now v1.2.
 
@@ -173,8 +186,8 @@ and PyPI only accepts it from this exact repo + workflow + environment.
 git tag -a v0.2.0 -m "Sparrow Decider 0.2.0"   # or let the GitHub release create the tag
 git push origin v0.2.0
 gh release create v0.2.0 --title "Sparrow Decider 0.2.0" --notes-file <(sed -n '/^## 0.2.0/,/^## 0.1.0/p' CHANGELOG.md | sed '$d') \
-  ~/sparrow-decider-lab/release-assets-v0.2.0/* ~/sparrow-decider-lab/release-assets/sparrow-micro-general-v1.1.* \
-  ~/sparrow-decider-lab/release-assets/sparrow-tiny-general-v1.0.sparrow ~/sparrow-decider-lab/release-assets/sparrow-small-general-v1.0.sparrow
+  $SPARROW_LAB/release-assets-v0.2.0/* $SPARROW_LAB/release-assets/sparrow-micro-general-v1.1.* \
+  $SPARROW_LAB/release-assets/sparrow-tiny-general-v1.0.sparrow $SPARROW_LAB/release-assets/sparrow-small-general-v1.0.sparrow
 ```
 
 Publishing the release triggers `publish-pypi.yml`: tests (Ubuntu + macOS, Python 3.10 and 3.12),
@@ -217,7 +230,7 @@ resolves against `pypi.org/project/sparrow-decider/` and 404s. GitHub-only featu
   with an image.
 - **In-page anchors** (`#quickstart`, `#the-family`, `#benchmarks`) rely on GitHub's generated
   heading ids, which PyPI does not add. They will not jump.
-- **SVG hero image**: use the PNG (`site/brand/previews/og-image.png` exists) for the PyPI copy, or
+- **SVG hero image**: use a PNG for the PyPI copy (the 0.2.0 image was removed; see git history), or
   host it on sparrowdecider.com. SVGs served from `raw.githubusercontent.com` are sent as
   `text/plain` and often do not render through PyPI's image proxy.
 
@@ -225,7 +238,7 @@ Relative links and images in `README.md` (line numbers as of e07e9ce):
 
 | Line | Relative target | Replace with |
 |--:|---|---|
-| 2 | `<img src="site/brand/og-image.svg">` (**image**) | `https://raw.githubusercontent.com/sparrow-decider/sparrow-decider/main/site/brand/previews/og-image.png` (or `https://sparrowdecider.com/assets/img/og.png` once the site is live) |
+| 2 | `<img src="site/brand/og-image.svg">` (**image**) | `https://raw.githubusercontent.com/sparrow-decider/sparrow-decider/main/site/brand/previews/logo-wordmark-light.png` (or `https://sparrowdecider.com/assets/img/og.png` once the site is live) |
 | 6 | `href="LICENSE"` | `https://github.com/sparrow-decider/sparrow-decider/blob/main/LICENSE` |
 | 14 | `href="#quickstart"` | `https://github.com/sparrow-decider/sparrow-decider#quickstart` |
 | 15 | `href="#the-family"` | `https://github.com/sparrow-decider/sparrow-decider#the-family` |
@@ -254,7 +267,7 @@ docs per release, use `/blob/v0.2.0/...` instead and update the tag each release
 work on GitHub too, so there is no need for two READMEs.
 
 Once the Hugging Face repos are live, the "others are on the releases page" sentence (line 88-89)
-can also point to the Hugging Face collection (see `publishing/CHECKLIST.md`).
+can also point to the Hugging Face collection (see `publishing/HUGGINGFACE.md`).
 
 Suggested `[project.urls]` once public:
 

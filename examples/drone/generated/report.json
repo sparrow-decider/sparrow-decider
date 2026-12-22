@@ -1,0 +1,12 @@
+{
+ "labels": "rules.py, no larger model",
+ "states": 120000,
+ "held_out": 12000,
+ "hidden": 32,
+ "epochs": 60,
+ "seed": 0,
+ "params": 1540,
+ "agree_with_rules": 11958,
+ "less_severe_than_rules": 9,
+ "more_severe_than_rules": 33
+}

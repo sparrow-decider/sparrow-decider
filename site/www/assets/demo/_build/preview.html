@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DRAFT: demo and calculator preview</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<style>body { margin: 0 auto; max-width: 1200px; padding: 24px 16px 80px; background: var(--sd-bg); color: var(--sd-text); font-family: var(--sd-font-body); } h2 { font-family: var(--sd-font-display); margin: 48px 0 16px; }</style>
+</head>
+<body>
+<!-- Serve site/www and open /assets/demo/_build/preview.html. Not deployed: the site stack leaves out _build. -->
+<p>DRAFT preview for the site team. Add ?theme=light for the day ground.</p>
+<h2>Try your own message</h2>
+<div id="try"><p>This demo needs JavaScript. Or run it on your computer: <code>pip install sparrow-decider</code></p></div>
+<h2>What would it cost?</h2>
+<p>Enter what you use now. For many teams the saving is small. Their reason to use Sparrow is that it runs on the device or inside their own systems.</p>
+<div id="cost"><p>This calculator needs JavaScript.</p></div>
+<script type="module">
+import { mountDemo } from "../demo.js";
+import { mountCalculator } from "../calculator.js";
+const q = new URLSearchParams(location.search);
+if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+mountDemo(document.getElementById("try"));
+mountCalculator(document.getElementById("cost"));
+</script>
+</body>
+</html>

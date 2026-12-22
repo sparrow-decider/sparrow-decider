@@ -1,4 +1,7 @@
-# Model card
+# Models
+
+What each released model is, what it was trained on and where it fails. For the weak points in one place, see
+[Limits](limits.md).
 
 ## Released models
 
@@ -6,14 +9,17 @@
 |---|---|---|---|---|---|
 | `sparrow-nano-general-v1.1` | nano | 2.2 MB | potion-base-8M (PCA to 128-d, 16k vocab) | general decision mix + robot | short text decisions on any device (3.8 ms on ESP32-S3) |
 | `sparrow-nano-robot-v1.2` | nano | 1.11 MB | potion-base-8M (PCA to 128-d, 8k vocab) | general decision mix + robot, key-value number pooling | decisions over sensor readings and operator commands (3.5 ms on ESP32-S3) |
-| `sparrow-micro-general-v1.1` | micro | 7.6 MB | potion-base-8M (full vocab, 256-d) | general decision mix + robot | broader text decisions, sub-millisecond |
-| `sparrow-tiny-general-v1.0` | tiny | 17.9 MB | Ettin encoder 32M | general decision mix | text decisions when 20-50 ms is fine |
+| `sparrow-micro-general-v1.1` | micro | 7.6 MB | potion-base-8M (full vocab, 256-d) | general decision mix + robot | broader text decisions |
+| `sparrow-tiny-general-v1.0` | tiny | 17.9 MB | Ettin encoder 32M | general decision mix | text decisions at a middle size |
 | `sparrow-small-general-v1.0` | small | 47 MB | Ettin encoder 68M | general decision mix | the most general tier |
 | `sparrow-pico-rover-v1.1` | pico | ~2 KB per question (501 parameters) | none | 3,000 states labelled by the public Strands Decider 2B | example compiled model for `c/examples/specs/rover.json` (9.3 µs on ESP32-S3) |
 
-- **Teacher:** all text models are distilled from a Strands Decider 4B checkpoint.
-- **Answers:** all text models answer `noul`, `choice` and `score` questions with calibrated
-  per-kind temperatures.
+- **Teacher:** the text models learned from a larger model. The teacher was my own unofficial fine-tune of a 4B
+  model, made with the open source Strands Decider project. It is not one of that project's releases. The
+  pico rover example was taught by the public Strands Decider 2B.
+- **Answers:** all text models answer `noul`, `choice` and `score` questions, with one temperature per
+  question type fitted on held-out data. No calibration error is published yet, so treat a probability
+  as a ranking signal and set thresholds on your own cases.
 
 Superseded versions (nano-robot v1.0 and v1.1, nano-general v1.0, pico-rover v1.0) are listed in
 [CHANGELOG.md](../CHANGELOG.md) and the research report.
@@ -24,17 +30,60 @@ See [bench/RESULTS.md](../bench/RESULTS.md) and [research/REPORT.md](../research
 
 **Headline numbers:**
 - **RobotBench:** `sparrow-nano-robot-v1.2` scores 36/55 and gets 8/10 navigation calls from sensor numbers right. The public Strands Decider 2B scores 40/55 overall, but gets 3/10 on navigation.
-- **MASSIVE routing:** the Sparrow models score 0.35-0.67 on domain routing, against 0.86 for the 2B.
+- **MASSIVE routing:** the Sparrow models score 0.35-0.67 on domain routing, against 0.86 for the 2B. The low end, 0.35,
+  is a research model that was not released; the five released text models score 0.37-0.67.
 - **JevBench:** every tier is near chance on yes/no judgement tasks.
+
+## Built with Sparrow
+
+Two projects by the same author. Neither is part of the Python package.
+
+| Project | What it decides | Model | Runs on | Links |
+|---|---|---|---|---|
+| **Ezhuthu** | which candidate fill fits a gap in a damaged Tamil inscription, or none | `ezhuthu-sparrow-decider-2b`, a 2B fine-tune | GPU, or slowly on a CPU | [live app](https://ezhuthu.sparrowdecider.com), [model](https://huggingface.co/sparrow-decider/ezhuthu-sparrow-decider-2b), [code](https://github.com/Vivek0712/ezhuthu) |
+| **Drone** | `continue`, `hold`, `land` or `abort`, from five readings | pico, 1,540 parameters, about 6 KB, compiled from written rules | tested on a computer only | [site](https://drone.sparrowdecider.com), [code and results](../examples/drone/README.md) |
+
+### ezhuthu-sparrow-decider-2b
+
+A LoRA fine-tune of the open [Strands Decider 2B](https://huggingface.co/StrandsAgents/strands-decider-2B-qwen3.5-v1-2610)
+(Qwen3.5 base). It is a separate, much larger model. `pip install sparrow-decider` does not include or load it.
+
+It ranks up to three candidate fills that retrieval and an LLM have already proposed, plus `none`. It does not read
+photographs, write text or handle everyday Tamil. Its input is ISO-15919 transliteration.
+
+```bash
+pip install "strands-decider==0.2.0"      # Python 3.11 or newer; downloads the 2B base model at first use
+strands-decider serve sparrow-decider/ezhuthu-sparrow-decider-2b --port 8791 --model-name ezhuthu-strands-2b-ft
+```
+
+The [model page](https://huggingface.co/sparrow-decider/ezhuthu-sparrow-decider-2b) has an example request to send.
+
+MEASURED on 413 gaps from inscriptions held out of training, 2 November 2026. "Matches" means the same text the DHARMA
+editors supplied. That is expert judgement, and it may not be what the stone said.
+
+| Same requests for each model | Matches |
+|---|--:|
+| This model, choosing among three candidates | 226 of 413 (54.7%) |
+| Strands Decider 2B before fine-tuning | 172 of 413 (41.6%) |
+| Highest score possible, because the right text is not always among the three | 249 of 413 (60.3%) |
+
+- On an older 60-gap test in a request format it was not trained on, it matched 24. A general hosted model matched 27.
+- The live app also sends hard gaps to a second LLM. That full setup has not been scored on the 413 gaps.
+- Weights: Apache-2.0. Training texts come from the [DHARMA project](https://dharmalekha.info) (ERC grant 809994) and the
+  editors of each edition, mostly CC BY-SA 4.0.
 
 ## Limitations
 
 - **Static tiers (pico aside):** micro and nano pool words without order, so negation and long
   multi-step reasoning are weak.
-- **Language:** English only. Normalisation is exact for Latin scripts.
-- **Yes/no answers:** near 0.5 means "don't know". Treat them that way.
+- **Language:** the Sparrow models are English only. Normalisation is exact for Latin scripts.
+- **Yes/no answers:** near chance on JevBench. Near 0.5 means "don't know": the Python calls return
+  `unsure` below 0.70.
+- **Knowledge:** they do not know facts.
+- **RobotBench:** 55 items only; differences of a few items are noise.
+- **Length:** the static models read the first 512 tokens of a state. The Python package warns beyond that.
 - **Safety:** these models suggest decisions. Don't use them as the only safety mechanism on a
-  physical system.
+  physical system, or to approve commands, payments or deletions.
 
 ## Licences
 

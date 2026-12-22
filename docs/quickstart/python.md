@@ -1,83 +1,196 @@
 # Quickstart: Python
 
-Install the package. numpy is the only dependency, and the install is 1.4 MB with two models bundled.
+Needs Python 3.10 or newer. The `python3` that comes with macOS is older, and `pip` then says "No matching distribution
+found": use another one, such as `python3.12`.
 
 ```bash
 pip install sparrow-decider            # or, from a clone: pip install -e .
+sparrow-decider demo                   # three example decisions
 ```
 
-## Ask a question
+numpy is the only required dependency. The download is 3.4 MB with two models bundled, so the first
+answer needs no download, no key and no server.
+
+## Ask one question
 
 ```python
-from sparrow_decider import Decider
+from sparrow_decider import connect
 
-d = Decider.load()   # sparrow-nano-general-v1.1, bundled
+d = connect()   # sparrow-nano-general-v1.1, bundled
+message = "User: I was charged twice for order 1182, I want my money back"
 
-answers = d.ask(
-    "User: I was charged twice for order 1182, I want my money back",
-    {
-        "tool":    {"type": "choice", "instructions": "Which tool fits this request?",
-                    "criteria": {"flights": "search and book flights", "refunds": "refund a payment",
-                                 "weather": "forecasts for a city", "calendar": "create or move meetings"}},
-        "upset":   {"type": "noul",   "instructions": "Is the user upset?"},
-        "urgency": {"type": "score",  "instructions": "How urgent is this?",
-                    "criteria": ["can wait", "today", "right now"]},
-    },
-)
-print(answers["tool"]["choice"], answers["tool"]["confidence"])   # refunds, high confidence
+tool = d.choose(message, "Which tool fits this request?",
+                {"flights": "search and book flights", "refunds": "refund a payment",
+                 "weather": "forecasts for a city", "calendar": "create or move meetings"})
+urgency = d.score(message, "How urgent is this?", ["can wait", "today", "right now"])
+upset = d.yes_no(message, "Is the user upset?")
+
+print(tool.value, tool.probability)    # refunds 0.9795
+print(urgency.label, urgency.value)    # right now 1.7702
+print(upset.unsure, upset.p_yes)       # True 0.3803
 ```
 
-There are three question types. The answers have the same shapes as
+`from sparrow_decider import choose, score, yes_no` gives the same calls on the default model, without
+`connect()`.
+
+Describe the options. `{"refunds": "refund a payment"}` works much better than a bare `"refunds"`,
+because these models match words and do not reason.
+
+## When the model is unsure
+
+| Field | Meaning |
+|---|---|
+| `value` | the answer, or `None` when unsure |
+| `best` | the likeliest answer, sure or not |
+| `probability` | the probability of `best` (for `score`, of the likeliest single level) |
+| `unsure` | `True` when `probability` is below the minimum |
+| `or_else(x)` | `value`, or `x` when unsure. If `x` is a function it is called with the result |
+
+```python
+def ask_llm(result):                   # your own fallback: a person, a rule, a larger model
+    return f"escalated, best guess was {result.best}"
+
+print(d.choose("hmm", "Which team?", {"billing": "charges, refunds", "travel": "flights, hotels"}).or_else(ask_llm))
+print(d.yes_no(message, "Is the user upset?", min_probability=0.9).value)   # None
+```
+
+The default minimum is 40% of the way from chance to certainty: 0.70 for yes/no and for two options,
+0.60 for three, 0.55 for four, towards 0.40 for many. This is a judgement, not a fitted value.
+`bench/unsure.py` measures what it does. Set `min_probability` from your own cases.
+
+`if d.yes_no(...):` raises a `TypeError` on purpose, because an unsure answer is neither yes nor no.
+Use `.value` or `.or_else(False)`.
+
+## Ask several questions at once
+
+```python
+answers = d.ask(message, {
+    "tool":    {"type": "choice", "instructions": "Which tool fits this request?",
+                "criteria": {"flights": "search and book flights", "refunds": "refund a payment"}},
+    "upset":   {"type": "noul",   "instructions": "Is the user upset?"},
+    "urgency": {"type": "score",  "instructions": "How urgent is this?",
+                "criteria": ["can wait", "today", "right now"]},
+})
+print(answers["tool"]["choice"], answers.model)
+print(answers.decision("upset").unsure)          # the typed view of one answer
+```
+
+`ask` returns a plain dict in the `/v1/systemone` format of
 [Strands Decider](https://github.com/strands-labs/strands-decider):
 
 | type | criteria | answer |
 |---|---|---|
-| `noul` | optional `{"false": ..., "true": ...}` | `{"noul": P(true)}` |
-| `choice` | `{name: description}`, 2 or more | `{"choice", "probabilities", "confidence"}` |
+| `noul` (yes/no) | optional `{"false": ..., "true": ...}` | `{"noul": P(true)}` |
+| `choice` | `{name: description}`, 2-255 | `{"choice", "probabilities", "confidence"}` |
 | `score` | list of 2-10 levels, lowest first | `{"score": expected level, "legend", "probabilities", "confidence"}` |
+
+A malformed question raises `ValueError`, locally and before anything is sent to a server.
+
+## Use a server
+
+The calls are the same. Only `connect` changes. The server keeps its terminal busy, so run the Python code in a second one.
+Stop the server with Ctrl+C.
+
+```bash
+sparrow-decider serve --port 8000          # one local model, for development
+```
+
+```python
+from sparrow_decider import SparrowError, connect
+
+try:
+    with connect("http://127.0.0.1:8000", timeout=5, retries=2) as remote:
+        print(remote.choose(message, "Which team?", {"billing": "charges, refunds", "travel": "flights"}).value)
+except SparrowError as e:
+    print("no answer:", e)
+```
+
+```python
+import asyncio
+from sparrow_decider import connect_async
+
+async def main():
+    async with connect_async("http://127.0.0.1:8000") as a:      # connect_async() runs the local model
+        teams = {"billing": "charges, refunds", "travel": "flights, hotels"}
+        return await asyncio.gather(*(a.choose(t, "Which team?", teams) for t in ["refund me", "book a hotel"]))
+
+print([r.best for r in asyncio.run(main())])
+```
+
+| Option | Default | |
+|---|---|---|
+| `timeout` | 10 | seconds for the whole call, retries included |
+| `retries` | 2 | after a failed connection or HTTP 429, 502, 503, 504; `Retry-After` is obeyed |
+| `api_key` | none | sent as `Authorization: Bearer ...` |
+| `model`, `pack` | none | sent in the request, for servers that use them |
+
+- **From the environment:** `connect()` with no argument uses `SPARROW_URL` (and `SPARROW_API_KEY`) if
+  set. The same program then runs locally or remotely with no code change.
+- **Checked answers:** a reply with an option you did not offer, or a probability outside 0 to 1, raises
+  `SparrowAPIError`. You never get it as an answer.
+- **Errors:** `SparrowTimeout`, `SparrowConnectionError` and `SparrowAPIError` (with `.status` and
+  `.code`), all under `SparrowError`.
+- **Images and audio:** `remote.ask(..., images=[...])` passes them on. The local models and
+  `sparrow-decider serve` refuse them; they read text only.
+- **Async** runs the calls on up to 32 threads. A cancelled call stops being waited for, but its request
+  still runs to its timeout.
+- **Not supported:** proxy environment variables, and redirects.
+- **`serve` has no authentication and no TLS.** Keep it on 127.0.0.1 or put a proxy in front. It needs
+  `Content-Type: application/json`, and it refuses requests that a web page of another site sends.
+  On 127.0.0.1 it answers only to that address and `localhost`. For another name, such as `host.docker.internal`, add
+  `--allow-host NAME`.
 
 ## Pick a model
 
 ```python
-from sparrow_decider import Decider, available_models
+from sparrow_decider import available_models, connect
 
 print(available_models())            # ['sparrow-nano-general-v1.1', 'sparrow-nano-robot-v1.2', ...]
-robot = Decider.load("nano-robot")    # names can be short
-micro = Decider.load("path/to/sparrow-micro-general-v1.1.sparrow")
+robot = connect("nano-robot")        # names can be short; a path to a .sparrow file works too
+print(robot.choose("battery: 6%\nfront_obstacle_m: 7.0", "What next?",
+                   {"continue": "keep driving toward the goal", "dock": "go back to the charging dock"}).value)
 ```
-
-- **Bundled models:** the two nano models.
-- **Larger models:** micro, tiny and small are on Hugging Face (https://huggingface.co/sparrow-decider)
-  and the GitHub releases. Put the `.sparrow` files in `~/.cache/sparrow-decider/` (or any folder
-  listed in `$SPARROW_MODELS`) to load them by name:
-
-  ```bash
-  pip install huggingface_hub
-  hf download sparrow-decider/sparrow-micro-general sparrow-micro-general-v1.1.sparrow --local-dir ~/.cache/sparrow-decider
-  ```
 
 | Need | Model |
 |---|---|
-| Any short text decision, smallest and fastest | `nano-general` |
-| Decisions that depend on sensor readings such as `battery: 6%` | `nano-robot` |
-| Broader text, still sub-millisecond | `micro-general` |
-| The most general, if 20-60 ms is fine | `tiny-general`, `small-general` |
+| Any short text decision, the usual starting point | `nano-general` (bundled) |
+| Decisions that depend on sensor readings such as `battery: 6%` | `nano-robot` (bundled) |
+| Routing across many topics | `micro-general` |
+| Routing across many topics, when 100 ms or more is fine | `small-general` |
 
-## Command line and HTTP
+Larger is not always better: see the [benchmarks](../../bench/RESULTS.md). micro, tiny and small are on
+[Hugging Face](https://huggingface.co/sparrow-decider) and the GitHub releases. Put the `.sparrow` files in
+`~/.cache/sparrow-decider/` (or a folder listed in `$SPARROW_MODELS`) to load them by name:
 
 ```bash
+pip install huggingface_hub
+hf download sparrow-decider/sparrow-micro-general sparrow-micro-general-v1.1.sparrow --local-dir ~/.cache/sparrow-decider
+```
+
+## Command line
+
+```bash
+sparrow-decider demo                     # example decisions
+sparrow-decider doctor                   # check the install; add --url to check a server
 sparrow-decider models
-sparrow-decider ask "battery: 6%\nfront_obstacle_m: 7.0" --model nano-robot \
-    --choice "What next?" -o "continue=keep going" -o "dock=go charge" -o "stop=halt"
+sparrow-decider ask $'battery: 6%\nfront_obstacle_m: 7.0' --model nano-robot \
+    --choice "What next?" -o "continue=keep driving toward the goal" -o "dock=go back to the charging dock"
+cat message.txt | sparrow-decider ask - --yes-no "Is this about a refund?" --url http://127.0.0.1:8000
 sparrow-decider serve --port 8000
 ```
 
-`serve` exposes `POST /v1/systemone`, which takes `{"state": ..., "questions": {...}}` and returns
-`{"model", "answers", "usage"}`. The request and answer shapes follow the Strands Decider
-`/v1/systemone` contract.
+Write line breaks as `$'...\n...'` or pipe the text in: inside plain quotes the shell passes `\n` as two
+characters.
 
-## Probabilities
+## Limits
 
-- Each model ships per-kind temperatures fitted on held-out data, so probabilities are calibrated
-  rather than overconfident.
-- A yes/no answer near 0.5 means the model is unsure: treat it as "don't know".
+- **Yes/no judgement is weak.** On JevBench's yes/no tasks every tier is near chance.
+- **No general knowledge**, little sense of word order or negation, English only.
+- **Long text:** the bundled models read the first 512 tokens of the state, then warn.
+- **Probabilities** use one temperature per question type, fitted on held-out data. No calibration error
+  is published, so treat them as a ranking and set thresholds on your own cases.
+- **Evidence:** RobotBench has only 55 items. See the [research report](../../research/REPORT.md).
+- **Safety:** never the only safety mechanism on a physical system, and never the approval for commands,
+  payments or deletions.
+
+**Next:** [All limits, with numbers](../limits.md) · [Use it in an agent](agents.md) · [Versions and support](../versioning.md)

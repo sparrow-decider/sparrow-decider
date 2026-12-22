@@ -1,0 +1,45 @@
+{
+ "before": "Someone reads every message and passes it to a team, or an LLM call does it.",
+ "after": "A small web page sends the sure messages to a team and leaves the unsure ones to a person. It keeps your corrections, and you can tune the model on them. It runs on your own computer, with no account or key.",
+ "facts": [
+  "desk.route.labels0",
+  "desk.route.labels1000",
+  "desk.route.alone1000"
+ ],
+ "honest": "With 200 or more labelled messages, the word-count classifier did as well or better. The desk can compare both on your messages and tells you which one won. These messages were typed by people playing customers of one made-up store, so expect lower scores on real mail.",
+ "table_title": "Right team out of ten, on 1,002 role-played messages",
+ "table_head": [
+  "Labelled messages",
+  "Sparrow nano, right",
+  "Word-count classifier, right"
+ ],
+ "table": [
+  [
+   "0",
+   "54.3%",
+   "Cannot start without labels"
+  ],
+  [
+   "200",
+   "77.2%",
+   "80.5%"
+  ],
+  [
+   "1,000",
+   "87.7%",
+   "90.2%"
+  ]
+ ],
+ "table_facts": [
+  "desk.route.labels200",
+  "desk.ready.new"
+ ],
+ "example": {
+  "message": "I forgot my password and the reset email never arrives",
+  "team": "Sign-in",
+  "probability": "0.96",
+  "fact": "desk.demo.signin"
+ },
+ "ready": "On 220 new messages written by an AI agent, the ready-made model sent 50 to a team, 4 of them wrongly. An earlier version sent 52, 35 of them wrongly. The price of that care: about two in three messages that have a team now wait for a person.",
+ "note": "Mean of three draws of labelled messages. The classifier is TF-IDF with logistic regression, the better of two we tried at each size. Data: ABCD by ASAPP Research, MIT licence. The plan and pass marks were written before the test."
+}

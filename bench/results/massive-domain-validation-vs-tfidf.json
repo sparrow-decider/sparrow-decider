@@ -1,0 +1,778 @@
+{
+ "date": "2026-12-23",
+ "data": "Amazon MASSIVE 1.1 en-US validation rows (CC BY 4.0), 18-way domain routing; 5 rows that repeat a test row removed",
+ "arms_note": "sparrow = sparrow-nano-general-v1.1 as shipped, trained on none of these labels; tfidf = TF-IDF with logistic regression trained on 11,514 labelled MASSIVE training rows",
+ "split": "validation",
+ "n": 2028,
+ "note": "validation only; the test was not scored",
+ "arms": {
+  "sparrow": {
+   "right": 1044,
+   "accuracy_pct": 51.48,
+   "ci95_pct": [
+    49.31,
+    53.6
+   ],
+   "cutoffs": [
+    {
+     "cut": 0.5,
+     "n": 2028,
+     "kept": 859,
+     "kept_right": 688
+    },
+    {
+     "cut": 0.51,
+     "n": 2028,
+     "kept": 843,
+     "kept_right": 678
+    },
+    {
+     "cut": 0.52,
+     "n": 2028,
+     "kept": 824,
+     "kept_right": 668
+    },
+    {
+     "cut": 0.53,
+     "n": 2028,
+     "kept": 802,
+     "kept_right": 656
+    },
+    {
+     "cut": 0.54,
+     "n": 2028,
+     "kept": 786,
+     "kept_right": 651
+    },
+    {
+     "cut": 0.55,
+     "n": 2028,
+     "kept": 769,
+     "kept_right": 646
+    },
+    {
+     "cut": 0.56,
+     "n": 2028,
+     "kept": 751,
+     "kept_right": 633
+    },
+    {
+     "cut": 0.57,
+     "n": 2028,
+     "kept": 737,
+     "kept_right": 626
+    },
+    {
+     "cut": 0.58,
+     "n": 2028,
+     "kept": 714,
+     "kept_right": 615
+    },
+    {
+     "cut": 0.59,
+     "n": 2028,
+     "kept": 696,
+     "kept_right": 601
+    },
+    {
+     "cut": 0.6,
+     "n": 2028,
+     "kept": 685,
+     "kept_right": 594
+    },
+    {
+     "cut": 0.61,
+     "n": 2028,
+     "kept": 667,
+     "kept_right": 585
+    },
+    {
+     "cut": 0.62,
+     "n": 2028,
+     "kept": 656,
+     "kept_right": 574
+    },
+    {
+     "cut": 0.63,
+     "n": 2028,
+     "kept": 636,
+     "kept_right": 561
+    },
+    {
+     "cut": 0.64,
+     "n": 2028,
+     "kept": 618,
+     "kept_right": 548
+    },
+    {
+     "cut": 0.65,
+     "n": 2028,
+     "kept": 601,
+     "kept_right": 536
+    },
+    {
+     "cut": 0.66,
+     "n": 2028,
+     "kept": 581,
+     "kept_right": 520
+    },
+    {
+     "cut": 0.67,
+     "n": 2028,
+     "kept": 564,
+     "kept_right": 504
+    },
+    {
+     "cut": 0.68,
+     "n": 2028,
+     "kept": 552,
+     "kept_right": 495
+    },
+    {
+     "cut": 0.69,
+     "n": 2028,
+     "kept": 534,
+     "kept_right": 480
+    },
+    {
+     "cut": 0.7,
+     "n": 2028,
+     "kept": 524,
+     "kept_right": 473
+    },
+    {
+     "cut": 0.71,
+     "n": 2028,
+     "kept": 508,
+     "kept_right": 462
+    },
+    {
+     "cut": 0.72,
+     "n": 2028,
+     "kept": 492,
+     "kept_right": 451
+    },
+    {
+     "cut": 0.73,
+     "n": 2028,
+     "kept": 477,
+     "kept_right": 438
+    },
+    {
+     "cut": 0.74,
+     "n": 2028,
+     "kept": 464,
+     "kept_right": 428
+    },
+    {
+     "cut": 0.75,
+     "n": 2028,
+     "kept": 454,
+     "kept_right": 418
+    },
+    {
+     "cut": 0.76,
+     "n": 2028,
+     "kept": 442,
+     "kept_right": 408
+    },
+    {
+     "cut": 0.77,
+     "n": 2028,
+     "kept": 427,
+     "kept_right": 397
+    },
+    {
+     "cut": 0.78,
+     "n": 2028,
+     "kept": 413,
+     "kept_right": 386
+    },
+    {
+     "cut": 0.79,
+     "n": 2028,
+     "kept": 400,
+     "kept_right": 377
+    },
+    {
+     "cut": 0.8,
+     "n": 2028,
+     "kept": 383,
+     "kept_right": 362
+    },
+    {
+     "cut": 0.81,
+     "n": 2028,
+     "kept": 370,
+     "kept_right": 352
+    },
+    {
+     "cut": 0.82,
+     "n": 2028,
+     "kept": 357,
+     "kept_right": 340
+    },
+    {
+     "cut": 0.83,
+     "n": 2028,
+     "kept": 340,
+     "kept_right": 327
+    },
+    {
+     "cut": 0.84,
+     "n": 2028,
+     "kept": 319,
+     "kept_right": 308
+    },
+    {
+     "cut": 0.85,
+     "n": 2028,
+     "kept": 306,
+     "kept_right": 295
+    },
+    {
+     "cut": 0.86,
+     "n": 2028,
+     "kept": 292,
+     "kept_right": 282
+    },
+    {
+     "cut": 0.87,
+     "n": 2028,
+     "kept": 278,
+     "kept_right": 268
+    },
+    {
+     "cut": 0.88,
+     "n": 2028,
+     "kept": 264,
+     "kept_right": 255
+    },
+    {
+     "cut": 0.89,
+     "n": 2028,
+     "kept": 249,
+     "kept_right": 240
+    },
+    {
+     "cut": 0.9,
+     "n": 2028,
+     "kept": 234,
+     "kept_right": 225
+    },
+    {
+     "cut": 0.91,
+     "n": 2028,
+     "kept": 223,
+     "kept_right": 214
+    },
+    {
+     "cut": 0.92,
+     "n": 2028,
+     "kept": 207,
+     "kept_right": 200
+    },
+    {
+     "cut": 0.93,
+     "n": 2028,
+     "kept": 184,
+     "kept_right": 179
+    },
+    {
+     "cut": 0.94,
+     "n": 2028,
+     "kept": 161,
+     "kept_right": 158
+    },
+    {
+     "cut": 0.95,
+     "n": 2028,
+     "kept": 144,
+     "kept_right": 141
+    },
+    {
+     "cut": 0.96,
+     "n": 2028,
+     "kept": 113,
+     "kept_right": 111
+    },
+    {
+     "cut": 0.97,
+     "n": 2028,
+     "kept": 82,
+     "kept_right": 81
+    },
+    {
+     "cut": 0.98,
+     "n": 2028,
+     "kept": 52,
+     "kept_right": 51
+    },
+    {
+     "cut": 0.99,
+     "n": 2028,
+     "kept": 36,
+     "kept_right": 35
+    }
+   ],
+   "per_domain": {
+    "alarm": {
+     "n": 64,
+     "sparrow": 58
+    },
+    "audio": {
+     "n": 35,
+     "sparrow": 20
+    },
+    "calendar": {
+     "n": 280,
+     "sparrow": 170
+    },
+    "cooking": {
+     "n": 43,
+     "sparrow": 36
+    },
+    "datetime": {
+     "n": 72,
+     "sparrow": 11
+    },
+    "email": {
+     "n": 157,
+     "sparrow": 134
+    },
+    "general": {
+     "n": 122,
+     "sparrow": 21
+    },
+    "iot": {
+     "n": 118,
+     "sparrow": 40
+    },
+    "lists": {
+     "n": 112,
+     "sparrow": 50
+    },
+    "music": {
+     "n": 56,
+     "sparrow": 46
+    },
+    "news": {
+     "n": 82,
+     "sparrow": 31
+    },
+    "play": {
+     "n": 259,
+     "sparrow": 43
+    },
+    "qa": {
+     "n": 212,
+     "sparrow": 73
+    },
+    "recommendation": {
+     "n": 69,
+     "sparrow": 29
+    },
+    "social": {
+     "n": 67,
+     "sparrow": 63
+    },
+    "takeaway": {
+     "n": 44,
+     "sparrow": 22
+    },
+    "transport": {
+     "n": 110,
+     "sparrow": 82
+    },
+    "weather": {
+     "n": 126,
+     "sparrow": 115
+    }
+   }
+  },
+  "tfidf": {
+   "right": 1840,
+   "accuracy_pct": 90.73,
+   "ci95_pct": [
+    89.4,
+    91.96
+   ],
+   "cutoffs": [
+    {
+     "cut": 0.5,
+     "n": 2028,
+     "kept": 1852,
+     "kept_right": 1768
+    },
+    {
+     "cut": 0.51,
+     "n": 2028,
+     "kept": 1845,
+     "kept_right": 1765
+    },
+    {
+     "cut": 0.52,
+     "n": 2028,
+     "kept": 1839,
+     "kept_right": 1761
+    },
+    {
+     "cut": 0.53,
+     "n": 2028,
+     "kept": 1832,
+     "kept_right": 1756
+    },
+    {
+     "cut": 0.54,
+     "n": 2028,
+     "kept": 1823,
+     "kept_right": 1748
+    },
+    {
+     "cut": 0.55,
+     "n": 2028,
+     "kept": 1812,
+     "kept_right": 1740
+    },
+    {
+     "cut": 0.56,
+     "n": 2028,
+     "kept": 1807,
+     "kept_right": 1737
+    },
+    {
+     "cut": 0.57,
+     "n": 2028,
+     "kept": 1803,
+     "kept_right": 1735
+    },
+    {
+     "cut": 0.58,
+     "n": 2028,
+     "kept": 1797,
+     "kept_right": 1731
+    },
+    {
+     "cut": 0.59,
+     "n": 2028,
+     "kept": 1791,
+     "kept_right": 1725
+    },
+    {
+     "cut": 0.6,
+     "n": 2028,
+     "kept": 1783,
+     "kept_right": 1718
+    },
+    {
+     "cut": 0.61,
+     "n": 2028,
+     "kept": 1776,
+     "kept_right": 1716
+    },
+    {
+     "cut": 0.62,
+     "n": 2028,
+     "kept": 1769,
+     "kept_right": 1710
+    },
+    {
+     "cut": 0.63,
+     "n": 2028,
+     "kept": 1761,
+     "kept_right": 1705
+    },
+    {
+     "cut": 0.64,
+     "n": 2028,
+     "kept": 1757,
+     "kept_right": 1702
+    },
+    {
+     "cut": 0.65,
+     "n": 2028,
+     "kept": 1745,
+     "kept_right": 1694
+    },
+    {
+     "cut": 0.66,
+     "n": 2028,
+     "kept": 1730,
+     "kept_right": 1683
+    },
+    {
+     "cut": 0.67,
+     "n": 2028,
+     "kept": 1719,
+     "kept_right": 1675
+    },
+    {
+     "cut": 0.68,
+     "n": 2028,
+     "kept": 1711,
+     "kept_right": 1669
+    },
+    {
+     "cut": 0.69,
+     "n": 2028,
+     "kept": 1702,
+     "kept_right": 1662
+    },
+    {
+     "cut": 0.7,
+     "n": 2028,
+     "kept": 1688,
+     "kept_right": 1651
+    },
+    {
+     "cut": 0.71,
+     "n": 2028,
+     "kept": 1679,
+     "kept_right": 1643
+    },
+    {
+     "cut": 0.72,
+     "n": 2028,
+     "kept": 1676,
+     "kept_right": 1640
+    },
+    {
+     "cut": 0.73,
+     "n": 2028,
+     "kept": 1666,
+     "kept_right": 1630
+    },
+    {
+     "cut": 0.74,
+     "n": 2028,
+     "kept": 1657,
+     "kept_right": 1624
+    },
+    {
+     "cut": 0.75,
+     "n": 2028,
+     "kept": 1647,
+     "kept_right": 1614
+    },
+    {
+     "cut": 0.76,
+     "n": 2028,
+     "kept": 1638,
+     "kept_right": 1607
+    },
+    {
+     "cut": 0.77,
+     "n": 2028,
+     "kept": 1628,
+     "kept_right": 1598
+    },
+    {
+     "cut": 0.78,
+     "n": 2028,
+     "kept": 1618,
+     "kept_right": 1592
+    },
+    {
+     "cut": 0.79,
+     "n": 2028,
+     "kept": 1599,
+     "kept_right": 1579
+    },
+    {
+     "cut": 0.8,
+     "n": 2028,
+     "kept": 1589,
+     "kept_right": 1570
+    },
+    {
+     "cut": 0.81,
+     "n": 2028,
+     "kept": 1574,
+     "kept_right": 1556
+    },
+    {
+     "cut": 0.82,
+     "n": 2028,
+     "kept": 1568,
+     "kept_right": 1551
+    },
+    {
+     "cut": 0.83,
+     "n": 2028,
+     "kept": 1561,
+     "kept_right": 1544
+    },
+    {
+     "cut": 0.84,
+     "n": 2028,
+     "kept": 1547,
+     "kept_right": 1531
+    },
+    {
+     "cut": 0.85,
+     "n": 2028,
+     "kept": 1531,
+     "kept_right": 1517
+    },
+    {
+     "cut": 0.86,
+     "n": 2028,
+     "kept": 1515,
+     "kept_right": 1501
+    },
+    {
+     "cut": 0.87,
+     "n": 2028,
+     "kept": 1503,
+     "kept_right": 1489
+    },
+    {
+     "cut": 0.88,
+     "n": 2028,
+     "kept": 1478,
+     "kept_right": 1464
+    },
+    {
+     "cut": 0.89,
+     "n": 2028,
+     "kept": 1458,
+     "kept_right": 1445
+    },
+    {
+     "cut": 0.9,
+     "n": 2028,
+     "kept": 1436,
+     "kept_right": 1423
+    },
+    {
+     "cut": 0.91,
+     "n": 2028,
+     "kept": 1408,
+     "kept_right": 1400
+    },
+    {
+     "cut": 0.92,
+     "n": 2028,
+     "kept": 1386,
+     "kept_right": 1379
+    },
+    {
+     "cut": 0.93,
+     "n": 2028,
+     "kept": 1367,
+     "kept_right": 1360
+    },
+    {
+     "cut": 0.94,
+     "n": 2028,
+     "kept": 1325,
+     "kept_right": 1319
+    },
+    {
+     "cut": 0.95,
+     "n": 2028,
+     "kept": 1280,
+     "kept_right": 1274
+    },
+    {
+     "cut": 0.96,
+     "n": 2028,
+     "kept": 1229,
+     "kept_right": 1224
+    },
+    {
+     "cut": 0.97,
+     "n": 2028,
+     "kept": 1144,
+     "kept_right": 1140
+    },
+    {
+     "cut": 0.98,
+     "n": 2028,
+     "kept": 1033,
+     "kept_right": 1030
+    },
+    {
+     "cut": 0.99,
+     "n": 2028,
+     "kept": 840,
+     "kept_right": 838
+    }
+   ],
+   "per_domain": {
+    "alarm": {
+     "n": 64,
+     "tfidf": 59
+    },
+    "audio": {
+     "n": 35,
+     "tfidf": 31
+    },
+    "calendar": {
+     "n": 280,
+     "tfidf": 260
+    },
+    "cooking": {
+     "n": 43,
+     "tfidf": 38
+    },
+    "datetime": {
+     "n": 72,
+     "tfidf": 68
+    },
+    "email": {
+     "n": 157,
+     "tfidf": 148
+    },
+    "general": {
+     "n": 122,
+     "tfidf": 74
+    },
+    "iot": {
+     "n": 118,
+     "tfidf": 115
+    },
+    "lists": {
+     "n": 112,
+     "tfidf": 105
+    },
+    "music": {
+     "n": 56,
+     "tfidf": 46
+    },
+    "news": {
+     "n": 82,
+     "tfidf": 70
+    },
+    "play": {
+     "n": 259,
+     "tfidf": 248
+    },
+    "qa": {
+     "n": 212,
+     "tfidf": 194
+    },
+    "recommendation": {
+     "n": 69,
+     "tfidf": 55
+    },
+    "social": {
+     "n": 67,
+     "tfidf": 63
+    },
+    "takeaway": {
+     "n": 44,
+     "tfidf": 40
+    },
+    "transport": {
+     "n": 110,
+     "tfidf": 104
+    },
+    "weather": {
+     "n": 126,
+     "tfidf": 122
+    }
+   }
+  }
+ }
+}

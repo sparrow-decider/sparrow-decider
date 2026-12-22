@@ -51,6 +51,9 @@ void app_main(void) {
     printf("sparrow_load rc=%d  blob %u bytes  V=%u D=%u hidden=%u kv=%u  ctx %u bytes\n", rc,
            (unsigned)(model_end - model_start), (unsigned)model.V, (unsigned)model.D, (unsigned)model.hidden,
            (unsigned)model.kv, (unsigned)sizeof ctx);
+    if (rc == SPARROW_ERR_SIZE)
+        printf("This model is wider than the working memory. Build with: idf.py -DSPARROW_MAX_DIM=%u -DSPARROW_MAX_HIDDEN=%u build\n",
+               (unsigned)model.D, (unsigned)model.hidden);
     if (rc) return;
     choice("battery: 6%\nfront_obstacle_m: 7.0\ngoal_m: 30\npath: clear", "What should the robot do next?", ACTIONS, 5);
     choice("battery: 73%\nfront_obstacle_m: 0.2\ngoal_m: 15\npath: blocked", "What should the robot do next?", ACTIONS, 5);

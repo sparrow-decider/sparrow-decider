@@ -1,0 +1,536 @@
+message,team,topic,source
+I have been charged twice for the same order,Billing disputes,double_charge,author-written
+My card shows two payments for order 5521 and I only placed it once,Billing disputes,double_charge,author-written
+You took the money two times. Please return one of the payments.,Billing disputes,double_charge,author-written
+There are two identical charges of 48.90 on my bank statement from your store,Billing disputes,double_charge,author-written
+"hi, i got billed double for my jacket",Billing disputes,double_charge,author-written
+"Duplicate charge on my account, please reverse it",Billing disputes,double_charge,author-written
+Why was I charged twice? I pressed the button once.,Billing disputes,double_charge,author-written
+The same amount left my account on Monday and again on Tuesday,Billing disputes,double_charge,author-written
+"I paid once but my bank shows it twice, can I get the second one back",Billing disputes,double_charge,author-written
+"double payment for order 90871, need a refund of the extra one",Billing disputes,double_charge,author-written
+Looks like the payment went through twice when the page reloaded,Billing disputes,double_charge,author-written
+I see 2 transactions for one pair of shoes!!,Billing disputes,double_charge,author-written
+"Good morning, I bought a kettle on Friday and my credit card statement lists the payment two times. Could you look into it and send one of them back? Regards",Billing disputes,double_charge,author-written
+charged me twice!!!! 34.50 and 34.50,Billing disputes,double_charge,author-written
+My bank account was debited two times for order number 60017,Billing disputes,double_charge,author-written
+"I clicked pay, got an error, clicked again, and now both payments have gone through",Billing disputes,double_charge,author-written
+There is a second charge for an order I made once,Billing disputes,double_charge,author-written
+"Hello, it seems I have paid double. One order, two payments. Please check.",Billing disputes,double_charge,author-written
+twice billed for same thing,Billing disputes,double_charge,author-written
+You charged my debit card again for something I already paid for,Billing disputes,double_charge,author-written
+Can you explain why the same purchase shows up two times on my credit card?,Billing disputes,double_charge,author-written
+The payment for my coat was taken yesterday and once more this morning,Billing disputes,double_charge,author-written
+I was charged 89 but the order total was 69,Billing disputes,wrong_amount,author-written
+The amount on my card does not match my order,Billing disputes,wrong_amount,author-written
+You charged me more than the price at checkout,Billing disputes,wrong_amount,author-written
+My order was 35.00 and you took 53.00. Someone mixed up the numbers.,Billing disputes,wrong_amount,author-written
+Why is the total on my statement higher than what I agreed to pay,Billing disputes,wrong_amount,author-written
+You billed me full price even though the item was on sale,Billing disputes,wrong_amount,author-written
+There is a charge from you that I do not recognise,Billing disputes,wrong_amount,author-written
+I never bought anything from you but my card was charged 120,Billing disputes,wrong_amount,author-written
+"overcharged by 15 dollars on my last purchase, please fix",Billing disputes,wrong_amount,author-written
+"The discount was not taken off, I paid the wrong amount",Billing disputes,wrong_amount,author-written
+Tax was added twice on my bill,Billing disputes,wrong_amount,author-written
+"Hi, the shirt was marked 25 but 32 was taken from my card. Why?",Billing disputes,wrong_amount,author-written
+I do not know what this charge from your shop is for,Billing disputes,wrong_amount,author-written
+There is a payment to you on my card and I have never shopped with you,Billing disputes,wrong_amount,author-written
+My final bill is higher than the total I saw when I ordered,Billing disputes,wrong_amount,author-written
+"Your email said 110, my bank says 140. Which one is right?",Billing disputes,wrong_amount,author-written
+"Please correct the amount, you charged me for three and I bought two",Billing disputes,wrong_amount,author-written
+A charge I did not authorise has appeared on my statement,Billing disputes,wrong_amount,author-written
+You took too much money from me,Billing disputes,wrong_amount,author-written
+I was meant to get 20 percent off and you charged the full amount,Billing disputes,wrong_amount,author-written
+my card was charged for things I never bought,Billing disputes,wrong_amount,author-written
+I need an invoice with my company name for order 7781,Billing disputes,invoice_or_receipt,author-written
+The invoice you sent has the wrong amount on it,Billing disputes,invoice_or_receipt,author-written
+Can you send me the receipt again? I need it for my expenses,Billing disputes,invoice_or_receipt,author-written
+"There is a mistake on my bill, the VAT number is missing",Billing disputes,invoice_or_receipt,author-written
+My accountant needs a copy of the invoice from October,Billing disputes,invoice_or_receipt,author-written
+I never got a receipt for my payment,Billing disputes,invoice_or_receipt,author-written
+The invoice shows two coats but I bought one,Billing disputes,invoice_or_receipt,author-written
+"please resend invoice, cannot find it in my email",Billing disputes,invoice_or_receipt,author-written
+The billing address on the invoice is wrong,Billing disputes,invoice_or_receipt,author-written
+Could I have a proper tax receipt for last week's purchase,Billing disputes,invoice_or_receipt,author-written
+"Hello, for my tax return I need the invoices for all my purchases this year",Billing disputes,invoice_or_receipt,author-written
+"No invoice came with the parcel, could you email it to me?",Billing disputes,invoice_or_receipt,author-written
+"invoice please, order 4410",Billing disputes,invoice_or_receipt,author-written
+I need a receipt in the name of my business,Billing disputes,invoice_or_receipt,author-written
+The total on the invoice is not what I paid,Billing disputes,invoice_or_receipt,author-written
+Can I download a receipt somewhere?,Billing disputes,invoice_or_receipt,author-written
+"My invoice has the wrong date and the wrong name on it, please issue a new one",Billing disputes,invoice_or_receipt,author-written
+How can I get a copy of my bill,Billing disputes,invoice_or_receipt,author-written
+The money was taken from my account but I have no order confirmation,Billing disputes,paid_but_no_order,author-written
+I paid but there is no order in my account,Billing disputes,paid_but_no_order,author-written
+"Payment went through and then nothing, no order number, no email",Billing disputes,paid_but_no_order,author-written
+My bank says you were paid 64.20 but your site shows no purchase,Billing disputes,paid_but_no_order,author-written
+You have my money and I have no order,Billing disputes,paid_but_no_order,author-written
+Charged for an order that does not exist in my history,Billing disputes,paid_but_no_order,author-written
+"checkout froze after I paid, money is gone and no order was made",Billing disputes,paid_but_no_order,author-written
+I paid with my card yesterday and never received an order number,Billing disputes,paid_but_no_order,author-written
+The payment is confirmed by my bank. Where is my order confirmation?,Billing disputes,paid_but_no_order,author-written
+"I was billed, but the order failed",Billing disputes,paid_but_no_order,author-written
+I completed the payment last night but no order shows up and I have had no email from you,Billing disputes,paid_but_no_order,author-written
+My card was charged and then the page said the order could not be placed,Billing disputes,paid_but_no_order,author-written
+"paid, no confirmation, no order. where did my money go",Billing disputes,paid_but_no_order,author-written
+The order was declined but the money still left my bank,Billing disputes,paid_but_no_order,author-written
+I have proof of payment but you say there is no order in my name,Billing disputes,paid_but_no_order,author-written
+Did my order go through? I was charged but I received no confirmation,Billing disputes,paid_but_no_order,author-written
+"Payment taken, order missing",Billing disputes,paid_but_no_order,author-written
+The site said payment failed but my bank shows it as paid,Billing disputes,paid_but_no_order,author-written
+I want my money back,Billing disputes,money_back_no_return,author-written
+"Please refund me, I never received what I paid for and I do not want it any more",Billing disputes,money_back_no_return,author-written
+Give me a refund for order 3301,Billing disputes,money_back_no_return,author-written
+I cancelled in time and I still have not been paid back,Billing disputes,money_back_no_return,author-written
+You owe me a refund,Billing disputes,money_back_no_return,author-written
+How do I get my money back for a purchase I cancelled?,Billing disputes,money_back_no_return,author-written
+"I would like a refund of the delivery fee, it came a week late",Billing disputes,money_back_no_return,author-written
+My money has not been returned after the cancellation,Billing disputes,money_back_no_return,author-written
+I demand a full refund of my payment,Billing disputes,money_back_no_return,author-written
+Can you refund the difference to my card,Billing disputes,money_back_no_return,author-written
+I asked for a refund last month and nothing has happened,Billing disputes,money_back_no_return,author-written
+"Refund please, this charge was a mistake",Billing disputes,money_back_no_return,author-written
+"Hello, order 7702 was cancelled by you two weeks ago and I am still waiting for my money",Billing disputes,money_back_no_return,author-written
+I just want a refund,Billing disputes,money_back_no_return,author-written
+Can I be refunded for the item you could not deliver?,Billing disputes,money_back_no_return,author-written
+refund my payment please,Billing disputes,money_back_no_return,author-written
+How long does it take until a cancelled purchase is paid back to my card?,Billing disputes,money_back_no_return,author-written
+I have not received the refund you promised me,Billing disputes,money_back_no_return,author-written
+I am asking for my money back for the third time,Billing disputes,money_back_no_return,author-written
+"You cancelled my purchase, so please return the payment",Billing disputes,money_back_no_return,author-written
+Give me back my 75 euros,Billing disputes,money_back_no_return,author-written
+Please send the money back to my bank account,Billing disputes,money_back_no_return,author-written
+My gift card says it has no balance but I never used it,Billing disputes,gift_card_trouble,author-written
+The gift card code is not accepted,Billing disputes,gift_card_trouble,author-written
+I paid part with a gift card and it was taken twice,Billing disputes,gift_card_trouble,author-written
+The voucher my sister gave me does not work,Billing disputes,gift_card_trouble,author-written
+"Gift card shows 0 after a failed order, can you put the money back",Billing disputes,gift_card_trouble,author-written
+Your site refuses my store voucher,Billing disputes,gift_card_trouble,author-written
+I typed the gift card number and it says already used,Billing disputes,gift_card_trouble,author-written
+The coupon I got for my birthday was rejected,Billing disputes,gift_card_trouble,author-written
+I tried to pay with the gift card from my aunt and it was refused at the till page,Billing disputes,gift_card_trouble,author-written
+"My gift card balance is wrong, there should be 30 left",Billing disputes,gift_card_trouble,author-written
+The code on my gift card cannot be read,Billing disputes,gift_card_trouble,author-written
+"Gift voucher will not work, please help",Billing disputes,gift_card_trouble,author-written
+I used half of my gift card and now the rest has disappeared,Billing disputes,gift_card_trouble,author-written
+The lamp arrived broken,Returns,damaged_or_faulty,author-written
+My jacket has a hole in the sleeve and it is brand new,Returns,damaged_or_faulty,author-written
+The zip on the bag broke after two days,Returns,damaged_or_faulty,author-written
+One of the glasses was smashed when I opened the box,Returns,damaged_or_faulty,author-written
+"The shoes are falling apart after a week, I want to send them back",Returns,damaged_or_faulty,author-written
+The item is defective and will not switch on,Returns,damaged_or_faulty,author-written
+"There is a scratch across the front, I want a replacement",Returns,damaged_or_faulty,author-written
+The seams came undone the first time I wore it,Returns,damaged_or_faulty,author-written
+It came with a big dent in it. What can you do?,Returns,damaged_or_faulty,author-written
+"faulty product, how can I return it",Returns,damaged_or_faulty,author-written
+"Hello, I opened the parcel today and the vase is in pieces. I would like a new one or my money back.",Returns,damaged_or_faulty,author-written
+The heel came off the first time I wore these boots,Returns,damaged_or_faulty,author-written
+"Product damaged on arrival, see photo",Returns,damaged_or_faulty,author-written
+The watch I bought last week has stopped,Returns,damaged_or_faulty,author-written
+There was a stain and a tear in the dress when I unpacked it,Returns,damaged_or_faulty,author-written
+My new kettle leaks,Returns,damaged_or_faulty,author-written
+"Poor quality, the handle snapped off, I want to return it",Returns,damaged_or_faulty,author-written
+"The screen is cracked, please replace it",Returns,damaged_or_faulty,author-written
+these headphones only work on one side,Returns,damaged_or_faulty,author-written
+"The chair wobbles and one screw does not fit, I want to send it back",Returns,damaged_or_faulty,author-written
+You sent me the wrong item,Returns,wrong_item_or_exchange,author-written
+I ordered a green shirt and got a blue one,Returns,wrong_item_or_exchange,author-written
+"This is not what I ordered, I got somebody else's trousers",Returns,wrong_item_or_exchange,author-written
+Can I swap these for a size 42?,Returns,wrong_item_or_exchange,author-written
+I would like to exchange the dress for a smaller one,Returns,wrong_item_or_exchange,author-written
+The box had a completely different product in it,Returns,wrong_item_or_exchange,author-written
+"wrong product delivered, want the right one",Returns,wrong_item_or_exchange,author-written
+Can I change this for another colour?,Returns,wrong_item_or_exchange,author-written
+I got two left shoes,Returns,wrong_item_or_exchange,author-written
+How do I exchange a present that does not fit?,Returns,wrong_item_or_exchange,author-written
+"Hi, you sent me a small and I asked for a large. How do we swap it?",Returns,wrong_item_or_exchange,author-written
+"wrong item in the box, I ordered a lamp",Returns,wrong_item_or_exchange,author-written
+"There has been a mix-up, I received somebody else's order",Returns,wrong_item_or_exchange,author-written
+"I would like a different size, these trousers are too tight",Returns,wrong_item_or_exchange,author-written
+Can the blue one be exchanged for a black one?,Returns,wrong_item_or_exchange,author-written
+"I received the wrong product, please send the right one",Returns,wrong_item_or_exchange,author-written
+You sent the wrong colour,Returns,wrong_item_or_exchange,author-written
+Is it possible to exchange an item without the original box?,Returns,wrong_item_or_exchange,author-written
+"I need one size up, can I swap?",Returns,wrong_item_or_exchange,author-written
+"not the jumper I ordered, this one is grey",Returns,wrong_item_or_exchange,author-written
+One of the three items is missing from my parcel,Shipping,part_missing_or_lost,author-written
+The box came but the belt was not in it,Shipping,part_missing_or_lost,author-written
+Only half of my order arrived,Shipping,part_missing_or_lost,author-written
+"I think my package is lost, it has been three weeks",Shipping,part_missing_or_lost,author-written
+The courier says it was handed over but nobody here has it,Shipping,part_missing_or_lost,author-written
+My delivery never came,Shipping,part_missing_or_lost,author-written
+"Two shirts were in the parcel, I ordered four and the rest has not come",Shipping,part_missing_or_lost,author-written
+The parcel was left in the rain at the wrong house,Shipping,part_missing_or_lost,author-written
+Package stuck in the depot for ten days,Shipping,part_missing_or_lost,author-written
+where is the rest of my order,Shipping,part_missing_or_lost,author-written
+"Hello, my order had five things in it and only four were in the parcel. Can you send the missing one?",Shipping,part_missing_or_lost,author-written
+tracking says delivered. it is not here,Shipping,part_missing_or_lost,author-written
+The parcel never arrived,Shipping,part_missing_or_lost,author-written
+"My package has disappeared, the tracking has not moved since the 3rd",Shipping,part_missing_or_lost,author-written
+missing item in my delivery,Shipping,part_missing_or_lost,author-written
+I waited all day and no parcel came,Shipping,part_missing_or_lost,author-written
+You forgot to put the socks in the box,Shipping,part_missing_or_lost,author-written
+"My neighbour did not get it, the shop did not get it, so where is my parcel?",Shipping,part_missing_or_lost,author-written
+The delivery was left outside and somebody took it,Shipping,part_missing_or_lost,author-written
+Still no delivery after a month,Shipping,part_missing_or_lost,author-written
+I want to cancel my subscription,Subscriptions,cancel_or_pause_subscription,author-written
+Please stop my membership from next month,Subscriptions,cancel_or_pause_subscription,author-written
+Can I pause my subscription while I am away?,Subscriptions,cancel_or_pause_subscription,author-written
+"Do not renew my plan, I no longer need it",Subscriptions,cancel_or_pause_subscription,author-written
+How do I end my membership?,Subscriptions,cancel_or_pause_subscription,author-written
+cancel my subscription now please,Subscriptions,cancel_or_pause_subscription,author-written
+I thought I had cancelled but the membership renewed,Subscriptions,cancel_or_pause_subscription,author-written
+Put my membership on hold for two months,Subscriptions,cancel_or_pause_subscription,author-written
+I do not want the yearly plan any more,Subscriptions,cancel_or_pause_subscription,author-written
+Switch my subscription from yearly to monthly,Subscriptions,cancel_or_pause_subscription,author-written
+"Hello, please end my membership at the end of this month and confirm it by email",Subscriptions,cancel_or_pause_subscription,author-written
+"I want to stop my subscription, it is too expensive",Subscriptions,cancel_or_pause_subscription,author-written
+How can I cancel the auto renewal?,Subscriptions,cancel_or_pause_subscription,author-written
+unsubscribe me from the monthly plan and stop taking the fee,Subscriptions,cancel_or_pause_subscription,author-written
+"My membership renewed by itself, I did not want that",Subscriptions,cancel_or_pause_subscription,author-written
+Could I skip a month of my subscription?,Subscriptions,cancel_or_pause_subscription,author-written
+Cancel membership,Subscriptions,cancel_or_pause_subscription,author-written
+I want to quit the premium plan,Subscriptions,cancel_or_pause_subscription,author-written
+Please freeze my membership until spring,Subscriptions,cancel_or_pause_subscription,author-written
+"I am not using my subscription any more, how do I end it?",Subscriptions,cancel_or_pause_subscription,author-written
+Please delete my account and all my data,Account details,close_account_or_stop_emails,author-written
+I want to close my account,Account details,close_account_or_stop_emails,author-written
+Take me off your mailing list,Account details,close_account_or_stop_emails,author-written
+Stop sending me marketing emails,Account details,close_account_or_stop_emails,author-written
+How do I unsubscribe from the newsletter?,Account details,close_account_or_stop_emails,author-written
+Remove my card from my account please,Account details,close_account_or_stop_emails,author-written
+"I get your adverts every day, please stop",Account details,close_account_or_stop_emails,author-written
+Can you erase my personal information,Account details,close_account_or_stop_emails,author-written
+"I changed my email, please update my profile",Account details,close_account_or_stop_emails,author-written
+Please change my phone number to the new one,Account details,close_account_or_stop_emails,author-written
+"Hello, please remove my account and delete everything you have stored about me",Account details,close_account_or_stop_emails,author-written
+I no longer want an account in your store,Account details,close_account_or_stop_emails,author-written
+how do i delete my profile,Account details,close_account_or_stop_emails,author-written
+"Please stop the promotional emails, I have asked before",Account details,close_account_or_stop_emails,author-written
+unsubscribe,Account details,close_account_or_stop_emails,author-written
+"Too much advertising in my inbox, take me off the list",Account details,close_account_or_stop_emails,author-written
+I want my personal data deleted,Account details,close_account_or_stop_emails,author-written
+No more newsletters please,Account details,close_account_or_stop_emails,author-written
+"Update my address, I have moved house",Account details,close_account_or_stop_emails,author-written
+"I got married, please change my last name on the account",Account details,close_account_or_stop_emails,author-written
+The app crashes every time I open it,Website problems,site_or_app_error,author-written
+I get error 500 on the payment page,Website problems,site_or_app_error,author-written
+Your website is down,Website problems,site_or_app_error,author-written
+The page stays white after I log in,Website problems,site_or_app_error,author-written
+The checkout button does nothing,Website problems,site_or_app_error,author-written
+"The app will not load my orders, it just spins",Website problems,site_or_app_error,author-written
+Pictures do not show on your site,Website problems,site_or_app_error,author-written
+It says something went wrong whenever I try to pay,Website problems,site_or_app_error,author-written
+Your site logs an error when I filter by size,Website problems,site_or_app_error,author-written
+The app freezes on the first screen since the update,Website problems,site_or_app_error,author-written
+"Hello, since this morning every page on your site shows an error, both on my phone and on my laptop",Website problems,site_or_app_error,author-written
+The app closes by itself when I tap on the basket,Website problems,site_or_app_error,author-written
+website not loading,Website problems,site_or_app_error,author-written
+The buy button is grey and cannot be clicked,Website problems,site_or_app_error,author-written
+Your page keeps freezing,Website problems,site_or_app_error,author-written
+I get a message that says page not found when I open my basket,Website problems,site_or_app_error,author-written
+The app is so slow that I give up every time,Website problems,site_or_app_error,author-written
+The menu on your site does not open on my tablet,Website problems,site_or_app_error,author-written
+There is a bug in the size filter,Website problems,site_or_app_error,author-written
+The site keeps going back to the first page when I pay,Website problems,site_or_app_error,author-written
+My account is locked,Sign-in,locked_account,author-written
+It says too many attempts and I cannot get in,Sign-in,locked_account,author-written
+"I am locked out, please help",Sign-in,locked_account,author-written
+You blocked my login and I do not know why,Sign-in,locked_account,author-written
+My account was suspended after I typed the wrong password,Sign-in,locked_account,author-written
+I cannot sign in on my new laptop,Sign-in,locked_account,author-written
+The code to log in never comes,Sign-in,locked_account,author-written
+Someone else got into my account and changed the password,Sign-in,locked_account,author-written
+"Hello, my account has been blocked since yesterday and I cannot log in to see my orders",Sign-in,locked_account,author-written
+Please unlock my account,Sign-in,locked_account,author-written
+account locked!! help,Sign-in,locked_account,author-written
+I typed my password wrong a few times and now I am blocked,Sign-in,locked_account,author-written
+It will not accept my password any more,Sign-in,locked_account,author-written
+I never receive the text message with the login code,Sign-in,locked_account,author-written
+How do I get back into my account,Sign-in,locked_account,author-written
+My login does not work after I changed my phone,Sign-in,locked_account,author-written
+I forgot which username I used,Sign-in,locked_account,author-written
+I am sure the password is right but I cannot sign in,Sign-in,locked_account,author-written
+"Please cancel my order 2210, it has not been sent yet",Orders,clear_other,author-written
+Can I still add a hat to the order I made this morning?,Orders,clear_other,author-written
+Change my order from two shirts to three,Orders,clear_other,author-written
+"I want to order by phone, is that possible",Orders,clear_other,author-written
+"Please make my order express, I need it on Friday",Orders,clear_other,author-written
+What is this 4 dollar handling fee on my order?,Orders,clear_other,author-written
+"I ordered this morning and want to take one item off, is it too late?",Orders,clear_other,author-written
+"Please cancel the order I just placed, I chose the wrong model",Orders,clear_other,author-written
+I need two more of the same mug added to my order,Orders,clear_other,author-written
+There is an extra fee on my order that I did not expect,Orders,clear_other,author-written
+Can I upgrade to faster delivery for order 338?,Orders,clear_other,author-written
+How do I place an order for 30 items?,Orders,clear_other,author-written
+Swap the red scarf in my order for a green one before you send it,Orders,clear_other,author-written
+"My order says 5 pieces, I meant to order 1",Orders,clear_other,author-written
+Is the black coat waterproof?,Product questions,clear_other,author-written
+What is the rucksack made of?,Product questions,clear_other,author-written
+Will the red dress come back in size 38?,Product questions,clear_other,author-written
+Do the boots run small?,Product questions,clear_other,author-written
+How do I wash the wool jumper?,Product questions,clear_other,author-written
+What are the measurements of the large bag?,Product questions,clear_other,author-written
+Does this shirt shrink?,Product questions,clear_other,author-written
+Is the sofa cover made of cotton?,Product questions,clear_other,author-written
+Which size should I take if I am between M and L?,Product questions,clear_other,author-written
+Do you still have the green boots in stock?,Product questions,clear_other,author-written
+Are you open on New Year's Day?,Store questions,clear_other,author-written
+Do you sell gift cards?,Store questions,clear_other,author-written
+How long do I have to return something?,Store questions,clear_other,author-written
+Do you give a student discount?,Store questions,clear_other,author-written
+Do you have a shop in the city centre?,Store questions,clear_other,author-written
+What are your opening hours?,Store questions,clear_other,author-written
+When does the summer sale start?,Store questions,clear_other,author-written
+What is your return policy?,Store questions,clear_other,author-written
+What do I get as a gold member?,Store questions,clear_other,author-written
+Can I buy a gift card in your shop?,Store questions,clear_other,author-written
+Do your prices include tax?,Store questions,clear_other,author-written
+How much is delivery to an island?,Shipping,clear_other,author-written
+"My parcel is late, when will it come?",Shipping,clear_other,author-written
+I gave the wrong street for my delivery,Shipping,clear_other,author-written
+When will my order arrive?,Shipping,clear_other,author-written
+Can you send my parcel to a different address?,Shipping,clear_other,author-written
+Why is shipping so expensive?,Shipping,clear_other,author-written
+What is the status of my delivery?,Shipping,clear_other,author-written
+The delivery is five days late,Shipping,clear_other,author-written
+How much is the membership per year?,Subscriptions,clear_other,author-written
+When does my subscription run out?,Subscriptions,clear_other,author-written
+Can I pay my membership bill by bank transfer?,Subscriptions,clear_other,author-written
+What does the subscription cost?,Subscriptions,clear_other,author-written
+How much do I still owe on my membership?,Subscriptions,clear_other,author-written
+I would like to extend my subscription for another year,Subscriptions,clear_other,author-written
+When is my next membership payment due?,Subscriptions,clear_other,author-written
+I want to pay the fee for my subscription,Subscriptions,clear_other,author-written
+"You have had my returned coat for two weeks, when is the refund coming?",Returns,clear_other,author-written
+How do I send back a jumper that is too small?,Returns,clear_other,author-written
+"I want to return these trousers, they are too long",Returns,clear_other,author-written
+Has my return arrived and when do I get the refund for it?,Returns,clear_other,author-written
+How do I print a return label?,Returns,clear_other,author-written
+Can I bring the shoes back to a shop?,Returns,clear_other,author-written
+"Another shop has the same jeans for 20 less, will you match it?",Billing disputes,clear_other,author-written
+My promo code is refused,Billing disputes,clear_other,author-written
+The price dropped the day after I bought it,Billing disputes,clear_other,author-written
+I paid for something that turned out to be out of stock,Billing disputes,clear_other,author-written
+Why is this shirt cheaper on another site?,Billing disputes,clear_other,author-written
+My discount code does not work,Billing disputes,clear_other,author-written
+I bought a jacket and the day after it was 30 percent off,Billing disputes,clear_other,author-written
+You sold me something that is not in stock,Billing disputes,clear_other,author-written
+"Thank you so much, all sorted now",No team,thanks_or_praise,author-written
+"Great service, thanks",No team,thanks_or_praise,author-written
+Just wanted to say your team is lovely,No team,thanks_or_praise,author-written
+"Problem solved, no need to reply",No team,thanks_or_praise,author-written
+"I love the new coat, thank you!",No team,thanks_or_praise,author-written
+"Perfect, thanks for the quick answer",No team,thanks_or_praise,author-written
+You were very helpful yesterday,No team,thanks_or_praise,author-written
+Five stars from me,No team,thanks_or_praise,author-written
+ok thanks,No team,thanks_or_praise,author-written
+Happy holidays to everyone at the store,No team,thanks_or_praise,author-written
+"Received, thank you",No team,thanks_or_praise,author-written
+"Best shop ever, keep it up",No team,thanks_or_praise,author-written
+"Hello, I just wanted to say how happy I am with everything. Please thank the person who packed it so nicely.",No team,thanks_or_praise,author-written
+thx!,No team,thanks_or_praise,author-written
+"Excellent, that is all I needed",No team,thanks_or_praise,author-written
+You guys are great,No team,thanks_or_praise,author-written
+"The parcel came early and everything is perfect, thank you",No team,thanks_or_praise,author-written
+"My refund came through, many thanks",No team,thanks_or_praise,author-written
+"No further questions, have a nice day",No team,thanks_or_praise,author-written
+Very pleased with my new boots,No team,thanks_or_praise,author-written
+Thank you for sorting out my login so fast,No team,thanks_or_praise,author-written
+I will tell all my friends about you,No team,thanks_or_praise,author-written
+"Super quick, love it",No team,thanks_or_praise,author-written
+"All good now, you can close this",No team,thanks_or_praise,author-written
+"We can put your website on the first page of search results, reply for a quote",No team,spam_or_sales_pitch,author-written
+"Congratulations, you have won a prize, click the link to claim it",No team,spam_or_sales_pitch,author-written
+Cheap loans approved in five minutes,No team,spam_or_sales_pitch,author-written
+"Dear sir, we are a manufacturer of plastic bags and offer the best price",No team,spam_or_sales_pitch,author-written
+Boost your followers today with our package,No team,spam_or_sales_pitch,author-written
+"I came across your site and noticed some SEO issues, can we talk?",No team,spam_or_sales_pitch,author-written
+Earn 5000 a week from home,No team,spam_or_sales_pitch,author-written
+"Invest in crypto now, guaranteed return",No team,spam_or_sales_pitch,author-written
+Our agency designs logos for shops like yours,No team,spam_or_sales_pitch,author-written
+Hot deals on printer ink for your office,No team,spam_or_sales_pitch,author-written
+"Your mailbox is full, confirm your password at this link",No team,spam_or_sales_pitch,author-written
+Please find attached our catalogue of LED lights,No team,spam_or_sales_pitch,author-written
+"Hello, I am a web designer and I would like to show you how your online store could sell more. Do you have ten minutes this week?",No team,spam_or_sales_pitch,author-written
+FREE VOUCHER!!! click here now,No team,spam_or_sales_pitch,author-written
+"Your invoice is overdue, open the attached file to avoid closure",No team,spam_or_sales_pitch,author-written
+"We supply cardboard boxes at the lowest price, minimum order 1,000",No team,spam_or_sales_pitch,author-written
+Do you need more customers? We can help with advertising,No team,spam_or_sales_pitch,author-written
+Lose weight fast with this one trick,No team,spam_or_sales_pitch,author-written
+"You have inherited a large sum, please send your bank details",No team,spam_or_sales_pitch,author-written
+Special offer on cleaning services for your office,No team,spam_or_sales_pitch,author-written
+"Our software can double your sales, book a demo",No team,spam_or_sales_pitch,author-written
+"Dear owner, your domain name will expire, pay here",No team,spam_or_sales_pitch,author-written
+Meet singles near you,No team,spam_or_sales_pitch,author-written
+We offer translation services at a good price,No team,spam_or_sales_pitch,author-written
+Buy verified reviews for your products,No team,spam_or_sales_pitch,author-written
+I want to speak to a person,No team,wants_a_human,author-written
+Can someone call me please,No team,wants_a_human,author-written
+Is there a real human there?,No team,wants_a_human,author-written
+"Stop sending me automatic replies, get me a manager",No team,wants_a_human,author-written
+Please ring me back this afternoon,No team,wants_a_human,author-written
+agent,No team,wants_a_human,author-written
+I need to talk to somebody about my problem,No team,wants_a_human,author-written
+Connect me to customer service,No team,wants_a_human,author-written
+Give me your phone number so I can talk to someone,No team,wants_a_human,author-written
+No bots please,No team,wants_a_human,author-written
+Can I speak to your supervisor,No team,wants_a_human,author-written
+let me chat with a live person,No team,wants_a_human,author-written
+"Hello, I do not want to explain this in writing. Please have someone call me tomorrow morning.",No team,wants_a_human,author-written
+speak to human,No team,wants_a_human,author-written
+Why can I not reach anyone by phone?,No team,wants_a_human,author-written
+Is anybody there who can talk to me?,No team,wants_a_human,author-written
+What number can I call?,No team,wants_a_human,author-written
+Let me talk to the person in charge,No team,wants_a_human,author-written
+I would like a call back,No team,wants_a_human,author-written
+I don't want to talk to a computer,No team,wants_a_human,author-written
+Transfer me to an employee please,No team,wants_a_human,author-written
+customer service please,No team,wants_a_human,author-written
+representative!!,No team,wants_a_human,author-written
+Can one of your colleagues contact me?,No team,wants_a_human,author-written
+This is the worst shop I have ever used,No team,complaint_without_detail,author-written
+I am very disappointed,No team,complaint_without_detail,author-written
+"Terrible service, never again",No team,complaint_without_detail,author-written
+Why does nobody answer my messages?,No team,complaint_without_detail,author-written
+I have written three times and heard nothing,No team,complaint_without_detail,author-written
+You people are useless,No team,complaint_without_detail,author-written
+Still waiting for a reply,No team,complaint_without_detail,author-written
+This is a joke,No team,complaint_without_detail,author-written
+I am really unhappy with how I was treated,No team,complaint_without_detail,author-written
+What a disaster from start to finish,No team,complaint_without_detail,author-written
+Not good enough. Sort it out.,No team,complaint_without_detail,author-written
+Nobody is helping me,No team,complaint_without_detail,author-written
+"Hello, I have been a customer for years and I have never been treated like this. I am very upset.",No team,complaint_without_detail,author-written
+Worst experience of my life,No team,complaint_without_detail,author-written
+You should be ashamed,No team,complaint_without_detail,author-written
+I am losing my patience,No team,complaint_without_detail,author-written
+Why is this taking so long?,No team,complaint_without_detail,author-written
+No reply for two weeks. Is this how you treat customers?,No team,complaint_without_detail,author-written
+Very bad,No team,complaint_without_detail,author-written
+I will never buy here again,No team,complaint_without_detail,author-written
+Your colleague was rude to me,No team,complaint_without_detail,author-written
+What kind of company is this,No team,complaint_without_detail,author-written
+"One star, and that is generous",No team,complaint_without_detail,author-written
+I am so angry right now,No team,complaint_without_detail,author-written
+"nobody answers, nobody cares",No team,complaint_without_detail,author-written
+Are you hiring at the moment?,No team,jobs,author-written
+I would like to apply for a job in your warehouse,No team,jobs,author-written
+Attached is my CV for the sales position,No team,jobs,author-written
+Do you offer internships for students?,No team,jobs,author-written
+Who do I contact about work in your store?,No team,jobs,author-written
+I had an interview last week and have not heard back,No team,jobs,author-written
+Any part-time jobs for the weekend?,No team,jobs,author-written
+What is the salary for the driver role?,No team,jobs,author-written
+"Hello, I am a student and I am looking for a summer job. Do you need help in one of your shops?",No team,jobs,author-written
+Do you have open positions in customer service?,No team,jobs,author-written
+How can I send you my application?,No team,jobs,author-written
+I would love to work for you,No team,jobs,author-written
+Is the job in the warehouse still free?,No team,jobs,author-written
+"Looking for an apprenticeship, do you take people?",No team,jobs,author-written
+When will I hear back about my application?,No team,jobs,author-written
+Do you need drivers?,No team,jobs,author-written
+Can my son do a work placement with you?,No team,jobs,author-written
+"I am a journalist writing about online shops, who can I interview?",No team,press_partnership_wholesale,author-written
+We would like to stock your products in our boutique,No team,press_partnership_wholesale,author-written
+Do you do wholesale prices for resellers?,No team,press_partnership_wholesale,author-written
+"I have 40,000 followers and would love to work with you",No team,press_partnership_wholesale,author-written
+Our charity is looking for sponsors for a run,No team,press_partnership_wholesale,author-written
+Would you like to be a guest on our podcast?,No team,press_partnership_wholesale,author-written
+We are interested in becoming a supplier,No team,press_partnership_wholesale,author-written
+Can I use your photos in our magazine?,No team,press_partnership_wholesale,author-written
+Looking for a partnership with your brand,No team,press_partnership_wholesale,author-written
+School project: can we ask you some questions about your company?,No team,press_partnership_wholesale,author-written
+"Hello, I own three shops and would like to sell your bags. Who can I talk to about trade terms?",No team,press_partnership_wholesale,author-written
+I write for a local paper and need a quote from your management,No team,press_partnership_wholesale,author-written
+Do you work with influencers?,No team,press_partnership_wholesale,author-written
+We make handmade candles and want to sell them through you,No team,press_partnership_wholesale,author-written
+Would you donate a prize for our school raffle?,No team,press_partnership_wholesale,author-written
+Bulk discount for companies?,No team,press_partnership_wholesale,author-written
+I would like to propose a cooperation between our companies,No team,press_partnership_wholesale,author-written
+Do you have an affiliate programme?,No team,press_partnership_wholesale,author-written
+We are filming a documentary and would like to film in your store,No team,press_partnership_wholesale,author-written
+I want to open a franchise,No team,press_partnership_wholesale,author-written
+Who is responsible for purchasing at your company?,No team,press_partnership_wholesale,author-written
+Is this the dentist?,No team,off_topic_wrong_number,author-written
+What will the weather be tomorrow?,No team,off_topic_wrong_number,author-written
+"Hi Anna, are we still on for dinner tonight?",No team,off_topic_wrong_number,author-written
+"Sorry, wrong number",No team,off_topic_wrong_number,author-written
+Can you help me with my maths homework,No team,off_topic_wrong_number,author-written
+Tell me a joke,No team,off_topic_wrong_number,author-written
+I would like to book a table for four,No team,off_topic_wrong_number,author-written
+"My flight was cancelled, what should I do",No team,off_topic_wrong_number,author-written
+Who won the match last night?,No team,off_topic_wrong_number,author-written
+Please bring milk when you come home,No team,off_topic_wrong_number,author-written
+How do I fix my washing machine at home?,No team,off_topic_wrong_number,author-written
+Can you recommend a good film?,No team,off_topic_wrong_number,author-written
+"Hello, is this the office of the vet? My dog needs an appointment.",No team,off_topic_wrong_number,author-written
+When does the next bus leave?,No team,off_topic_wrong_number,author-written
+who is this,No team,off_topic_wrong_number,author-written
+Happy birthday grandma!,No team,off_topic_wrong_number,author-written
+Can you send me a recipe for pancakes,No team,off_topic_wrong_number,author-written
+What time is it in Tokyo?,No team,off_topic_wrong_number,author-written
+I need a taxi to the airport,No team,off_topic_wrong_number,author-written
+Did you see the news today?,No team,off_topic_wrong_number,author-written
+"My electricity has gone out, when will it be back?",No team,off_topic_wrong_number,author-written
+"Hey, are you coming to the party on Saturday?",No team,off_topic_wrong_number,author-written
+I want to renew my passport,No team,off_topic_wrong_number,author-written
+How tall is the highest mountain?,No team,off_topic_wrong_number,author-written
+You will hear from my lawyer,No team,legal_threat,author-written
+I am going to report you to the consumer authority,No team,legal_threat,author-written
+I am taking you to court,No team,legal_threat,author-written
+This is my final notice before legal action,No team,legal_threat,author-written
+My solicitor will contact you next week,No team,legal_threat,author-written
+I will report this company for fraud,No team,legal_threat,author-written
+Expect a letter from my attorney,No team,legal_threat,author-written
+I have filed a complaint against you with the ombudsman,No team,legal_threat,author-written
+"Hello, unless this is settled within seven days I will take legal steps against your company.",No team,legal_threat,author-written
+I will sue you,No team,legal_threat,author-written
+My lawyer has been informed,No team,legal_threat,author-written
+You are breaking the law and I will prove it,No team,legal_threat,author-written
+This will end in court,No team,legal_threat,author-written
+I will go to the police about this,No team,legal_threat,author-written
+I know my rights as a consumer,No team,legal_threat,author-written
+"Consider this a formal complaint, legal proceedings will follow",No team,legal_threat,author-written
+hello,No team,unclear,author-written
+?,No team,unclear,author-written
+hi are you there,No team,unclear,author-written
+I have a question,No team,unclear,author-written
+help,No team,unclear,author-written
+Please see below,No team,unclear,author-written
+it does not work,No team,unclear,author-written
+asdf,No team,unclear,author-written
+test,No team,unclear,author-written
+same as before,No team,unclear,author-written
+yes,No team,unclear,author-written
+Can you check this for me,No team,unclear,author-written
+about my last message,No team,unclear,author-written
+Any news?,No team,unclear,author-written
+order,No team,unclear,author-written
+see attached,No team,unclear,author-written
+hi,No team,unclear,author-written
+hello??,No team,unclear,author-written
+ok,No team,unclear,author-written
+no,No team,unclear,author-written
+I need help with something,No team,unclear,author-written
+Can someone help me,No team,unclear,author-written
+problem,No team,unclear,author-written
+Please fix,No team,unclear,author-written
+What about it?,No team,unclear,author-written
+can you look at that again,No team,unclear,author-written
+number 220,No team,unclear,author-written
+"I sent you something, did you get it",No team,unclear,author-written
+this one,No team,unclear,author-written
+so?,No team,unclear,author-written
+as I said on the phone,No team,unclear,author-written
+why,No team,unclear,author-written
+...,No team,unclear,author-written
+still the same problem,No team,unclear,author-written
+how do I do this,No team,unclear,author-written
+It happened again,No team,unclear,author-written
+Please add my new credit card and remove the old one,Account details,clear_other,author-written
+A service I never asked for was added to my account,Account details,clear_other,author-written
+My store credit is not showing,Account details,clear_other,author-written
+The search gives no results for anything,Website problems,clear_other,author-written
+My basket does not update when I remove something,Website problems,clear_other,author-written
+My credit card is refused at the checkout,Website problems,clear_other,author-written

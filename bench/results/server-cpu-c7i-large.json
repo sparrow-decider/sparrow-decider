@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-22",
+ "machine": "AWS c7i.large (2 vCPU), us-east-1, Amazon Linux 2023",
+ "units": "ms",
+ "question": "one choice question, 4 options",
+ "runs": 1,
+ "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+ "version": "0.2.0",
+ "numpy": "2.5.5",
+ "python": "3.12.16",
+ "threads": 1,
+ "import_s": 0.057,
+ "models": {
+  "nano-general(bundled)": {
+   "load_s": 0.03,
+   "short_11_words": {
+    "n": 2000,
+    "p50": 0.532,
+    "p95": 0.666,
+    "p99": 0.734
+   },
+   "long_about_180_words": {
+    "n": 2000,
+    "p50": 1.292,
+    "p95": 1.619,
+    "p99": 1.73
+   }
+  },
+  "sparrow-micro-general-v1.1.sparrow": {
+   "load_s": 0.091,
+   "short_11_words": {
+    "n": 2000,
+    "p50": 0.939,
+    "p95": 1.108,
+    "p99": 1.158
+   },
+   "long_about_180_words": {
+    "n": 2000,
+    "p50": 1.164,
+    "p95": 1.764,
+    "p99": 2.214
+   }
+  },
+  "sparrow-tiny-general-v1.0.sparrow": {
+   "load_s": 0.226,
+   "short_11_words": {
+    "n": 300,
+    "p50": 39.139,
+    "p95": 40.654,
+    "p99": 44.959
+   },
+   "long_about_180_words": {
+    "n": 300,
+    "p50": 111.715,
+    "p95": 114.774,
+    "p99": 118.028
+   }
+  },
+  "sparrow-small-general-v1.0.sparrow": {
+   "load_s": 0.544,
+   "short_11_words": {
+    "n": 300,
+    "p50": 126.653,
+    "p95": 129.218,
+    "p99": 133.87
+   },
+   "long_about_180_words": {
+    "n": 300,
+    "p50": 335.666,
+    "p95": 342.032,
+    "p99": 349.353
+   }
+  }
+ }
+}

@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sparrowdecider.com/</loc></url>
+  <url><loc>https://sparrowdecider.com/use-cases/</loc></url>
   <url><loc>https://sparrowdecider.com/models/</loc></url>
-  <url><loc>https://sparrowdecider.com/architecture/</loc></url>
+  <url><loc>https://sparrowdecider.com/models/pico/</loc></url>
+  <url><loc>https://sparrowdecider.com/models/nano/</loc></url>
+  <url><loc>https://sparrowdecider.com/models/micro/</loc></url>
+  <url><loc>https://sparrowdecider.com/models/tiny/</loc></url>
+  <url><loc>https://sparrowdecider.com/models/small/</loc></url>
+  <url><loc>https://sparrowdecider.com/kit/</loc></url>
+  <url><loc>https://sparrowdecider.com/how-it-works/</loc></url>
   <url><loc>https://sparrowdecider.com/benchmarks/</loc></url>
+  <url><loc>https://sparrowdecider.com/limits/</loc></url>
+  <url><loc>https://sparrowdecider.com/quickstart/</loc></url>
+  <url><loc>https://sparrowdecider.com/pricing/</loc></url>
+  <url><loc>https://sparrowdecider.com/guide/</loc></url>
+  <url><loc>https://sparrowdecider.com/faq/</loc></url>
+  <url><loc>https://sparrowdecider.com/about/</loc></url>
   <url><loc>https://sparrowdecider.com/contact/</loc></url>
 </urlset>

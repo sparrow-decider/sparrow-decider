@@ -27,10 +27,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent            # publishing/hf
 REPO_ROOT = HERE.parent.parent                    # sparrow-decider
-DEFAULT_LAB = Path.home() / "sparrow-decider-lab"
 
 COLLECTION_TITLE = "Sparrow Decider"
-COLLECTION_DESC = "Decision models from 47 MB down to a few KB. Unofficial; not an AWS or Strands product."
+COLLECTION_DESC = "Decision models from 47 MB down to a few KB. Independent project; not affiliated with Google, AWS or the Strands team."
 
 # repo name -> version tag, files (source relative to --lab-dir unless it starts with "repo:"),
 # expected sha256, third-party licence file, collection note.
@@ -77,7 +76,7 @@ MODELS: dict[str, dict] = {
                                                "c799378614820e6823cdb8d52ea9dad966ccd29d70bf519004d72fa618c8c14e"),
         },
         "third_party": "LICENSE-potion-base-8M.txt",
-        "note": "7.6 MB, full vocabulary. 0.22 ms per decision on a laptop core (C).",
+        "note": "7.6 MB, full vocabulary. 0.94 ms per decision on one server core.",
     },
     "sparrow-tiny-general": {
         "tag": "v1.0",
@@ -86,7 +85,7 @@ MODELS: dict[str, dict] = {
                                                   "64b3a9dd2ed5e963685a16ae43ae24acff6eb042fa529c4baf36b9bce82ad7df"),
         },
         "third_party": "LICENSE-ettin.txt",
-        "note": "17.9 MB, Ettin 32M encoder. 23 ms per decision on a laptop core (numpy).",
+        "note": "17.9 MB, Ettin 32M encoder. 39 ms per decision on one server core.",
     },
     "sparrow-small-general": {
         "tag": "v1.0",
@@ -95,7 +94,7 @@ MODELS: dict[str, dict] = {
                                                    "2dc6e280b4d2a963b5c072b882060c62d0fe59aa5edc084415d88a984bf98921"),
         },
         "third_party": "LICENSE-ettin.txt",
-        "note": "47 MB, Ettin 68M encoder, the most general tier. 64 ms per decision on a laptop core (numpy).",
+        "note": "47 MB, Ettin 68M encoder, the most general tier. 127 ms per decision on one server core.",
     },
 }
 
@@ -149,11 +148,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="verify checksums and print the plan; no network calls, no token needed")
     ap.add_argument("--only", action="append", choices=sorted(MODELS), metavar="REPO",
                     help=f"limit to one repo (repeatable): {', '.join(MODELS)}")
-    ap.add_argument("--lab-dir", type=Path, default=Path(os.environ.get("SPARROW_LAB", DEFAULT_LAB)),
-                    help=f"folder with release-assets/ and release-assets-v0.2.0/ (default: {DEFAULT_LAB})")
+    ap.add_argument("--lab-dir", type=Path, default=os.environ.get("SPARROW_LAB"),
+                    help=f"folder with release-assets/ and release-assets-v0.2.0/ (default: $SPARROW_LAB)")
     ap.add_argument("--no-collection", action="store_true", help="skip creating/updating the collection")
     ap.add_argument("--no-tag", action="store_true", help="skip creating the version tags")
     args = ap.parse_args(argv)
+    if not args.lab_dir and not args.make_public:
+        ap.error("give --lab-dir, or set SPARROW_LAB, to the folder that holds the release assets")
 
     org = os.environ.get("HF_ORG", "sparrow-decider")
     names = args.only or list(MODELS)

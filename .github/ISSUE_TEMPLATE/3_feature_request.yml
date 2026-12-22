@@ -1,0 +1,21 @@
+name: A request
+description: A decision you want to make, or something that is missing
+labels: [enhancement]
+body:
+  - type: textarea
+    id: decision
+    attributes:
+      label: What decision does your software need to make?
+      description: The question, the possible answers, and how often it is asked.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today, and what is wrong with that?
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like Sparrow to do?
+    validations:
+      required: true

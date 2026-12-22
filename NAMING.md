@@ -35,4 +35,4 @@ answer shapes.
 | Compiled pico header | `sparrow_pico_<spec>.h`, API prefix `<spec>_` |
 | Benchmarks | `bench/results/<bench>-<id>.json` |
 
-Unofficial community project. Not an AWS or Strands product.
+Independent project. Not affiliated with Google, AWS or the Strands team.

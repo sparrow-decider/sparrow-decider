@@ -44,7 +44,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev]" scikit-learn
       - run: pytest -q
 
   build:
@@ -92,6 +92,8 @@ jobs:
           /tmp/smoke/bin/pip install dist/*.whl
           cd /tmp && /tmp/smoke/bin/python -c "import sparrow_decider as s; print(s.available_models()); s.Decider.load()"
           /tmp/smoke/bin/sparrow-decider --help > /dev/null
+      - name: The README's first example must work with this wheel
+        run: tests/readme_gate.sh dist/*.whl
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: dist
@@ -113,6 +115,22 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+
+  # Runs only after an upload to PyPI, not for TestPyPI. PyPI needs a moment to serve a new version, so it retries.
+  # When it has passed, main may show this README.
+  readme-gate:
+    needs: publish-pypi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: |
+          v=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          for i in 1 2 3 4 5 6 7 8 9 10; do tests/readme_gate.sh "sparrow-decider==$v" && exit 0; sleep 30; done; exit 1
 
   publish-testpypi:
     needs: build

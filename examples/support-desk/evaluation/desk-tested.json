@@ -1,0 +1,31 @@
+{
+  "name": "Online store support desk",
+  "model": "sparrow-nano-general-v1.1",
+  "ready_model": {
+    "file": "online-store.sparrow",
+    "cutoff": 0.8
+  },
+  "question": "Which team should handle this customer message?",
+  "teams": {
+    "Shipping": "where a parcel is, late or missing delivery, wrong delivery address, shipping cost",
+    "Orders": "add, change or cancel items in an order, delivery speed, unexpected fee or wrong quantity on an order",
+    "Returns": "send back a product with the wrong size, wrong colour or a stain, and refund status for a return",
+    "Billing disputes": "charged for something not bought or already returned, price differences, promo code refused, item out of stock",
+    "Subscriptions": "subscription or membership fee, due date, amount owed, extension, pay the subscription bill",
+    "Sign-in": "forgotten username or password, lost phone, two-factor code, cannot log in",
+    "Account details": "change name, address, phone or payment method, a service added to or removed from the account, missing credit",
+    "Website problems": "the site is slow, search does not work, cart does not update, credit card is refused at checkout",
+    "Product questions": "details of one product: size, fit, material, washing, stains, stock",
+    "Store questions": "general store questions: membership levels, prices, opening and sale times, store policy"
+  },
+  "cutoff": 0.9,
+  "urgency": {
+    "enabled": false,
+    "question": "How soon does this message need an answer?",
+    "levels": [
+      "can wait: a general question or thanks",
+      "today: a problem that slows the customer",
+      "now: money is being lost, or the customer is locked out"
+    ]
+  }
+}

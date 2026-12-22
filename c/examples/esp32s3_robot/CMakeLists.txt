@@ -1,4 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
 set(EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/../../sparrow")
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+# Working memory is sized for the two nano models. For micro: idf.py -DSPARROW_MAX_DIM=256 -DSPARROW_MAX_HIDDEN=384 build
+if(NOT SPARROW_MAX_DIM)
+  set(SPARROW_MAX_DIM 128)
+endif()
+if(NOT SPARROW_MAX_HIDDEN)
+  set(SPARROW_MAX_HIDDEN 128)
+endif()
+idf_build_set_property(COMPILE_DEFINITIONS "SPARROW_MAX_DIM=${SPARROW_MAX_DIM}" APPEND)
+idf_build_set_property(COMPILE_DEFINITIONS "SPARROW_MAX_HIDDEN=${SPARROW_MAX_HIDDEN}" APPEND)
 project(sparrow_robot)

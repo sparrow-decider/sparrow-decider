@@ -1,0 +1,773 @@
+{
+ "split": "test",
+ "messages": 1002,
+ "most_common_team": 10.0,
+ "arms": {
+  "nano shipped": {
+   "accuracy": 54.3,
+   "by_seed": [
+    54.3,
+    54.3,
+    54.3
+   ],
+   "ci95": [
+    51.2,
+    57.4
+   ],
+   "alone": 0.0,
+   "alone_by_seed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_alone": null,
+   "wrong_by_seed": [
+    null,
+    null,
+    null
+   ],
+   "cutoffs": [
+    null,
+    null,
+    null
+   ],
+   "per_team": {
+    "Shipping": 63.2,
+    "Orders": 40.0,
+    "Returns": 79.6,
+    "Billing disputes": 16.2,
+    "Subscriptions": 93.6,
+    "Sign-in": 88.9,
+    "Account details": 11.8,
+    "Website problems": 78.6,
+    "Product questions": 31.1,
+    "Store questions": 34.6
+   }
+  },
+  "nano 50": {
+   "accuracy": 65.2,
+   "by_seed": [
+    63.3,
+    65.6,
+    66.8
+   ],
+   "ci95": [
+    62.8,
+    67.6
+   ],
+   "alone": 16.5,
+   "alone_by_seed": [
+    0.0,
+    49.4,
+    0.0
+   ],
+   "wrong_alone": 14.7,
+   "wrong_by_seed": [
+    null,
+    14.7,
+    null
+   ],
+   "cutoffs": [
+    null,
+    0.733,
+    null
+   ],
+   "per_team": {
+    "Shipping": 55.3,
+    "Orders": 43.5,
+    "Returns": 85.1,
+    "Billing disputes": 53.8,
+    "Subscriptions": 82.6,
+    "Sign-in": 85.9,
+    "Account details": 61.3,
+    "Website problems": 83.8,
+    "Product questions": 60.4,
+    "Store questions": 43.9
+   }
+  },
+  "nano 200": {
+   "accuracy": 77.2,
+   "by_seed": [
+    77.3,
+    76.5,
+    77.8
+   ],
+   "ci95": [
+    75.1,
+    79.4
+   ],
+   "alone": 73.8,
+   "alone_by_seed": [
+    71.8,
+    73.5,
+    76.0
+   ],
+   "wrong_alone": 12.7,
+   "wrong_by_seed": [
+    12.5,
+    13.2,
+    12.5
+   ],
+   "cutoffs": [
+    0.641,
+    0.658,
+    0.631
+   ],
+   "per_team": {
+    "Shipping": 61.3,
+    "Orders": 66.3,
+    "Returns": 85.8,
+    "Billing disputes": 73.0,
+    "Subscriptions": 88.3,
+    "Sign-in": 94.6,
+    "Account details": 73.5,
+    "Website problems": 91.3,
+    "Product questions": 77.0,
+    "Store questions": 63.2
+   }
+  },
+  "nano 1000": {
+   "accuracy": 87.7,
+   "by_seed": [
+    87.3,
+    87.4,
+    88.3
+   ],
+   "ci95": [
+    86.0,
+    89.4
+   ],
+   "alone": 94.8,
+   "alone_by_seed": [
+    95.3,
+    94.6,
+    94.6
+   ],
+   "wrong_alone": 9.4,
+   "wrong_by_seed": [
+    9.7,
+    9.7,
+    8.9
+   ],
+   "cutoffs": [
+    0.45,
+    0.473,
+    0.468
+   ],
+   "per_team": {
+    "Shipping": 78.6,
+    "Orders": 79.7,
+    "Returns": 91.3,
+    "Billing disputes": 89.5,
+    "Subscriptions": 91.1,
+    "Sign-in": 97.6,
+    "Account details": 80.4,
+    "Website problems": 94.2,
+    "Product questions": 89.6,
+    "Store questions": 83.5
+   }
+  },
+  "micro shipped": {
+   "accuracy": 57.7,
+   "by_seed": [
+    57.7,
+    57.7,
+    57.7
+   ],
+   "ci95": [
+    54.7,
+    60.8
+   ],
+   "alone": 19.5,
+   "alone_by_seed": [
+    18.6,
+    19.9,
+    20.1
+   ],
+   "wrong_alone": 10.6,
+   "wrong_by_seed": [
+    10.2,
+    10.6,
+    10.9
+   ],
+   "cutoffs": [
+    0.938,
+    0.929,
+    0.928
+   ],
+   "per_team": {
+    "Shipping": 47.2,
+    "Orders": 60.0,
+    "Returns": 81.6,
+    "Billing disputes": 50.5,
+    "Subscriptions": 93.6,
+    "Sign-in": 94.9,
+    "Account details": 10.3,
+    "Website problems": 86.4,
+    "Product questions": 38.7,
+    "Store questions": 5.6
+   }
+  },
+  "micro 50": {
+   "accuracy": 66.1,
+   "by_seed": [
+    64.9,
+    65.1,
+    68.4
+   ],
+   "ci95": [
+    63.7,
+    68.5
+   ],
+   "alone": 19.1,
+   "alone_by_seed": [
+    0.0,
+    57.3,
+    0.0
+   ],
+   "wrong_alone": 18.6,
+   "wrong_by_seed": [
+    null,
+    18.6,
+    null
+   ],
+   "cutoffs": [
+    null,
+    0.692,
+    null
+   ],
+   "per_team": {
+    "Shipping": 43.1,
+    "Orders": 49.5,
+    "Returns": 83.2,
+    "Billing disputes": 50.8,
+    "Subscriptions": 80.5,
+    "Sign-in": 90.9,
+    "Account details": 65.7,
+    "Website problems": 89.3,
+    "Product questions": 79.2,
+    "Store questions": 34.0
+   }
+  },
+  "micro 200": {
+   "accuracy": 78.6,
+   "by_seed": [
+    78.6,
+    77.3,
+    79.9
+   ],
+   "ci95": [
+    76.5,
+    80.7
+   ],
+   "alone": 67.8,
+   "alone_by_seed": [
+    72.0,
+    67.5,
+    64.0
+   ],
+   "wrong_alone": 9.0,
+   "wrong_by_seed": [
+    11.2,
+    9.0,
+    6.9
+   ],
+   "cutoffs": [
+    0.694,
+    0.727,
+    0.732
+   ],
+   "per_team": {
+    "Shipping": 58.2,
+    "Orders": 66.7,
+    "Returns": 88.0,
+    "Billing disputes": 78.4,
+    "Subscriptions": 85.5,
+    "Sign-in": 97.0,
+    "Account details": 75.0,
+    "Website problems": 92.6,
+    "Product questions": 85.5,
+    "Store questions": 61.1
+   }
+  },
+  "micro 1000": {
+   "accuracy": 88.6,
+   "by_seed": [
+    88.4,
+    88.4,
+    88.9
+   ],
+   "ci95": [
+    86.9,
+    90.2
+   ],
+   "alone": 95.2,
+   "alone_by_seed": [
+    95.5,
+    96.4,
+    93.6
+   ],
+   "wrong_alone": 8.7,
+   "wrong_by_seed": [
+    8.7,
+    9.8,
+    7.6
+   ],
+   "cutoffs": [
+    0.444,
+    0.433,
+    0.483
+   ],
+   "per_team": {
+    "Shipping": 77.4,
+    "Orders": 80.6,
+    "Returns": 91.6,
+    "Billing disputes": 93.7,
+    "Subscriptions": 92.9,
+    "Sign-in": 97.6,
+    "Account details": 80.9,
+    "Website problems": 93.5,
+    "Product questions": 91.8,
+    "Store questions": 84.1
+   }
+  },
+  "words 50": {
+   "accuracy": 50.9,
+   "by_seed": [
+    49.2,
+    49.5,
+    54.1
+   ],
+   "ci95": [
+    48.8,
+    53.0
+   ],
+   "alone": 0.0,
+   "alone_by_seed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_alone": null,
+   "wrong_by_seed": [
+    null,
+    null,
+    null
+   ],
+   "cutoffs": [
+    null,
+    null,
+    null
+   ],
+   "per_team": {
+    "Shipping": 32.7,
+    "Orders": 24.8,
+    "Returns": 66.7,
+    "Billing disputes": 34.8,
+    "Subscriptions": 63.1,
+    "Sign-in": 77.4,
+    "Account details": 54.9,
+    "Website problems": 67.6,
+    "Product questions": 58.2,
+    "Store questions": 35.2
+   }
+  },
+  "words 200": {
+   "accuracy": 77.6,
+   "by_seed": [
+    75.7,
+    77.1,
+    80.0
+   ],
+   "ci95": [
+    75.7,
+    79.5
+   ],
+   "alone": 66.5,
+   "alone_by_seed": [
+    63.8,
+    68.8,
+    67.0
+   ],
+   "wrong_alone": 8.8,
+   "wrong_by_seed": [
+    9.7,
+    9.1,
+    7.6
+   ],
+   "cutoffs": [
+    0.777,
+    0.728,
+    0.656
+   ],
+   "per_team": {
+    "Shipping": 62.9,
+    "Orders": 73.7,
+    "Returns": 83.8,
+    "Billing disputes": 75.1,
+    "Subscriptions": 84.8,
+    "Sign-in": 93.3,
+    "Account details": 67.6,
+    "Website problems": 89.3,
+    "Product questions": 78.6,
+    "Store questions": 66.4
+   }
+  },
+  "words 1000": {
+   "accuracy": 90.2,
+   "by_seed": [
+    90.4,
+    89.5,
+    90.5
+   ],
+   "ci95": [
+    88.5,
+    91.7
+   ],
+   "alone": 98.2,
+   "alone_by_seed": [
+    99.9,
+    97.2,
+    97.4
+   ],
+   "wrong_alone": 8.8,
+   "wrong_by_seed": [
+    9.5,
+    8.8,
+    8.0
+   ],
+   "cutoffs": [
+    0.242,
+    0.379,
+    0.418
+   ],
+   "per_team": {
+    "Shipping": 84.3,
+    "Orders": 85.7,
+    "Returns": 91.9,
+    "Billing disputes": 91.6,
+    "Subscriptions": 91.8,
+    "Sign-in": 97.0,
+    "Account details": 80.4,
+    "Website problems": 94.2,
+    "Product questions": 94.3,
+    "Store questions": 87.5
+   }
+  },
+  "pieces 50": {
+   "accuracy": 57.3,
+   "by_seed": [
+    58.3,
+    54.6,
+    59.1
+   ],
+   "ci95": [
+    55.2,
+    59.4
+   ],
+   "alone": 0.0,
+   "alone_by_seed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_alone": null,
+   "wrong_by_seed": [
+    null,
+    null,
+    null
+   ],
+   "cutoffs": [
+    null,
+    null,
+    null
+   ],
+   "per_team": {
+    "Shipping": 39.6,
+    "Orders": 32.1,
+    "Returns": 77.3,
+    "Billing disputes": 33.6,
+    "Subscriptions": 72.0,
+    "Sign-in": 77.4,
+    "Account details": 58.3,
+    "Website problems": 75.7,
+    "Product questions": 70.8,
+    "Store questions": 41.7
+   }
+  },
+  "pieces 200": {
+   "accuracy": 80.5,
+   "by_seed": [
+    80.2,
+    80.4,
+    80.9
+   ],
+   "ci95": [
+    78.7,
+    82.4
+   ],
+   "alone": 75.6,
+   "alone_by_seed": [
+    77.7,
+    77.7,
+    71.5
+   ],
+   "wrong_alone": 10.1,
+   "wrong_by_seed": [
+    11.6,
+    10.8,
+    8.0
+   ],
+   "cutoffs": [
+    0.691,
+    0.677,
+    0.634
+   ],
+   "per_team": {
+    "Shipping": 66.7,
+    "Orders": 73.0,
+    "Returns": 87.4,
+    "Billing disputes": 78.7,
+    "Subscriptions": 85.5,
+    "Sign-in": 90.9,
+    "Account details": 70.1,
+    "Website problems": 91.6,
+    "Product questions": 89.3,
+    "Store questions": 70.4
+   }
+  },
+  "pieces 1000": {
+   "accuracy": 89.9,
+   "by_seed": [
+    89.7,
+    89.3,
+    90.6
+   ],
+   "ci95": [
+    88.3,
+    91.4
+   ],
+   "alone": 98.0,
+   "alone_by_seed": [
+    100.0,
+    97.0,
+    97.0
+   ],
+   "wrong_alone": 9.0,
+   "wrong_by_seed": [
+    10.3,
+    9.1,
+    7.7
+   ],
+   "cutoffs": [
+    0.197,
+    0.409,
+    0.445
+   ],
+   "per_team": {
+    "Shipping": 82.7,
+    "Orders": 86.3,
+    "Returns": 90.6,
+    "Billing disputes": 91.9,
+    "Subscriptions": 89.4,
+    "Sign-in": 97.0,
+    "Account details": 79.9,
+    "Website problems": 92.9,
+    "Product questions": 95.3,
+    "Store questions": 89.7
+   }
+  },
+  "shuffled 1000": {
+   "accuracy": 11.6,
+   "by_seed": [
+    13.6,
+    11.5,
+    9.9
+   ],
+   "ci95": [
+    10.5,
+    12.9
+   ],
+   "alone": 0.0,
+   "alone_by_seed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wrong_alone": null,
+   "wrong_by_seed": [
+    null,
+    null,
+    null
+   ],
+   "cutoffs": [
+    null,
+    null,
+    null
+   ],
+   "per_team": {
+    "Shipping": 6.6,
+    "Orders": 8.6,
+    "Returns": 12.0,
+    "Billing disputes": 15.6,
+    "Subscriptions": 11.3,
+    "Sign-in": 13.8,
+    "Account details": 3.9,
+    "Website problems": 17.8,
+    "Product questions": 9.7,
+    "Store questions": 14.3
+   }
+  }
+ },
+ "differences": {
+  "nano 50 minus nano shipped": {
+   "points": 10.9,
+   "ci95": [
+    8.5,
+    13.4
+   ]
+  },
+  "nano 50 minus words 50": {
+   "points": 14.3,
+   "ci95": [
+    11.9,
+    16.6
+   ]
+  },
+  "nano 50 minus pieces 50": {
+   "points": 7.9,
+   "ci95": [
+    5.7,
+    10.1
+   ]
+  },
+  "nano 200 minus nano shipped": {
+   "points": 23.0,
+   "ci95": [
+    20.2,
+    25.8
+   ]
+  },
+  "nano 200 minus words 200": {
+   "points": -0.4,
+   "ci95": [
+    -2.2,
+    1.4
+   ]
+  },
+  "nano 200 minus pieces 200": {
+   "points": -3.3,
+   "ci95": [
+    -5.0,
+    -1.7
+   ]
+  },
+  "nano 1000 minus nano shipped": {
+   "points": 33.4,
+   "ci95": [
+    30.4,
+    36.5
+   ]
+  },
+  "nano 1000 minus words 1000": {
+   "points": -2.5,
+   "ci95": [
+    -3.8,
+    -1.2
+   ]
+  },
+  "nano 1000 minus pieces 1000": {
+   "points": -2.2,
+   "ci95": [
+    -3.5,
+    -0.9
+   ]
+  },
+  "micro 50 minus micro shipped": {
+   "points": 8.4,
+   "ci95": [
+    5.9,
+    11.0
+   ]
+  },
+  "micro 50 minus words 50": {
+   "points": 15.2,
+   "ci95": [
+    12.9,
+    17.4
+   ]
+  },
+  "micro 50 minus pieces 50": {
+   "points": 8.8,
+   "ci95": [
+    6.7,
+    10.9
+   ]
+  },
+  "micro 200 minus micro shipped": {
+   "points": 21.0,
+   "ci95": [
+    18.3,
+    23.7
+   ]
+  },
+  "micro 200 minus words 200": {
+   "points": 1.0,
+   "ci95": [
+    -0.8,
+    2.8
+   ]
+  },
+  "micro 200 minus pieces 200": {
+   "points": -1.9,
+   "ci95": [
+    -3.6,
+    -0.2
+   ]
+  },
+  "micro 1000 minus micro shipped": {
+   "points": 30.9,
+   "ci95": [
+    28.0,
+    33.8
+   ]
+  },
+  "micro 1000 minus words 1000": {
+   "points": -1.6,
+   "ci95": [
+    -2.8,
+    -0.3
+   ]
+  },
+  "micro 1000 minus pieces 1000": {
+   "points": -1.3,
+   "ci95": [
+    -2.5,
+    -0.1
+   ]
+  },
+  "micro 1000 minus nano 1000": {
+   "points": 0.9,
+   "ci95": [
+    0.1,
+    1.7
+   ]
+  }
+ },
+ "pass_bar": {
+  "S1": true,
+  "S2": {
+   "50": true,
+   "200": true,
+   "1000": true
+  },
+  "S3": {
+   "50": true,
+   "200": false,
+   "1000": false
+  },
+  "S4": true,
+  "S5": true,
+  "S6": true
+ }
+}

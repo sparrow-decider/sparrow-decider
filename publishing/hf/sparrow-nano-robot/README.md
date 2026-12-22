@@ -24,14 +24,14 @@ tags:
 
 A 1.11 MB decision model for robots. It answers yes/no (`noul`), pick-one (`choice`) and
 rate-on-a-scale (`score`) questions about a text state, and it reads `key: number` pairs such as
-`battery: 6%` as values, not just as words. It runs in **3.5 ms per decision on a $10 ESP32-S3**
-and in about 0.08 ms on a laptop core with the C runtime.
+`battery: 6%` as values, not just as words. It takes 3.5 ms at the median
+and 7.4 ms at the 95th percentile on one ESP32-S3 board (155 questions).
 
 Part of [Sparrow Decider](https://github.com/sparrow-decider/sparrow-decider), a family of decision
 models from 47 MB down to a few KB. Same question and answer shapes as
 [Strands Decider](https://github.com/strands-labs/strands-decider).
 
-> Unofficial community project. Not an AWS or Strands product.
+> Independent project. Not affiliated with Google, AWS or the Strands team.
 
 | | |
 |---|---|
@@ -50,7 +50,7 @@ models from 47 MB down to a few KB. Same question and answer shapes as
 - Fast, local decisions in a known domain where a 2B+ model is too slow or too big.
 
 **Out of scope:** open-ended language it never trained on, yes/no judgement tasks that need
-reasoning (see Limitations), and being the only safety mechanism on a physical system.
+reasoning (see Limitations), and being the only safety mechanism on a physical system. Do not use it to approve commands, payments or deletions.
 
 ## How to use
 
@@ -130,8 +130,6 @@ All numbers are from the project's
 | Where | Time per decision (p50) |
 |---|--:|
 | ESP32-S3, 240 MHz (int8 SIMD) | **3.5 ms** (first on-chip build: 73.5 ms) |
-| Laptop, 1 Apple M4 Pro core, C runtime | 0.08 ms (84.5 µs) |
-| Laptop, 1 core, numpy | 0.22 ms (RobotBench) |
 
 **Quality**
 
@@ -164,8 +162,9 @@ few mismatches are rounding near ties.
   times a learned function of the number.
 - **Data:** a general decision mix plus generated robot decisions (skill routing, sensor-driven
   action, yes/no checks, recovery, urgency, compare), with gold labels from rules.
-- **Teacher:** distilled from a Strands Decider 4B checkpoint (targets 50% teacher, 50% gold) on
-  about 430k decisions; per-kind temperature calibration.
+- **Teacher:** the author's own unofficial fine-tune of a 4B model, made with the open source Strands Decider
+  project. It is not one of that project's releases. Targets are 50% teacher and 50% gold on
+  about 430k decisions; one fitted temperature per question type.
 - **Compression:** int8 matrices with a per-row scale.
 
 Details: [research report](https://github.com/sparrow-decider/sparrow-decider/blob/main/research/REPORT.md).
@@ -182,7 +181,7 @@ Details: [research report](https://github.com/sparrow-decider/sparrow-decider/bl
   (Apache-2.0).
 - **Evaluation only:** Amazon MASSIVE 1.1 (CC BY 4.0), JevBench (MIT).
 
-Unofficial community project. Not an AWS or Strands product.
+Independent project. Not affiliated with Google, AWS or the Strands team.
 
 ## Contact
 
@@ -197,7 +196,7 @@ Unofficial community project. Not an AWS or Strands product.
   author  = {Raja P S, Vivek},
   title   = {Sparrow Decider: decision models from 47 MB down to a few KB},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/sparrow-decider/sparrow-decider}
 }
 ```

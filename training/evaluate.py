@@ -130,6 +130,8 @@ def main():
     ap.add_argument("--calib", nargs="*", default=[])
     a = ap.parse_args()
     args = json.load(open(f"{a.run}/args.json"))
+    import data as _data
+    _data.BRANCH = bool(args.get("branch"))
     dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(args["encoder"])
     if args.get("keep"):

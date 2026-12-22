@@ -16,10 +16,12 @@ writes C plus a held-out report.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import random
 import re
+import sys
 
 import numpy as np
 
@@ -117,8 +119,14 @@ def c_ident(s):
     return re.sub(r"\W", "_", s).strip("_").lower()
 
 
+def c_float(x):
+    """A valid C float literal: "0f" and "1f" are not, "0.0f" and "1.0f" are."""
+    t = f"{x:.7g}"
+    return (t if "." in t or "e" in t else t + ".0") + "f"
+
+
 def c_floats(a):
-    return ",".join(f"{x:.7g}f" for x in np.asarray(a, np.float32).reshape(-1))
+    return ",".join(c_float(x) for x in np.asarray(a, np.float32).reshape(-1))
 
 
 def emit_c(spec, heads, path):
@@ -206,11 +214,22 @@ def emit_c(spec, heads, path):
     open(path, "w").write("\n".join(L) + "\n")
 
 
+def need(path, how):
+    if not os.path.exists(path):
+        sys.exit(f"{path} is not there. {how}")
+    return path
+
+
 def cmd_build(a):
+    need(f"{a.work}/states.json", f"Run first: python training/pico_compile.py sample {a.spec} --work {a.work}")
+    teacher = need(a.teacher or f"{a.work}/teacher.jsonl", "Label the samples first: python training/label_decider.py CHECKPOINT "
+                   f"{a.work}/rows.jsonl {a.work}/teacher.jsonl")
+    if importlib.util.find_spec("torch") is None:
+        sys.exit("build needs torch: pip install torch")
     spec = json.load(open(a.spec))
     states = json.load(open(f"{a.work}/states.json"))
     rows = [json.loads(l) for l in open(f"{a.work}/rows.jsonl")]
-    tp = {json.loads(l)["i"]: json.loads(l)["probs"] for l in open(a.teacher or f"{a.work}/teacher.jsonl")}
+    tp = {json.loads(l)["i"]: json.loads(l)["probs"] for l in open(teacher)}
     X = np.array([featurize(spec, s) for s in states], np.float32)
     rng = np.random.RandomState(0)
     idx = rng.permutation(len(states))
@@ -255,17 +274,6 @@ def cmd_emit(a):
     print(h)
 
 
-def cmd_emit(a):
-    """Re-emit the C header from a finished build's heads.npz, without retraining."""
-    spec = json.load(open(a.spec))
-    z = np.load(f"{a.work}/heads.npz")
-    heads = {qn: (q, [(z[f"{qn}_{i}_w"], z[f"{qn}_{i}_b"]) for i in range(3)], 1.0) for qn, q in spec["questions"].items()}
-    os.makedirs(a.out, exist_ok=True)
-    h = os.path.join(a.out, f"sparrow_pico_{c_ident(spec['name'])}.h")
-    emit_c(spec, heads, h)
-    print(h)
-
-
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -286,6 +294,7 @@ def main():
     e.add_argument("--work", required=True)
     e.add_argument("--out", required=True)
     a = ap.parse_args()
+    need(a.spec, "Write a spec first: docs/quickstart/pico.md, step 1.")
     {"sample": cmd_sample, "build": cmd_build, "emit": cmd_emit}[a.cmd](a)
 
 

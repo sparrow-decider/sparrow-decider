@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support desk</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--line:#dfe3e8;--ink:#17202e;--soft:#566273;--main:#1f4fd1;--mainsoft:#e8eefc;--ok:#146c43;--oksoft:#e3f3ea;--warn:#8a4b00;--warnsoft:#fdf0dc;--bad:#a4262c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}
+h1{font-size:18px;margin:0}h2{font-size:17px;margin:0 0 4px}h3{font-size:15px;margin:0 0 6px}
+nav{display:flex;gap:2px;margin-top:8px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;color:var(--soft);white-space:nowrap}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--main);font-weight:600}
+.n{background:var(--warnsoft);color:var(--warn);border-radius:10px;padding:1px 8px;font-size:13px;font-weight:600}
+main.wrap{padding-top:18px;padding-bottom:70px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+button:hover,.btn:hover{border-color:#aab4c2}button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--main);border-color:var(--main);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
+select,input[type=search],textarea{border:1px solid #b9c2ce;border-radius:8px;background:#fff;padding:8px 10px;min-height:40px;max-width:100%}
+textarea{width:100%;min-height:150px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.stat b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.soft,.stat span{color:var(--soft);font-size:14px}p{margin:0 0 12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar input{flex:1;min-width:160px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;color:var(--soft);font-weight:600}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere}.tag{border-radius:6px;padding:2px 8px;font-size:13px;white-space:nowrap}
+#list button{white-space:nowrap}.sent{background:var(--mainsoft);color:#173c9e}.review{background:var(--warnsoft);color:var(--warn)}.done{background:var(--oksoft);color:var(--ok)}
+.quote{font-size:18px;line-height:1.5;margin:6px 0 16px}
+.pick{display:grid;gap:8px;max-width:560px}.pick button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:10px 14px;width:100%}
+.pick i{font-style:normal;color:var(--soft);font-size:13px;grid-column:1/-1}.pick em{font-style:normal;font-variant-numeric:tabular-nums}
+.meter{grid-column:1/-1;height:5px;border-radius:3px;background:#e8ebef;overflow:hidden}.meter span{display:block;height:100%;background:var(--main)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+#say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:10px 16px;max-width:92vw;display:flex;gap:14px;align-items:center}
+#say.err{background:var(--bad)}#say button{min-height:0;padding:2px 10px;background:none;color:#fff;border-color:#fff8}
+.verdict{background:var(--mainsoft);border-radius:8px;padding:12px 14px;margin-top:14px}.verdict p{margin:4px 0}.verdict.other{background:var(--warnsoft)}
+[hidden]{display:none!important}.empty{text-align:center;padding:36px 16px}
+@media(max-width:640px){nav button{padding:10px 9px}.wrap{padding:0 14px}.stats{gap:8px}.stat{padding:10px}.stat b{font-size:21px}.stat span{font-size:12.5px;line-height:1.3;display:block}
+#list thead{display:none}#list tr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+#list td{border:0;padding:0}#list td:last-child button{min-height:34px;padding:4px 10px;font-size:14px}#list td.msg{grid-column:1/-1}.card{padding:14px}.quote{font-size:17px}}
+</style>
+<header><div class="wrap">
+  <div class="top"><h1 id="name">Support desk</h1><a class="btn" href="/export.csv" download>Export CSV</a></div>
+  <nav aria-label="Pages"><button data-page="review">Review <span class="n" id="waiting">0</span></button><button data-page="all">Messages</button><button data-page="add">Add</button><button data-page="model">Accuracy</button></nav>
+</div></header>
+<main class="wrap">
+  <p class="soft" id="sample" hidden>Sample desk with made-up messages. Nothing here is kept.</p>
+  <div class="stats">
+    <div class="stat"><b id="c-sent">0</b><span>sent to a team without a person</span></div>
+    <div class="stat"><b id="c-review">0</b><span>waiting for a person</span></div>
+    <div class="stat"><b id="c-done">0</b><span>answered by a person</span></div>
+  </div>
+
+  <section data-view="review"><div id="reviewbox"></div></section>
+
+  <section data-view="all" hidden><div class="card">
+    <div class="bar"><input type="search" id="search" placeholder="Search messages" aria-label="Search messages">
+      <select id="f-status" aria-label="Status"><option value="">Any status</option><option value="sent">Sent</option><option value="review">Needs review</option><option value="done">Answered</option></select>
+      <select id="f-team" aria-label="Team"><option value="">Any team</option></select></div>
+    <table id="list"><thead><tr><th>Team</th><th>Status</th><th class="num">Probability</th><th>Message</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="row"><span class="soft" id="shown"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+  </div></section>
+
+  <section data-view="add" hidden><div class="card">
+    <h2>Add messages</h2><p class="soft">Paste messages with an empty line between them, or choose a CSV or JSON file with a "message" column. They stay on this computer.</p>
+    <label for="paste" class="soft">Messages</label><textarea id="paste"></textarea>
+    <div class="row"><button class="primary" id="doadd">Sort these messages</button><input type="file" id="file" accept=".csv,.tsv,.json,.jsonl,.txt" hidden><button id="choose">Choose a file</button></div>
+  </div></section>
+
+  <section data-view="model" hidden>
+    <div class="card" id="now"></div><div class="card" id="tunebox"></div>
+    <div class="card" id="urgbox"><h2>Urgency <span class="tag review">Preview</span></h2><p class="soft">Adds a guess at how soon each message needs an answer. We have not tested how often it is right. It never changes where a message goes.</p>
+      <label><input type="checkbox" id="urg"> Show urgency</label></div>
+    <div class="card"><h2>Remove all messages</h2><p class="soft">Deletes every message and answer in this desk. Export first if you need them. A tuned model stays.</p><button id="clear">Remove all messages</button></div>
+  </section>
+</main>
+<div id="say" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),pc=x=>x==null?"none":Math.round(100*x)+"%",prob=x=>x>=.995?">99%":pc(x);
+let S,page="review",off=0,sayT,poll;
+function el(tag,o={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(o))k in e?e[k]=v:e.setAttribute(k,v);e.append(...kids.filter(k=>k!=null));return e}
+const put=(box,...kids)=>box.replaceChildren(...kids.filter(k=>k!=null));
+function say(text,err,undo){clearTimeout(sayT);const s=$("#say");s.className=err?"err":"";s.replaceChildren(text);if(undo)s.append(el("button",{onclick:()=>{s.hidden=true;undo()}},"Undo"));s.hidden=false;sayT=setTimeout(()=>s.hidden=true,err?9000:5000)}
+async function get(u){const r=await fetch(u);if(!r.ok)throw Error((await r.json()).error);return r.json()}
+async function post(a,b={}){try{const r=await fetch("/api/"+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.error);return j}catch(e){say(e.message==="Failed to fetch"?"The desk has stopped. Start it again in the terminal.":e.message,true);return null}}
+async function refresh(){try{S=await get("/api/state")}catch(e){return say("The desk has stopped. Start it again in the terminal.",true)}
+  $("#name").textContent=document.title=S.name;$("#sample").hidden=!S.sample;$("#waiting").textContent=S.counts.review;
+  for(const k of["sent","review","done"])$("#c-"+k).textContent=S.counts[k];
+  if($("#f-team").options.length<2)for(const t of[...Object.keys(S.teams),S.no_team])$("#f-team").append(el("option",{},t));
+  if(page==="review")await review();if(page==="all")await list();if(page==="model")model()}
+function go(p){page=p;off=0;document.querySelectorAll("nav button").forEach(b=>b.dataset.page===p?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  document.querySelectorAll("[data-view]").forEach(v=>v.hidden=v.dataset.view!==p);refresh()}
+async function review(){const box=$("#reviewbox"),{rows}=await get("/api/messages?status=review");
+  if(!rows.length){const any=S.counts.sent+S.counts.done;box.replaceChildren(el("div",{className:"card empty"},el("h2",{},any?"Nothing is waiting":"No messages yet"),el("p",{className:"soft"},any?"Every message has an answer.":"Paste some messages or choose a file to begin."),el("button",{className:"primary",onclick:()=>go("add")},"Add messages")));return}
+  const m=rows[0],by=Object.entries(m.probabilities).sort((a,b)=>b[1]-a[1]);
+  const why={unsure:"The model is not sure enough about this one.","spot check":"Spot check: the model was sure, and one in "+S.spot_check+" of those is shown to you.","sent back":"You sent this one back."}[m.reason]||"";
+  const pick=async t=>{if(await post("answer",{id:m.id,team:t})){say(t===S.no_team?"Marked as no team":"Sent to "+t,false,async()=>{await post("reopen",{id:m.id});refresh()});refresh()}};
+  const other=el("select",{ariaLabel:"Another team"},el("option",{value:""},"Another team..."),...by.slice(3).map(([t])=>el("option",{},t)));other.onchange=()=>other.value&&pick(other.value);
+  box.replaceChildren(el("div",{className:"card"},el("div",{className:"soft"},why+(m.urgency?" Urgency (preview): "+m.urgency+".":"")),el("div",{className:"msg quote"},m.message),el("h3",{},"Which team should handle it?"),
+    el("div",{className:"pick"},...by.slice(0,3).map(([t,p])=>el("button",{onclick:()=>pick(t)},el("strong",{},t),el("em",{},prob(p)),el("i",{},S.teams[t]),el("div",{className:"meter"},el("span",{style:"width:"+100*p+"%"}))))),
+    el("div",{className:"row"},other,el("button",{onclick:()=>pick(S.no_team)},S.no_team),el("span",{className:"soft"},S.counts.review+" waiting, least sure first"))))}
+async function list(){const q=new URLSearchParams({status:$("#f-status").value,team:$("#f-team").value,search:$("#search").value,offset:off}),{total,rows,page:n}=await get("/api/messages?"+q);
+  const name={sent:"Sent",review:"Needs review",done:"Answered"};
+  $("#list tbody").replaceChildren(...rows.map(m=>el("tr",{},el("td",{},el("strong",{},m.team||m.suggested+"?")),el("td",{},el("span",{className:"tag "+m.status},name[m.status])),el("td",{className:"num"},prob(m.probability)),
+    el("td",{className:"msg"},m.message.length>400?m.message.slice(0,400)+"...":m.message,m.urgency?el("div",{className:"soft"},"Urgency (preview): "+m.urgency):null),el("td",{},m.status==="review"?null:el("button",{onclick:async()=>{await post("reopen",{id:m.id});say("Moved to review");refresh()}},"Wrong team")))));
+  $("#shown").textContent=total?(off+1)+" to "+(off+rows.length)+" of "+total:"No messages match";$("#prev").disabled=!off;$("#next").disabled=off+n>=total;$("#prev").onclick=()=>{off=Math.max(0,off-n);list()};$("#next").onclick=()=>{off+=n;list()}}
+function scores(b,a,common){const r=(n,x)=>el("tr",{},el("td",{},n),el("td",{className:"num"},pc(x.right)),el("td",{className:"num"},pc(x.alone)),el("td",{className:"num"},pc(x.wrong_alone)));
+  return el("table",{},el("thead",{},el("tr",{},el("th",{}),el("th",{className:"num"},"Right team"),el("th",{className:"num"},"Handled alone"),el("th",{className:"num"},"Wrong of those"))),el("tbody",{},r("Starting model",b),r("Tuned on your answers",a),el("tr",{},el("td",{},"Always the most common team"),el("td",{className:"num"},pc(common)),el("td"),el("td"))))}
+function versus(v){if(!v)return[el("p",{className:"soft",style:"margin-top:12px"},"A plain word-count classifier may do better once you have 200 or more answers. To see both here, stop the desk, run pip install scikit-learn, and tune again.")];
+  const rows=Object.entries(v.methods).filter(([n])=>n!=="tuned Sparrow").map(([n,x])=>n+": "+pc(x.right)+" right, "+pc(x.alone)+" handled alone, "+pc(x.wrong_alone)+" wrong of those");
+  return[el("div",{className:"verdict"+(v.verdict==="word counts"?" other":"")},el("strong",{},v.verdict==="word counts"?"A simpler method did better":v.verdict==="sparrow"?"Compared with a simpler method":"A simpler method did about as well"),el("p",{},v.advice),el("span",{className:"soft"},rows.join(". ")+"."))]}
+function model(){const t=S.tuned,done=S.counts.done,busy=S.job.state==="running",c=S.candidate;$("#urg").checked=S.urgency;$("#urgbox").hidden=!S.has_urgency;
+  put($("#now"),el("h2",{},t?"Tuned on "+t.labels+" of your messages":S.ready?"Ready-made model for an online store":"Not tuned yet"),
+    el("p",{},S.cutoff==null?"No cut-off is safe yet, so every message goes to a person.":"Messages at "+prob(S.cutoff)+" or above go straight to a team. The rest wait for a person. One in "+S.spot_check+" of the sure ones is also shown to you."),
+    t?null:S.ready?el("p",{className:"soft"},"It learned from 1,000 role-played messages and 535 that we wrote, and picked the right team for 861 of 1,002 other role-played ones. A word-count classifier with the same 1,000 role-played labels got 906. On 220 harder messages written by an AI agent it sent 50 to a team, 4 of them wrongly. Check it on your own messages."):el("p",{className:"soft"},"Before tuning the model often picks the wrong team, so the cut-off is high and most messages wait for a person."),
+    ...(t&&t.comparison&&t.comparison.verdict==="word counts"?versus(t.comparison):[]),
+    done?el("p",{className:"soft"},"People answered "+done+" messages and chose a different team for "+S.changed+" of them."):null,
+    t?el("button",{onclick:async()=>{if(await post("shipped")){say("The starting model is in use again");refresh()}}},"Go back to the starting model"):null);
+  const box=$("#tunebox");if(busy)box.replaceChildren(el("h2",{},"Tuning on this computer"),el("p",{className:"soft"},"Step "+S.job.step+" of "+S.job.steps+". You can keep working."),el("progress",{value:S.job.step,max:S.job.steps,ariaLabel:"Tuning"}));
+  else if(c)put(box,el("h2",{},"A tuned model is ready"),el("p",{className:"soft"},"Measured on "+c.labels+" answered messages. Each was scored by a trial model that had not seen it."),scores(c.untuned,c.held_out,c.common_team),
+    c.teams_with_under_5.length?el("p",{className:"soft",style:"margin-top:12px"},"Few examples, so expect mistakes: "+c.teams_with_under_5.join(", ")+"."):null,
+    c.held_out.right<=c.untuned.right?el("p",{style:"margin-top:12px"},"The starting model did as well or better, so we suggest you do not use this one yet."):null,
+    c.cutoff==null?el("p",{style:"margin-top:12px"},"With this few answers no cut-off is safe, so every message would go to a person."):null,
+    ...versus(c.comparison),
+    el("div",{className:"row"},el("button",{className:"primary",onclick:async()=>{if(await post("use")){say("The tuned model is in use");refresh()}}},"Use this model"),el("button",{onclick:async()=>{await post("discard");refresh()}},"Do not use it")));
+  else put(box,el("h2",{},"Tune on your answers"),el("p",{className:"soft"},"Your answers teach the model your teams. It takes minutes on this computer, and you see the result before it is used. Aim for 200 or more."),S.job.state==="failed"?el("p",{style:"color:var(--bad)"},"Tuning failed: "+S.job.error):null,
+    el("div",{className:"row"},el("button",{className:"primary",disabled:done<S.min_labels,onclick:async()=>{if(await post("tune"))refresh()}},"Tune now"),el("span",{className:"soft"},done+" answered, "+S.min_labels+" needed")));
+  clearTimeout(poll);if(busy)poll=setTimeout(refresh,1500)}
+async function add(text,name){const r=await post("add",{text,name});if(!r)return;$("#paste").value="";const n=r.added;say(n+(n===1?" message":" messages")+" added"+(r.skipped?", "+r.skipped+" already here":""));go("all")}
+$("#doadd").onclick=()=>$("#paste").value.trim()?add($("#paste").value,""):say("Paste a message first.",true);
+$("#choose").onclick=()=>$("#file").click();$("#file").onchange=async e=>{const f=e.target.files[0];if(f)await add(await f.text(),f.name);e.target.value=""};
+$("#urg").onchange=async e=>{await post("urgency",{on:e.target.checked});refresh()};
+$("#clear").onclick=async()=>{if(confirm("Remove every message and answer in this desk?")){await post("clear");refresh()}};
+let typing;$("#search").oninput=()=>{clearTimeout(typing);typing=setTimeout(()=>{off=0;list()},200)};$("#f-status").onchange=$("#f-team").onchange=()=>{off=0;list()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));go("review");
+</script>
+</html>

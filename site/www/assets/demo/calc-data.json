@@ -1,0 +1,258 @@
+{
+ "checked": "2026-12-22",
+ "currency": "USD",
+ "models": [
+  {
+   "id": "claude-haiku-5.5",
+   "vendor": "Anthropic",
+   "name": "Claude Haiku 5.5",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.5,
+   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "long_prompt_threshold_tokens": 100000,
+   "long_prompt_input_per_1m": 0.5,
+   "long_prompt_output_per_1m": 2.5
+  },
+  {
+   "id": "claude-haiku-4.5",
+   "vendor": "Anthropic",
+   "name": "Claude Haiku 4.5",
+   "input_per_1m": 1.0,
+   "output_per_1m": 5.0,
+   "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "id": "gpt-6-luna",
+   "vendor": "OpenAI",
+   "name": "GPT-6 Luna",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.5,
+   "source_url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "id": "gpt-5.4-mini",
+   "vendor": "OpenAI",
+   "name": "GPT-5.4 mini",
+   "input_per_1m": 0.75,
+   "output_per_1m": 4.5,
+   "source_url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "id": "gpt-5.4-nano",
+   "vendor": "OpenAI",
+   "name": "GPT-5.4 nano",
+   "input_per_1m": 0.2,
+   "output_per_1m": 1.25,
+   "source_url": "https://developers.openai.com/api/docs/pricing",
+   "shutdown_date": "2027-04-01"
+  },
+  {
+   "id": "gemini-3.8-flash",
+   "vendor": "Google",
+   "name": "Gemini 3.8 Flash",
+   "input_per_1m": 0.75,
+   "output_per_1m": 3.75,
+   "source_url": "https://aistudio.google.com/docs/pricing",
+   "price_change": {
+    "effective": "2027-01-01",
+    "input_per_1m": 1.5,
+    "output_per_1m": 7.5,
+    "cached_input_per_1m": 0.15,
+    "batch_input_per_1m": 0.75,
+    "batch_output_per_1m": 3.75
+   }
+  },
+  {
+   "id": "gemini-3.5-flash-lite",
+   "vendor": "Google",
+   "name": "Gemini 3.5 Flash-Lite",
+   "input_per_1m": 0.3,
+   "output_per_1m": 2.5,
+   "source_url": "https://aistudio.google.com/docs/pricing"
+  },
+  {
+   "id": "gemini-2.5-flash-lite",
+   "vendor": "Google",
+   "name": "Gemini 2.5 Flash-Lite",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.4,
+   "source_url": "https://aistudio.google.com/docs/pricing"
+  },
+  {
+   "id": "nova-micro",
+   "vendor": "Amazon",
+   "name": "Nova Micro",
+   "input_per_1m": 0.035,
+   "output_per_1m": 0.14,
+   "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+  },
+  {
+   "id": "nova-lite",
+   "vendor": "Amazon",
+   "name": "Nova Lite",
+   "input_per_1m": 0.06,
+   "output_per_1m": 0.24,
+   "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+  },
+  {
+   "id": "nova-2-lite",
+   "vendor": "Amazon",
+   "name": "Nova 2 Lite",
+   "input_per_1m": 0.33,
+   "output_per_1m": 2.75,
+   "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+  }
+ ],
+ "decision_apis": [
+  {
+   "id": "openai-decisions",
+   "vendor": "OpenAI",
+   "name": "Decisions API (GPT-6 Luna)",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.0,
+   "source_url": "https://openai.com/index/decisions-api/"
+  },
+  {
+   "id": "gemini-decision-2",
+   "vendor": "Google",
+   "name": "Gemini Decision 2 (and 1)",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.0,
+   "source_url": "https://aistudio.google.com/docs/pricing"
+  },
+  {
+   "id": "jev-1.16",
+   "vendor": "TypeSafe",
+   "name": "Jev 1.16",
+   "input_per_1m": 0.021,
+   "output_per_1m": 0.0,
+   "source_url": "https://docs.typesafe.ai/pricing",
+   "price_change": {
+    "effective": "2027-01-01",
+    "input_per_1m": 0.042
+   }
+  },
+  {
+   "id": "jev-1.14",
+   "vendor": "TypeSafe",
+   "name": "Jev 1.14",
+   "input_per_1m": 0.042,
+   "output_per_1m": 0.0,
+   "source_url": "https://docs.typesafe.ai/pricing"
+  },
+  {
+   "id": "clef-flash",
+   "vendor": "Cloudflare",
+   "name": "Clef-flash",
+   "input_per_1m": 0.038,
+   "output_per_1m": 0.0,
+   "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  {
+   "id": "clef-2",
+   "vendor": "Cloudflare",
+   "name": "Clef 2 (and Clef)",
+   "input_per_1m": 0.24,
+   "output_per_1m": 0.0,
+   "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  {
+   "id": "clef-omni",
+   "vendor": "Cloudflare",
+   "name": "Clef-omni",
+   "input_per_1m": 0.15,
+   "output_per_1m": 0.0,
+   "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  {
+   "id": "pplx-decider-v1.3",
+   "vendor": "Perplexity",
+   "name": "pplx-decider v1.3",
+   "input_per_1m": 0.02,
+   "output_per_1m": 0.0,
+   "source_url": "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+  },
+  {
+   "id": "pplx-decider-flash-v1.3",
+   "vendor": "Perplexity",
+   "name": "pplx-decider flash v1.3",
+   "input_per_1m": 0.01,
+   "output_per_1m": 0.0,
+   "source_url": "https://docs.perplexity.ai/docs/getting-started/pricing.md"
+  },
+  {
+   "id": "celeris-1.1-decision",
+   "vendor": "Celeris",
+   "name": "Celeris-1.1 Decision",
+   "input_per_1m": 0.004,
+   "output_per_1m": 0.0,
+   "source_url": "https://celeris.ai/pricing"
+  },
+  {
+   "id": "nemotron-3.5-decision-8b",
+   "vendor": "NVIDIA (hosted by DeepInfra)",
+   "name": "Nemotron 3.5 Decision 8B",
+   "input_per_1m": 0.042,
+   "output_per_1m": 0.0,
+   "source_url": "https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-decision-8b/endpoints"
+  },
+  {
+   "id": "liquid-d1.3",
+   "vendor": "Liquid AI",
+   "name": "d1.3",
+   "input_per_1m": 0.02,
+   "output_per_1m": 0.0,
+   "source_url": "https://www.liquid.ai/pricing.md"
+  },
+  {
+   "id": "glide",
+   "vendor": "Fastino",
+   "name": "GLiDE",
+   "input_per_1m": 0.04,
+   "output_per_1m": 0.0,
+   "source_url": "https://docs.fastino.ai/pricing"
+  },
+  {
+   "id": "gliner-2.5-decide",
+   "vendor": "Fastino",
+   "name": "GLiNER 2.5 Decide",
+   "input_per_1m": 0.03,
+   "output_per_1m": 0.0,
+   "source_url": "https://docs.fastino.ai/pricing"
+  },
+  {
+   "id": "microsoft-decision-1.1",
+   "vendor": "Microsoft",
+   "name": "Microsoft-Decision-1.1",
+   "input_per_1m": 0.042,
+   "output_per_1m": 0.0,
+   "source_url": "https://openrouter.ai/api/v1/models?output_modalities=all"
+  }
+ ],
+ "defaults": {
+  "model": "claude-haiku-5.5",
+  "requests_per_month": 100000,
+  "state_tokens": 450,
+  "question_tokens": 50,
+  "questions_per_request": 1,
+  "output_tokens_per_question": 10
+ },
+ "max_state_tokens": 512,
+ "latency_ms": {
+  "nova-micro": 593,
+  "claude-haiku-4.5": 826
+ },
+ "developer_hour": {
+  "usd": 93.39,
+  "source": "135,980 median US software developer wage (May 2025) / 0.70 wage share of employer cost (September 2026) / 2,080 hours",
+  "urls": [
+   "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+   "https://www.bls.gov/news.release/ecec.nr0.htm"
+  ]
+ },
+ "small_bill_hours": {
+  "value": 40,
+  "label": "JUDGEMENT",
+  "about": "A yearly bill smaller than one working week of a developer is not worth a project."
+ }
+}

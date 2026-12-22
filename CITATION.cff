@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use Sparrow Decider, please cite it."
-title: "Sparrow Decider: decision models from 47 MB down to a few KB"
+title: "Sparrow Decider: small decision models that run inside your own program"
 authors:
   - family-names: "Raja P S"
     given-names: "Vivek"
     email: "vivek@sparrowdecider.com"
 license: Apache-2.0
 repository-code: "https://github.com/sparrow-decider/sparrow-decider"
-version: "0.2.0"
-date-released: "2026-10-23"
+version: "0.3.0"
+date-released: "2026-12-23"

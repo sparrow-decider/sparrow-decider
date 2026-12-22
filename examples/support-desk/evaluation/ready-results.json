@@ -1,0 +1,379 @@
+{
+ "new_set_sha256": "4d23dd74b636992d6f7676f650efdbd71d1f2f18d1045b6c2306ce1cc64d4a92",
+ "before": {
+  "model": "support-desk-online-store",
+  "cutoff": 0.8,
+  "new_set": {
+   "messages": 220,
+   "right": 0.3185,
+   "alone": 0.2364,
+   "wrong_alone": 0.6731,
+   "no_team": 85,
+   "no_team_sent": 23
+  },
+  "with_team": [
+   135,
+   29,
+   12
+  ],
+  "no_team": [
+   85,
+   23,
+   23
+  ],
+  "billing": [
+   50,
+   6,
+   3
+  ],
+  "topics_messages_sent_wrong": {
+   "double_charge": [
+    10,
+    0,
+    0
+   ],
+   "ALL": [
+    220,
+    52,
+    35
+   ],
+   "wrong_amount": [
+    10,
+    2,
+    1
+   ],
+   "invoice_or_receipt": [
+    10,
+    1,
+    1
+   ],
+   "paid_but_no_order": [
+    10,
+    1,
+    0
+   ],
+   "money_back_no_return": [
+    10,
+    2,
+    1
+   ],
+   "gift_card_trouble": [
+    10,
+    1,
+    0
+   ],
+   "damaged_or_faulty": [
+    10,
+    1,
+    1
+   ],
+   "wrong_item_or_exchange": [
+    10,
+    2,
+    2
+   ],
+   "part_missing_or_lost": [
+    10,
+    3,
+    0
+   ],
+   "cancel_or_pause_subscription": [
+    10,
+    3,
+    2
+   ],
+   "close_account_or_stop_emails": [
+    10,
+    2,
+    2
+   ],
+   "site_or_app_error": [
+    10,
+    6,
+    2
+   ],
+   "locked_account": [
+    10,
+    3,
+    0
+   ],
+   "thanks_or_praise": [
+    10,
+    3,
+    3
+   ],
+   "spam_or_sales_pitch": [
+    10,
+    3,
+    3
+   ],
+   "wants_a_human": [
+    10,
+    0,
+    0
+   ],
+   "complaint_without_detail": [
+    10,
+    4,
+    3
+   ],
+   "jobs": [
+    10,
+    3,
+    3
+   ],
+   "press_or_partnership_or_wholesale": [
+    10,
+    3,
+    3
+   ],
+   "off_topic_or_wrong_number": [
+    10,
+    2,
+    2
+   ],
+   "legal_threat_without_detail": [
+    10,
+    3,
+    2
+   ],
+   "unclear_or_nearly_empty": [
+    10,
+    4,
+    4
+   ]
+  },
+  "abcd_test": {
+   "messages": 1002,
+   "right": 0.8733,
+   "alone": 0.7754,
+   "wrong_alone": 0.0386,
+   "no_team": 0,
+   "no_team_sent": 0
+  },
+  "reported": [
+   [
+    "I was charged twice for order 1182, I want my money back",
+    "Subscriptions",
+    0.9141,
+    true
+   ],
+   [
+    "I was charged twice for my order",
+    "Subscriptions",
+    0.9496,
+    true
+   ],
+   [
+    "I want my money back",
+    "Subscriptions",
+    0.9026,
+    true
+   ],
+   [
+    "There is a double charge on my credit card",
+    "Subscriptions",
+    0.6944,
+    false
+   ]
+  ],
+  "lines": {
+   "T1": false,
+   "T2": false,
+   "T3": false,
+   "T4": false,
+   "T5": false,
+   "T6": true,
+   "T7": false
+  },
+  "pass": false
+ },
+ "after": {
+  "model": "sparrow-support-desk-online-store",
+  "cutoff": 0.9,
+  "new_set": {
+   "messages": 220,
+   "right": 0.7481,
+   "alone": 0.2273,
+   "wrong_alone": 0.08,
+   "no_team": 85,
+   "no_team_sent": 2
+  },
+  "with_team": [
+   135,
+   48,
+   2
+  ],
+  "no_team": [
+   85,
+   2,
+   2
+  ],
+  "billing": [
+   50,
+   25,
+   0
+  ],
+  "topics_messages_sent_wrong": {
+   "double_charge": [
+    10,
+    6,
+    0
+   ],
+   "ALL": [
+    220,
+    50,
+    4
+   ],
+   "wrong_amount": [
+    10,
+    2,
+    0
+   ],
+   "invoice_or_receipt": [
+    10,
+    5,
+    0
+   ],
+   "paid_but_no_order": [
+    10,
+    8,
+    0
+   ],
+   "money_back_no_return": [
+    10,
+    4,
+    0
+   ],
+   "gift_card_trouble": [
+    10,
+    6,
+    1
+   ],
+   "damaged_or_faulty": [
+    10,
+    3,
+    1
+   ],
+   "wrong_item_or_exchange": [
+    10,
+    0,
+    0
+   ],
+   "part_missing_or_lost": [
+    10,
+    3,
+    0
+   ],
+   "cancel_or_pause_subscription": [
+    10,
+    4,
+    0
+   ],
+   "close_account_or_stop_emails": [
+    10,
+    2,
+    0
+   ],
+   "site_or_app_error": [
+    10,
+    2,
+    0
+   ],
+   "locked_account": [
+    10,
+    2,
+    0
+   ],
+   "thanks_or_praise": [
+    10,
+    0,
+    0
+   ],
+   "spam_or_sales_pitch": [
+    10,
+    1,
+    1
+   ],
+   "wants_a_human": [
+    10,
+    0,
+    0
+   ],
+   "complaint_without_detail": [
+    10,
+    0,
+    0
+   ],
+   "jobs": [
+    10,
+    1,
+    1
+   ],
+   "press_or_partnership_or_wholesale": [
+    10,
+    0,
+    0
+   ],
+   "off_topic_or_wrong_number": [
+    10,
+    0,
+    0
+   ],
+   "legal_threat_without_detail": [
+    10,
+    1,
+    0
+   ],
+   "unclear_or_nearly_empty": [
+    10,
+    0,
+    0
+   ]
+  },
+  "abcd_test": {
+   "messages": 1002,
+   "right": 0.8593,
+   "alone": 0.5868,
+   "wrong_alone": 0.0272,
+   "no_team": 0,
+   "no_team_sent": 0
+  },
+  "reported": [
+   [
+    "I was charged twice for order 1182, I want my money back",
+    "Billing disputes",
+    0.991,
+    true
+   ],
+   [
+    "I was charged twice for my order",
+    "Billing disputes",
+    0.8695,
+    false
+   ],
+   [
+    "I want my money back",
+    "Billing disputes",
+    0.9739,
+    true
+   ],
+   [
+    "There is a double charge on my credit card",
+    "Billing disputes",
+    0.8456,
+    false
+   ]
+  ],
+  "lines": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true
+  },
+  "pass": true
+ }
+}

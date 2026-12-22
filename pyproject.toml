@@ -4,25 +4,40 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sparrow-decider"
-version = "0.2.0"
-description = "Decision models from 47 MB down to a few KB: yes/no, pick-one and score questions in milliseconds on CPU and microcontrollers. numpy only."
+version = "0.3.0"
+description = "A decision step inside any software: ask a fixed question, get one of your answers and a probability. Runs in your own process on a CPU, with numpy as the only dependency."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE", "NOTICE"]
+license-files = ["LICENSE", "NOTICE", "LICENSES/*.txt"]
 authors = [{ name = "Vivek Raja P S", email = "vivek@sparrowdecider.com" }]
-keywords = ["decision model", "classifier", "agents", "robotics", "tinyml", "embedded", "esp32", "strands"]
+keywords = ["decision model", "text classification", "zero-shot classification", "routing", "intent", "support tickets", "agents", "offline", "cpu"]
 classifiers = [
+  "Development Status :: 4 - Beta",
   "Programming Language :: Python :: 3",
-  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
   "Intended Audience :: Developers",
+  "Typing :: Typed",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = ["numpy>=1.22"]
 
 [project.optional-dependencies]
 fast = ["regex"]
-dev = ["pytest"]
+langchain = ["langchain-core>=0.3"]
+llamaindex = ["llama-index-core>=0.14"]
+strands = ["strands-agents>=1.0"]
+mcp = ["mcp>=1.23"]
+openai = ["openai>=1.56"]
+integrations = ["sparrow-decider[langchain,llamaindex,strands,mcp,openai]"]
+dev = ["pytest", "build"]
 train = ["torch>=2.4", "transformers>=4.46", "huggingface_hub", "model2vec", "pyarrow"]
 
 [project.urls]
@@ -37,10 +52,11 @@ sparrow-decider = "sparrow_decider.cli:main"
 
 [tool.setuptools]
 package-dir = { "" = "python" }
-packages = ["sparrow_decider"]
+packages = ["sparrow_decider", "sparrow_decider.integrations", "sparrow_decider.models"]
 
 [tool.setuptools.package-data]
-sparrow_decider = ["models/*.sparrow"]
+sparrow_decider = ["py.typed"]
+"sparrow_decider.models" = ["*.sparrow"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

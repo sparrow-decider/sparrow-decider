@@ -31,12 +31,17 @@ def render_content(c: Any) -> str:
     return json.dumps(c, indent=2, ensure_ascii=False)
 
 
+# Branch mode (training/branch.py): options isolated in attention; set by train/evaluate.
+BRANCH = False
+
+
 def render(kind: str, state: Any, instructions: str, options: list[tuple[str, str]]):
     """-> (state_text, question_text, option char spans within question_text)."""
     lines, spans, cur = [], [], 0
+    numbered = not BRANCH or kind == "score"  # in branch mode the number is a slot cue, except for ordered levels
     for i, (name, desc) in enumerate(options):
         desc = " ".join((desc or "").split())
-        line = f"{i + 1}. {name}" + (f" — {desc}" if desc else "")
+        line = (f"{i + 1}. " if numbered else "- ") + name + (f" — {desc}" if desc else "")
         lines.append(line)
         spans.append((cur, cur + len(line)))
         cur += len(line) + 1

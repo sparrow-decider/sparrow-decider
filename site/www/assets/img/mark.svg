@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-labelledby="t">
-  <title id="t">Sparrow Decider</title>
-  <defs>
-    <linearGradient id="sd-sun" x1="6" y1="58" x2="60" y2="10" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#8B5CF6"/><stop offset=".4" stop-color="#FF3D8B"/><stop offset=".72" stop-color="#FF6B4A"/><stop offset="1" stop-color="#FFB547"/>
-    </linearGradient>
-    <mask id="sd-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-      <rect width="64" height="64" fill="#fff"/>
-      <path d="M10.8 46.2 C23.5 35 40 28 58 29" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="47.4" cy="20.2" r="2.8" fill="#000"/>
-    </mask>
-  </defs>
-  <g transform="translate(-1.5 -3)"><path mask="url(#sd-cut)" d="M4 58 L20 41 C21 25 30.5 12 44.5 12 C51.5 12 56 16 57.2 21.6 L63 24.6 L56.4 27.2 C54.4 41.5 44 50.5 28 50.5 Z" fill="url(#sd-sun)"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Sparrow Decider"><title>Sparrow Decider</title><path fill="#FF6B4A" d="M18.58 36.9C19.94 21.41 29.32 9 43 9C50 9 54.5 13 55.7 18.6L61.5 21.6L54.9 24.2C54.89 24.27 54.88 24.34 54.87 24.42Q41.35 24.64 29.48 30.36Q24.11 32.95 18.58 36.9ZM43 17.2C43 18.8 44.3 20.1 45.9 20.1C47.5 20.1 48.8 18.8 48.8 17.2C48.8 15.6 47.5 14.3 45.9 14.3C44.3 14.3 43 15.6 43 17.2Z"/><path fill="#FFB547" d="M2.5 55 3.88 53.53Q17.83 39.09 30.7 32.89Q41.76 27.56 54.33 27.23C51.36 39.76 41.34 47.5 26.5 47.5Z"/></svg>

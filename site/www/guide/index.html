@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product guide | Sparrow Decider</title>
+<meta name="description" content="Write good questions, set cut-offs from your own examples, run beside an LLM or on a device, and fix common problems.">
+<link rel="canonical" href="https://sparrowdecider.com/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sparrow Decider">
+<meta property="og:title" content="Product guide | Sparrow Decider">
+<meta property="og:description" content="Write good questions, set cut-offs from your own examples, run beside an LLM or on a device, and fix common problems.">
+<meta property="og:url" content="https://sparrowdecider.com/guide/">
+<meta property="og:image" content="https://sparrowdecider.com/assets/img/og-docs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One install, then a few lines of code.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#10211C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F6EC" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("sd-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css?v=0cb22e80">
+<link rel="stylesheet" href="/assets/grounds.css?v=bd88ee1a">
+<link rel="stylesheet" href="/assets/styles.css?v=a2973881">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div id="status" class="sr" role="status"></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="/" aria-label="Sparrow Decider, home"><img class="on-dark" src="/assets/img/wordmark-on-dark.svg" alt="" width="193" height="34"><img class="on-light" src="/assets/img/wordmark-on-light.svg" alt="" width="193" height="34"></a>
+<nav class="nav" aria-label="Main"><a href="/use-cases/">Use cases</a><a href="/models/">Models</a><a href="/quickstart/">Quickstart</a><a href="/benchmarks/">Benchmarks</a><a href="/limits/">Limits</a><a href="/kit/">For your cloud</a><a href="/pricing/">Pricing</a></nav>
+<button class="icon js-only" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 7.5a4.5 4.5 0 0 1 0 9z" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+<a class="icon" href="https://github.com/sparrow-decider/sparrow-decider" aria-label="Sparrow Decider on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+<a class="btn main slim" href="/#try">Try it</a>
+<details class="menu"><summary class="icon" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Menu"><a href="/use-cases/">Use cases</a><a href="/models/">Models</a><a href="/quickstart/">Quickstart</a><a href="/benchmarks/">Benchmarks</a><a href="/limits/">Limits</a><a href="/kit/">For your cloud</a><a href="/pricing/">Pricing</a><a href="/how-it-works/">How it works</a><a href="/guide/" aria-current=page>Guide</a><a href="/faq/">FAQ</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="pagehead night"><div class="wrap"><h1>Product guide</h1><p class="lead">How to ask a good question, decide when to trust the answer, and connect it to what you already run.</p></div><svg class="perch" viewBox="0 0 64 53" aria-hidden="true"><g class="bird live"><path class="l" d="M30.5 46.5v5.2M36 45.5v6.2"/><path class="a" d="M18.58 36.9C19.94 21.41 29.32 9 43 9C50 9 54.5 13 55.7 18.6L61.5 21.6L54.9 24.2C54.89 24.27 54.88 24.34 54.87 24.42Q41.35 24.64 29.48 30.36Q24.11 32.95 18.58 36.9ZM43 17.2C43 18.8 44.3 20.1 45.9 20.1C47.5 20.1 48.8 18.8 48.8 17.2C48.8 15.6 47.5 14.3 45.9 14.3C44.3 14.3 43 15.6 43 17.2Z"/><path class="b" d="M2.5 55 3.88 53.53Q17.83 39.09 30.7 32.89Q41.76 27.56 54.33 27.23C51.36 39.76 41.34 47.5 26.5 47.5Z"/></g></svg></div><section class="section "><div class="wrap"><div class="withtoc"><nav class="toc" aria-label="In this guide"><p><strong>In this guide</strong></p><ul><li><a href="#1-what-it-is">1. What it is</a></li><li><a href="#2-when-to-use-it-and-when-not-to">2. When to use it, and when not to</a></li><li><a href="#3-writing-good-questions">3. Writing good questions</a></li><li><a href="#4-probabilities-and-thresholds">4. Probabilities and thresholds</a></li><li><a href="#5-beside-an-llm-agent-router-or-rules-engine">5. Beside an LLM, agent, router or rules engine</a></li><li><a href="#6-documents-images-and-audio">6. Documents, images and audio</a></li><li><a href="#7-on-a-device">7. On a device</a></li><li><a href="#8-packs">8. Packs</a></li><li><a href="#9-updates-and-rollback">9. Updates and rollback</a></li><li><a href="#10-privacy-and-security">10. Privacy and security</a></li><li><a href="#11-troubleshooting">11. Troubleshooting</a></li><li><a href="#12-glossary">12. Glossary</a></li><li><a href="/faq/">FAQ</a></li></ul></nav><div class="prose"><div class="note stack"><p>Every Python and terminal sample below that shows an output was run on 2026-12-23 with version 0.3.0 on a Mac. The output is what it printed, with timings removed. The two C samples were run from a clone of the repository.</p>
+<p>Code written for 0.2.0, with <code>Decider.load()</code> and <code>ask()</code>, keeps working. <a href="#ask-several-questions-about-one-text">Several questions at once</a> still uses <code>ask</code>.</p></div><h2 id="1-what-it-is">1. What it is</h2>
+<p>Your software keeps asking the same small questions. Which team gets this ticket? Which tool fits this request? What should the robot do next?</p>
+<p>You write the question and the answers you will accept. Sparrow picks one and gives each a probability. When it is unsure, your code can ask an LLM or a person.</p>
+<figure class="code"><figcaption><span>Terminal</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">pip</span> install <span class="k">sparrow-decider</span></code></pre></figure>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+tools = {<span class="s">"flights"</span>: <span class="s">"search and book flights"</span>, <span class="s">"refunds"</span>: <span class="s">"refund a payment"</span>,
+         <span class="s">"weather"</span>: <span class="s">"forecasts for a city"</span>, <span class="s">"calendar"</span>: <span class="s">"create or move meetings"</span>}
+r = d.<span class="f">choose</span>(<span class="s">"I was charged twice for order 1182, I want my money back"</span>, <span class="s">"Which tool fits this request?"</span>, tools)
+<span class="k">print</span>(r.value, r.probability)
+<span class="k">print</span>(r.<span class="f">or_else</span>(<span class="s">"ask a person"</span>))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>refunds 0.9782
+refunds</samp></pre></figure>
+<p>That ran on a CPU, with a 2.2 MB model that comes inside the package. It needed no account, API key or GPU. It is one example and says nothing about accuracy on your data. Section 4 shows how to check that.</p>
+<p><code>connect()</code> reads the model once. Keep <code>d</code> and use it for every question. <code>value</code> is <code>None</code> when the model is unsure, and <code>or_else</code> gives your fallback.</p>
+<p><code>sparrow-decider demo</code> shows three examples without any code. <code>sparrow-decider doctor</code> checks your Python version, numpy, the models and the optional extras, and says what to fix.</p>
+<p>Models like this are called <strong>decision models</strong>. An LLM writes text. A decision model chooses from the answers you give it.</p>
+<h3 id="the-three-kinds-of-question">The three kinds of question</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Kind, Call, You give, You get"><table role="table"><caption class=sr>Table: Kind, Call, You give, You get</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Kind</th><th scope="col" role="columnheader">Call</th><th scope="col" role="columnheader">You give</th><th scope="col" role="columnheader">You get</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Kind">Pick one</td><td role="cell" data-l="Call"><code>choose</code></td><td role="cell" data-l="You give">Your options, each with a description</td><td role="cell" data-l="You get">One of your options</td></tr><tr role="row"><td role="cell" data-l="Kind">Score</td><td role="cell" data-l="Call"><code>score</code></td><td role="cell" data-l="You give">Your levels, lowest first</td><td role="cell" data-l="You get">A position on your scale</td></tr><tr role="row"><td role="cell" data-l="Kind">Yes/no</td><td role="cell" data-l="Call"><code>yes_no</code></td><td role="cell" data-l="You give">Only the question</td><td role="cell" data-l="You get">The probability of yes</td></tr></tbody></table></div>
+<p>Start with pick one. The small open source models are near chance on general yes/no questions, so avoid those until you have tested your own.</p>
+<h3 id="the-models">The models</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Model, Size, Reads, Runs on, Status"><table role="table"><caption class=sr>Table: Model, Size, Reads, Runs on, Status</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">Size</th><th scope="col" role="columnheader">Reads</th><th scope="col" role="columnheader">Runs on</th><th scope="col" role="columnheader">Status</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Model">pico</td><td role="cell" data-l="Size">About 2 KB per question</td><td role="cell" data-l="Reads">Sensor values. Its questions are fixed when you compile it</td><td role="cell" data-l="Runs on">A microcontroller</td><td role="cell" data-l="Status">Open source</td></tr><tr role="row"><td role="cell" data-l="Model">nano-general</td><td role="cell" data-l="Size">2.2 MB</td><td role="cell" data-l="Reads">Text</td><td role="cell" data-l="Runs on">CPU, ESP32-S3</td><td role="cell" data-l="Status">Open source, in the package</td></tr><tr role="row"><td role="cell" data-l="Model">nano-robot</td><td role="cell" data-l="Size">1.11 MB</td><td role="cell" data-l="Reads">Text with sensor readings</td><td role="cell" data-l="Runs on">CPU, ESP32-S3</td><td role="cell" data-l="Status">Open source, in the package</td></tr><tr role="row"><td role="cell" data-l="Model">micro-general</td><td role="cell" data-l="Size">7.6 MB</td><td role="cell" data-l="Reads">Text</td><td role="cell" data-l="Runs on">CPU</td><td role="cell" data-l="Status">Open source, separate download</td></tr><tr role="row"><td role="cell" data-l="Model">tiny-general</td><td role="cell" data-l="Size">17.9 MB</td><td role="cell" data-l="Reads">Text</td><td role="cell" data-l="Runs on">CPU</td><td role="cell" data-l="Status">Open source, separate download</td></tr><tr role="row"><td role="cell" data-l="Model">small-general</td><td role="cell" data-l="Size">47 MB</td><td role="cell" data-l="Reads">Text</td><td role="cell" data-l="Runs on">CPU</td><td role="cell" data-l="Status">Open source, separate download</td></tr><tr role="row"><td role="cell" data-l="Model">The kit</td><td role="cell" data-l="Size">Larger models, built on Google Gemma 4 open weights</td><td role="cell" data-l="Reads">Text, then documents, images and audio</td><td role="cell" data-l="Runs on">A GPU in your own cloud account</td><td role="cell" data-l="Status"><strong>In development</strong></td></tr></tbody></table></div>
+<p>The kit's models are built on Google's work, but this project is not affiliated with Google.</p>
+<p>A larger model is not always better at your question. Test two sizes on your own examples before you choose.</p>
+<p><strong>Next:</strong> check that your problem suits it.</p>
+<h2 id="2-when-to-use-it-and-when-not-to">2. When to use it, and when not to</h2>
+<h3 id="good-fit">Good fit</h3>
+<ul><li>You know the question in advance, and the answers fit in a list.</li><li>It is asked often, or it must be answered where there is no network.</li><li>A wrong answer can be caught by a fallback, a second check or a person.</li><li>You can collect real examples to test it. A few hundred is a sensible start; that is our judgement, not a measured minimum.</li></ul>
+<h3 id="poor-fit-and-what-to-use">Poor fit, and what to use</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Your case, Use"><table role="table"><caption class=sr>Table: Your case, Use</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Your case</th><th scope="col" role="columnheader">Use</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Your case">Writing, summarising, conversation, long reasoning</td><td role="cell" data-l="Use">An LLM</td></tr><tr role="row"><td role="cell" data-l="Your case">Exact rules, such as "refunds over 500 need approval"</td><td role="cell" data-l="Use">An if-statement. It is right every time</td></tr><tr role="row"><td role="cell" data-l="Your case">One question that never changes, with plenty of labelled data</td><td role="cell" data-l="Use">A trained classifier. It may be simpler and more accurate</td></tr><tr role="row"><td role="cell" data-l="Your case">General yes/no judgement</td><td role="cell" data-l="Use">A larger model or an LLM</td></tr><tr role="row"><td role="cell" data-l="Your case">Low volume, and your data may leave your systems</td><td role="cell" data-l="Use">A small hosted LLM or a hosted decision API. It will usually cost less than running a GPU</td></tr><tr role="row"><td role="cell" data-l="Your case">Approving or blocking dangerous commands</td><td role="cell" data-l="Use">Hard rules and a person. Do not use the small models for this</td></tr><tr role="row"><td role="cell" data-l="Your case">Credit, health, jobs or liberty</td><td role="cell" data-l="Use">A person decides. Do not automate these with Sparrow</td></tr><tr role="row"><td role="cell" data-l="Your case">The only safety stop on a machine</td><td role="cell" data-l="Use">A proper safety system</td></tr></tbody></table></div>
+<h3 id="what-we-measured-including-where-it-loses">What we measured, including where it loses</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Test, Result, Conditions"><table role="table"><caption class=sr>Table: Test, Result, Conditions</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Test</th><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">Conditions</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Test">Sending requests to one of 18 subjects it was not trained on</td><td role="cell" data-l="Result">nano-general is right on 300 of 600. When its top answer has a probability of 0.9 or more it is right on 70 of 72</td><td role="cell" data-l="Conditions">Amazon MASSIVE, English</td></tr><tr role="row"><td role="cell" data-l="Test">The same test, all five downloadable text models</td><td role="cell" data-l="Result">0.37 to 0.67 right, against 0.86 for the open 2B model</td><td role="cell" data-l="Conditions">600 requests</td></tr><tr role="row"><td role="cell" data-l="Test">Mixed public tasks</td><td role="cell" data-l="Result">nano-general gets 122 of 231 right. The open 2B model gets 180</td><td role="cell" data-l="Conditions">JevBench public tasks, our own local scoring, not leaderboard scores</td></tr><tr role="row"><td role="cell" data-l="Test">Yes/no questions in that set</td><td role="cell" data-l="Result">Every small model is near chance</td><td role="cell" data-l="Conditions">74 items</td></tr><tr role="row"><td role="cell" data-l="Test">Robot decisions</td><td role="cell" data-l="Result">nano-robot gets 36 of 55 right. The open 2B model gets 40</td><td role="cell" data-l="Conditions">Our own test set. One item is 1.8 points</td></tr></tbody></table></div>
+<p>The 2B model is <a href="https://github.com/strands-labs/strands-decider">Strands Decider</a>, an open source project we build on and are not affiliated with. It needs far more memory than the small models.</p>
+<p><strong>Next:</strong> write your first question.</p>
+<h2 id="3-writing-good-questions">3. Writing good questions</h2>
+<p>The small models match the words in the text to the words in your question and options. They hold no general knowledge and mostly lose word order and negation. Clear option text does more for them than anything else you can change.</p>
+<h3 id="describe-every-option">Describe every option</h3>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+names_only = {<span class="s">"billing"</span>: <span class="s">""</span>, <span class="s">"technical"</span>: <span class="s">""</span>, <span class="s">"shipping"</span>: <span class="s">""</span>}
+described = {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>,
+             <span class="s">"technical"</span>: <span class="s">"app errors, crashes, login problems"</span>,
+             <span class="s">"shipping"</span>: <span class="s">"parcel, delivery, tracking, late orders"</span>}
+
+<span class="k">def</span> <span class="f">pick</span>(text, options):
+    r = d.<span class="f">choose</span>(text, <span class="s">"Which team should handle this message?"</span>, options)
+    <span class="k">return</span> r.best, <span class="f">round</span>(r.probability, <span class="n">2</span>)
+
+<span class="k">for</span> text <span class="k">in</span> [<span class="s">"The app crashes when I open settings"</span>, <span class="s">"Where is my parcel?"</span>]:
+    <span class="k">print</span>(text)
+    <span class="k">print</span>(<span class="s">"  names only:"</span>, *<span class="f">pick</span>(text, names_only), <span class="s">"| described:"</span>, *<span class="f">pick</span>(text, described))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>The app crashes when I open settings
+  names only: shipping 0.47 | described: technical 0.99
+Where is my parcel?
+  names only: shipping 0.76 | described: shipping 0.99</samp></pre></figure>
+<p>With names alone, the crash went to shipping. Use the words your users would use.</p>
+<h3 id="give-it-a-way-out">Give it a way out</h3>
+<p>If no option fits, the model still has to spread its probability over the options it was given, and one can come out looking sure.</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+teams = {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"technical"</span>: <span class="s">"app errors, crashes, login problems"</span>,
+         <span class="s">"shipping"</span>: <span class="s">"parcel, delivery, tracking, late orders"</span>}
+with_other = {**teams, <span class="s">"other"</span>: <span class="s">"none of these, thanks, or small talk"</span>}
+
+<span class="k">def</span> <span class="f">pick</span>(text, options):
+    r = d.<span class="f">choose</span>(text, <span class="s">"Which team should handle this message?"</span>, options)
+    <span class="k">return</span> r.best, <span class="f">round</span>(r.probability, <span class="n">2</span>)
+
+<span class="k">for</span> text <span class="k">in</span> [<span class="s">"Thanks, that is all for today"</span>, <span class="s">"I need to get to Delhi on Monday morning"</span>]:
+    <span class="k">print</span>(text)
+    <span class="k">print</span>(<span class="s">"  without other:"</span>, *<span class="f">pick</span>(text, teams), <span class="s">"| with other:"</span>, *<span class="f">pick</span>(text, with_other))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>Thanks, that is all for today
+  without other: shipping 0.57 | with other: other 0.69
+I need to get to Delhi on Monday morning
+  without other: technical 0.45 | with other: other 0.59</samp></pre></figure>
+<p>An "other" option helps, but it will not catch everything. Keep a threshold as well.</p>
+<h3 id="describe-the-levels-of-a-score">Describe the levels of a score</h3>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+
+<span class="k">def</span> <span class="f">level</span>(levels):
+    r = d.<span class="f">score</span>(<span class="s">"Love the new colours, thanks"</span>, <span class="s">"How urgent is this?"</span>, levels)
+    <span class="k">return</span> r.label, <span class="f">round</span>(r.probability, <span class="n">2</span>)
+
+<span class="k">print</span>(<span class="s">"bare levels:     "</span>, *<span class="f">level</span>([<span class="s">"can wait"</span>, <span class="s">"today"</span>, <span class="s">"right now"</span>]))
+<span class="k">print</span>(<span class="s">"described levels:"</span>, *<span class="f">level</span>([<span class="s">"thanks or feedback, can wait"</span>, <span class="s">"a question, answer today"</span>,
+                                   <span class="s">"broken, down or losing money, right now"</span>]))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>bare levels:      right now 0.99
+described levels: thanks or feedback, can wait 0.8</samp></pre></figure>
+<p>The first answer is badly wrong and has a very high probability. A high probability does not prove that a question is well written.</p>
+<h3 id="checklist">Checklist</h3>
+<ul class=check><li>One decision per question. Split "is it urgent and about billing?" into two.</li><li>Options do not overlap. If two people would choose differently, rewrite them.</li><li>Every option has a short description in the words users write.</li><li>There is an "other" option if a message might fit none.</li><li>The facts needed are in the text you send. The model cannot look anything up.</li><li>Sensor readings are one per line, as <code>battery: 6%</code>, and go to <code>nano-robot</code>.</li><li>Long text is cut to the part that matters. The bundled models read the first 512 tokens (roughly 350 to 400 English words) and ignore the rest, with a warning.</li><li>Positive wording. Avoid "is this not a refund?".</li><li>You tried it on real messages, including awkward ones.</li></ul>
+<h3 id="ask-several-questions-about-one-text">Ask several questions about one text</h3>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+answers = d.<span class="f">ask</span>(<span class="s">"I was charged twice for order 1182, I want my money back"</span>, {
+    <span class="s">"team"</span>: {<span class="s">"type"</span>: <span class="s">"choice"</span>, <span class="s">"instructions"</span>: <span class="s">"Which team should handle this message?"</span>,
+             <span class="s">"criteria"</span>: {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"technical"</span>: <span class="s">"app errors, crashes"</span>}},
+    <span class="s">"urgency"</span>: {<span class="s">"type"</span>: <span class="s">"score"</span>, <span class="s">"instructions"</span>: <span class="s">"How urgent is this?"</span>,
+                <span class="s">"criteria"</span>: [<span class="s">"thanks or feedback, can wait"</span>, <span class="s">"a question, answer today"</span>,
+                             <span class="s">"broken, down or losing money, right now"</span>]},
+})
+<span class="k">print</span>(answers[<span class="s">"team"</span>][<span class="s">"choice"</span>], <span class="f">round</span>(answers[<span class="s">"team"</span>][<span class="s">"probabilities"</span>][<span class="s">"billing"</span>], <span class="n">2</span>))
+<span class="k">print</span>(answers[<span class="s">"urgency"</span>][<span class="s">"score"</span>])</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>billing 0.92
+1.9749</samp></pre></figure>
+<p><code>ask</code> uses the same question format as the HTTP API. The urgency answer is a number because a score question returns the average level: 0 is the lowest, 2 the highest here.</p>
+<p><strong>Next:</strong> decide when an answer is sure enough to act on.</p>
+<h2 id="4-probabilities-and-thresholds">4. Probabilities and thresholds</h2>
+<h3 id="what-you-get-back">What you get back</h3>
+<p><code>choose</code>, <code>score</code> and <code>yes_no</code> each return an answer with these fields:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Field, Meaning"><table role="table"><caption class=sr>Table: Field, Meaning</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">Meaning</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Field"><code>value</code></td><td role="cell" data-l="Meaning">The answer, or <code>None</code> when unsure</td></tr><tr role="row"><td role="cell" data-l="Field"><code>best</code></td><td role="cell" data-l="Meaning">The likeliest answer, sure or not</td></tr><tr role="row"><td role="cell" data-l="Field"><code>probability</code></td><td role="cell" data-l="Meaning">The probability of <code>best</code></td></tr><tr role="row"><td role="cell" data-l="Field"><code>unsure</code></td><td role="cell" data-l="Meaning"><code>True</code> when <code>probability</code> is under the threshold</td></tr><tr role="row"><td role="cell" data-l="Field"><code>or_else(x)</code></td><td role="cell" data-l="Meaning"><code>value</code>, or <code>x</code> when unsure. <code>x</code> can be a function</td></tr></tbody></table></div>
+<p>The default threshold depends on the number of options. It is a judgement, not a fitted value, and you can set your own with <code>min_probability</code>:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Options, 2, or yes/no, 3, 4, Many"><table role="table"><caption class=sr>Table: Options, 2, or yes/no, 3, 4, Many</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Options</th><th scope="col" role="columnheader">2, or yes/no</th><th scope="col" role="columnheader">3</th><th scope="col" role="columnheader">4</th><th scope="col" role="columnheader">Many</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Options">Default <code>min_probability</code></td><td role="cell" data-l="2, or yes/no">0.70</td><td role="cell" data-l="3">0.60</td><td role="cell" data-l="4">0.55</td><td role="cell" data-l="Many">Falls towards 0.40</td></tr></tbody></table></div>
+<p><code>score</code> also has <code>label</code>, the level it picked, and its <code>value</code> is the average level. <code>yes_no</code> also has <code>p_yes</code>, the probability of yes.</p>
+<p>A probability is a score to compare and to set a threshold on. We have not shown that 0.9 means "right nine times in ten" for these models. No calibration error has been published for the bundled models.</p>
+<h3 id="the-threshold">The threshold</h3>
+<p>Your code compares the top probability with a threshold you choose. Below it, call your fallback.</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+tools = {<span class="s">"flights"</span>: <span class="s">"search and book flights"</span>, <span class="s">"refunds"</span>: <span class="s">"refund a payment"</span>,
+         <span class="s">"weather"</span>: <span class="s">"forecasts for a city"</span>, <span class="s">"calendar"</span>: <span class="s">"create or move meetings"</span>}
+
+<span class="k">def</span> <span class="f">route</span>(text, threshold):
+    r = d.<span class="f">choose</span>(text, <span class="s">"Which tool fits this request?"</span>, tools, min_probability=threshold)
+    <span class="k">return</span> <span class="s">"unsure, best guess "</span> + r.best <span class="k">if</span> r.unsure <span class="k">else</span> r.value
+
+<span class="k">print</span>(<span class="s">"at 0.60:"</span>, <span class="f">route</span>(<span class="s">"I need to get to Delhi on Monday morning"</span>, <span class="n">0.60</span>))
+<span class="k">print</span>(<span class="s">"at 0.70:"</span>, <span class="f">route</span>(<span class="s">"I need to get to Delhi on Monday morning"</span>, <span class="n">0.70</span>))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>at 0.60: calendar
+at 0.70: unsure, best guess calendar</samp></pre></figure>
+<p>The right answer was flights. A threshold of 0.60 accepts this mistake, and 0.70 passes it on.</p>
+<h3 id="what-a-higher-threshold-buys">What a higher threshold buys</h3>
+<p>A higher threshold gives fewer answers, and more of them are right. In the 18-subject test, nano-general was right on 300 of 600 with no threshold. At 0.9 it answered 72 and was right on 70. The other 528 would go to your fallback.</p>
+<p>In an easier test, picking the intent once the subject is known, it was right on 320 of 544 with no threshold. At 0.7 it answered 178 and was right on 154.</p>
+<p>Your numbers will differ. Measure them.</p>
+<h3 id="choose-a-threshold-from-your-own-examples">Choose a threshold from your own examples</h3>
+<ol><li>Collect real cases, picked at random, and have a person write the right answer for each.</li><li>Put a cost on a wrong answer and on passing a case to your fallback.</li><li>Try several thresholds and take the one with the lowest cost.</li><li>Check that threshold on cases you did not use in step 3.</li></ol>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+WRONG, PASSED_ON = <span class="n">10</span>, <span class="n">1</span>          <span class="c"># what each costs you, in any unit</span>
+TEAMS = {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"technical"</span>: <span class="s">"app errors, crashes, login problems"</span>,
+         <span class="s">"shipping"</span>: <span class="s">"parcel, delivery, tracking, late orders"</span>}
+cases = [(<span class="s">"I was charged twice"</span>, <span class="s">"billing"</span>), (<span class="s">"Where is my parcel?"</span>, <span class="s">"shipping"</span>),
+         (<span class="s">"The app crashes on start"</span>, <span class="s">"technical"</span>), (<span class="s">"My invoice has the wrong name"</span>, <span class="s">"billing"</span>),
+         (<span class="s">"I cannot log in"</span>, <span class="s">"technical"</span>), (<span class="s">"The box arrived broken"</span>, <span class="s">"shipping"</span>),
+         (<span class="s">"Can I pay by bank transfer?"</span>, <span class="s">"billing"</span>), (<span class="s">"Nothing loads after the update"</span>, <span class="s">"technical"</span>),
+         (<span class="s">"The driver never came"</span>, <span class="s">"shipping"</span>), (<span class="s">"Please cancel my plan"</span>, <span class="s">"billing"</span>)]
+
+d = <span class="f">connect</span>()
+results = [(d.<span class="f">choose</span>(text, <span class="s">"Which team should handle this message?"</span>, TEAMS), label) <span class="k">for</span> text, label <span class="k">in</span> cases]
+<span class="k">print</span>(<span class="s">"threshold  answered  right  cost"</span>)
+<span class="k">for</span> t <span class="k">in</span> (<span class="n">0.0</span>, <span class="n">0.5</span>, <span class="n">0.6</span>, <span class="n">0.7</span>, <span class="n">0.8</span>, <span class="n">0.9</span>):
+    kept = [r.best == label <span class="k">for</span> r, label <span class="k">in</span> results <span class="k">if</span> r.probability &gt;= t]
+    cost = WRONG * (<span class="f">len</span>(kept) - <span class="f">sum</span>(kept)) + PASSED_ON * (<span class="f">len</span>(cases) - <span class="f">len</span>(kept))
+    <span class="k">print</span>(f<span class="s">"{t:9.1f}  {len(kept):8}  {sum(kept):5}  {cost:4}"</span>)</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>threshold  answered  right  cost
+      0.0        10      7    30
+      0.5         9      7    21
+      0.6         7      7     3
+      0.7         7      7     3
+      0.8         7      7     3
+      0.9         7      7     3</samp></pre></figure>
+<p>Ten made-up cases show how the script works. They are far too few to pick a real threshold. Use a few hundred, and look at the mistakes as well as the counts.</p>
+<h3 id="probability-and-confidence">Probability and confidence</h3>
+<p>A pick-one answer from <code>ask</code> or the HTTP server also has a field called <code>confidence</code>. It rescales the top probability so that a pure guess is 0 and certainty is 1:</p>
+<figure class="code"><figcaption><span>Text</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code>confidence = (probability - 1/n) / (1 - 1/n)        n = number of options</code></pre></figure>
+<p>With two options, a probability of 0.82 is a confidence of 0.64. A pack's <code>min_confidence</code> uses this scale. The thresholds in this guide use the probability. Do not copy a number from one to the other.</p>
+<h3 id="when-to-check-again">When to check again</h3>
+<p>Repeat the test when you change the question, the options or the model version, and when your traffic changes. Keep reviewing a small random share of the sure answers. If you review only the unsure ones, you will never see the confident mistakes.</p>
+<p><strong>Next:</strong> connect it to the rest of your system.</p>
+<h2 id="5-beside-an-llm-agent-router-or-rules-engine">5. Beside an LLM, agent, router or rules engine</h2>
+<p>Sparrow takes the small questions with a known list of answers. Your LLM keeps the writing and the hard reasoning, and gets the cases Sparrow is unsure about.</p>
+<h3 id="beside-an-llm">Beside an LLM</h3>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+TOOLS = {<span class="s">"flights"</span>: <span class="s">"search and book flights"</span>, <span class="s">"refunds"</span>: <span class="s">"refund a payment"</span>,
+         <span class="s">"weather"</span>: <span class="s">"forecasts for a city"</span>, <span class="s">"calendar"</span>: <span class="s">"create or move meetings"</span>}
+
+<span class="k">def</span> <span class="f">ask_llm</span>(text, guess):         <span class="c"># put your own LLM call here</span>
+    <span class="k">return</span> f<span class="s">"LLM decides (best guess was {guess})"</span>
+
+<span class="k">def</span> <span class="f">route</span>(text):
+    r = d.<span class="f">choose</span>(text, <span class="s">"Which tool fits this request?"</span>, TOOLS, min_probability=<span class="n">0.70</span>)
+    <span class="k">return</span> <span class="f">ask_llm</span>(text, r.best) <span class="k">if</span> r.unsure <span class="k">else</span> r.value
+
+<span class="k">print</span>(<span class="f">route</span>(<span class="s">"Will it rain in Chennai tomorrow?"</span>))
+<span class="k">print</span>(<span class="f">route</span>(<span class="s">"I need to get to Delhi on Monday morning"</span>))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>weather
+LLM decides (best guess was calendar)</samp></pre></figure>
+<h3 id="beside-a-rules-engine">Beside a rules engine</h3>
+<p>Run the exact rules first. Use the model only for what the rules cannot express, and send the rest to a person.</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+d = <span class="f">connect</span>()
+QUEUES = {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"technical"</span>: <span class="s">"app errors, crashes, login problems"</span>,
+         <span class="s">"shipping"</span>: <span class="s">"parcel, delivery, tracking, late orders"</span>}
+
+<span class="k">def</span> <span class="f">queue_for</span>(ticket):
+    <span class="k">if</span> ticket[<span class="s">"amount"</span>] &gt; <span class="n">500</span>:                       <span class="c"># exact rule: always wins</span>
+        <span class="k">return</span> <span class="s">"manager"</span>
+    r = d.<span class="f">choose</span>(ticket[<span class="s">"text"</span>], <span class="s">"Which team should handle this message?"</span>, QUEUES, min_probability=<span class="n">0.80</span>)
+    <span class="k">return</span> r.<span class="f">or_else</span>(<span class="s">"person"</span>)
+
+<span class="k">print</span>(<span class="f">queue_for</span>({<span class="s">"amount"</span>: <span class="n">900</span>, <span class="s">"text"</span>: <span class="s">"I want a refund"</span>}))
+<span class="k">print</span>(<span class="f">queue_for</span>({<span class="s">"amount"</span>: <span class="n">20</span>, <span class="s">"text"</span>: <span class="s">"Where is my parcel?"</span>}))
+<span class="k">print</span>(<span class="f">queue_for</span>({<span class="s">"amount"</span>: <span class="n">0</span>, <span class="s">"text"</span>: <span class="s">"Hello?"</span>}))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>manager
+shipping
+person</samp></pre></figure>
+<h3 id="in-an-agent">In an agent</h3>
+<p>Put a routing decision in your own code before the LLM call where you can. If the agent itself should decide when to ask, wrap a function like <code>route</code> above as one of its tools. Or use the ready-made tools:</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider.integrations.langchain <span class="k">import</span> sparrow_tools   <span class="c"># pip install "sparrow-decider[langchain]"</span>
+
+tools = <span class="f">sparrow_tools</span>()           <span class="c"># pass to llm.bind_tools(tools) or your agent</span>
+<span class="k">print</span>([t.name <span class="k">for</span> t <span class="k">in</span> tools])
+<span class="k">print</span>(tools[<span class="n">0</span>].<span class="f">invoke</span>({<span class="s">"text"</span>: <span class="s">"I was charged twice"</span>, <span class="s">"question"</span>: <span class="s">"Which team should handle this?"</span>,
+                       <span class="s">"options"</span>: {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"travel"</span>: <span class="s">"flights, hotels"</span>}}))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>['sparrow_choose', 'sparrow_yes_no', 'sparrow_score']
+{'answer': 'billing', 'probability': 0.9626, 'best_guess': 'billing'}</samp></pre></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Framework, Install, Import"><table role="table"><caption class=sr>Table: Framework, Install, Import</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Framework</th><th scope="col" role="columnheader">Install</th><th scope="col" role="columnheader">Import</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Framework">LangChain</td><td role="cell" data-l="Install"><code>sparrow-decider[langchain]</code></td><td role="cell" data-l="Import"><code>sparrow_decider.integrations.langchain</code></td></tr><tr role="row"><td role="cell" data-l="Framework">LlamaIndex</td><td role="cell" data-l="Install"><code>sparrow-decider[llamaindex]</code></td><td role="cell" data-l="Import"><code>sparrow_decider.integrations.llamaindex</code></td></tr><tr role="row"><td role="cell" data-l="Framework">Strands Agents</td><td role="cell" data-l="Install"><code>sparrow-decider[strands]</code></td><td role="cell" data-l="Import"><code>sparrow_decider.integrations.strands</code></td></tr><tr role="row"><td role="cell" data-l="Framework">MCP hosts</td><td role="cell" data-l="Install"><code>sparrow-decider[mcp]</code></td><td role="cell" data-l="Import">Run <code>sparrow-decider mcp</code></td></tr><tr role="row"><td role="cell" data-l="Framework">OpenAI-style clients</td><td role="cell" data-l="Install">none needed</td><td role="cell" data-l="Import"><code>sparrow_decider.integrations.router</code></td></tr></tbody></table></div>
+<p><strong>Do not use the small models to approve or block an agent's actions.</strong> They are too weak at that kind of judgement. Keep deny lists, spending limits and human approval in code.</p>
+<h3 id="as-a-model-router">As a model router</h3>
+<p>A pick-one question can choose between a small and a large chat model. Use it only after you have tested it on your own messages.</p>
+<p>Try a rule on message length first. On 740 test prompts choosing between Nova Lite and Nova Pro, our fine-tuned router matched Amazon Bedrock Intelligent Prompt Routing's quality at the same cost (0.855 vs 0.853, 95% CI of the difference -0.015 to 0.018). It did not beat it. A prompt-length rule and a TF-IDF model tied too. The 0.853 is Bedrock's choice of model replayed on the same direct answers we scored; as it answered, it scored 0.847. That was a larger model tuned for the task. The bundled model has not been tested on it.</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider.integrations.router <span class="k">import</span> ModelRouter
+
+router = <span class="f">ModelRouter</span>({<span class="s">"small-model"</span>: <span class="s">"greeting, thanks or small talk"</span>,
+                      <span class="s">"large-model"</span>: <span class="s">"write code, debug an error, or analyse data"</span>}, default=<span class="s">"large-model"</span>)
+<span class="k">for</span> text <span class="k">in</span> [<span class="s">"thanks, have a nice day!"</span>, <span class="s">"debug this python error in my code"</span>, <span class="s">"what about the other one?"</span>]:
+    <span class="k">print</span>(text, <span class="s">"|"</span>, router.<span class="f">pick</span>(text).model)</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>thanks, have a nice day! | small-model
+debug this python error in my code | large-model
+what about the other one? | small-model</samp></pre></figure>
+<p>The last answer shows a limit: the router reads only the newest message, so a short follow-up to a hard question can go to the small model.</p>
+<h3 id="over-http">Over HTTP</h3>
+<p>Start a local server. It holds one model, has no login and no encryption, and is meant for development. Keep it on 127.0.0.1.</p>
+<figure class="code"><figcaption><span>Terminal</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">sparrow-decider</span> serve --port <span class="n">8000</span></code></pre></figure>
+<p>Then, from another terminal:</p>
+<figure class="code"><figcaption><span>Terminal</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">curl</span> -s http://<span class="n">127.0</span>.0.1:<span class="n">8000</span>/v1/systemone -H 'content-type: application/json' -d '{
+  <span class="s">"state"</span>: <span class="s">"My invoice is wrong"</span>,
+  <span class="s">"questions"</span>: {<span class="s">"team"</span>: {<span class="s">"type"</span>: <span class="s">"choice"</span>, <span class="s">"instructions"</span>: <span class="s">"Which team should handle this message?"</span>,
+    <span class="s">"criteria"</span>: {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"technical"</span>: <span class="s">"app errors, crashes"</span>}}}}'</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>{"model": "sparrow-nano-general-v1.1", "answers": {"team": {"type": "choice", "choice": "billing", "probabilities": {"billing": 0.985, "technical": 0.015}, "confidence": 0.97}}, "usage": {"input_tokens": 0, "output_tokens": 0}}</samp></pre></figure>
+<p>From Python, the calls are the same as before. Only <code>connect</code> changes:</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> SparrowError, connect
+
+teams = {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"technical"</span>: <span class="s">"app errors, crashes"</span>}
+try:
+    with <span class="f">connect</span>(<span class="s">"http://127.0.0.1:8000"</span>, timeout=<span class="n">5</span>) as d:
+        <span class="k">print</span>(d.<span class="f">choose</span>(<span class="s">"My invoice is wrong"</span>, <span class="s">"Which team should handle this message?"</span>, teams).<span class="f">or_else</span>(<span class="s">"person"</span>))
+except SparrowError as e:
+    <span class="k">print</span>(<span class="s">"no answer, use the fallback:"</span>, e)</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>billing</samp></pre></figure>
+<p>The kit's GPU server is being built to accept the same request. A larger model gives different probabilities, so set your thresholds again.</p>
+<p><strong>Next:</strong> other kinds of input.</p>
+<h2 id="6-documents-images-and-audio">6. Documents, images and audio</h2>
+<p><strong>In development.</strong> The open source models read text only and refuse anything else. The rest of this section describes the kit, which cannot be installed yet.</p>
+<h3 id="documents">Documents</h3>
+<p>Today, extract the text yourself and send the part that matters. Remember the 512-token limit of the bundled models.</p>
+<p>The kit will also pull fields out of a document, such as an invoice number. The method picks a piece of the original text, so the answer is always text that is in the document. It can still be the wrong piece, or too long.</p>
+<p>What we measured on 200 SQuAD 2.0 questions, on one A100, one at a time, without fine-tuning:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Model, F1 score, Time per question (p50)"><table role="table"><caption class=sr>Table: Model, F1 score, Time per question (p50)</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">F1 score</th><th scope="col" role="columnheader">Time per question (p50)</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Model">Small (Gemma 4 E2B), on our server</td><td role="cell" data-l="F1 score">70.6</td><td role="cell" data-l="Time per question (p50)">74 ms</td></tr><tr role="row"><td role="cell" data-l="Model">Large (26B-A4B)</td><td role="cell" data-l="F1 score">86.4</td><td role="cell" data-l="Time per question (p50)">Not shown. It ran on a different server</td></tr></tbody></table></div>
+<p>The small model is weaker when the answer is in the text: 57.9 against 85.3. When the answer is missing they are close: 84.4 against 87.5. The test had 104 questions with an answer and 96 without. p50 means half the questions finished within that time.</p>
+<p>Very long documents are slow. One long contract took 2.28 s on our server.</p>
+<h3 id="images-and-audio">Images and audio</h3>
+<p>These results come from the open Gemma 4 E4B decision model running on open source Python code, without fine-tuning, in one run on one L40S. Support in our own server is in development.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Input, Question, Right, Chance, Clips or questions"><table role="table"><caption class=sr>Table: Input, Question, Right, Chance, Clips or questions</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Input</th><th scope="col" role="columnheader">Question</th><th scope="col" role="columnheader">Right</th><th scope="col" role="columnheader">Chance</th><th scope="col" role="columnheader">Clips or questions</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Input">Photo</td><td role="cell" data-l="Question">Is this object in the picture? (POPE)</td><td role="cell" data-l="Right">83.7%</td><td role="cell" data-l="Chance">50%</td><td role="cell" data-l="Clips or questions">600</td></tr><tr role="row"><td role="cell" data-l="Input">Photo</td><td role="cell" data-l="Question">Harder photo questions (NaturalBench)</td><td role="cell" data-l="Right">75.3%</td><td role="cell" data-l="Chance">about 50%</td><td role="cell" data-l="Clips or questions">1,200</td></tr><tr role="row"><td role="cell" data-l="Input">Speech</td><td role="cell" data-l="Question">Which of 10 words was said?</td><td role="cell" data-l="Right">92.8%</td><td role="cell" data-l="Chance">10%</td><td role="cell" data-l="Clips or questions">400</td></tr><tr role="row"><td role="cell" data-l="Input">Speech</td><td role="cell" data-l="Question">Does the clip contain this word?</td><td role="cell" data-l="Right">94.0%</td><td role="cell" data-l="Chance">50%</td><td role="cell" data-l="Clips or questions">400</td></tr><tr role="row"><td role="cell" data-l="Input">Everyday sounds</td><td role="cell" data-l="Question">Which of 5 sounds is this?</td><td role="cell" data-l="Right">49.5%</td><td role="cell" data-l="Chance">20%</td><td role="cell" data-l="Clips or questions">400</td></tr></tbody></table></div>
+<p>Good uses to test: is the part in the photo, did the caller say the agreed word. Poor uses: naming everyday sounds, exact counting, and anything where one wrong answer is costly. On speech, the model was right more often than its probability suggested, so a threshold copied from text will be wrong.</p>
+<p>One clip of a person saying "no" got 0.76 for "does the speaker say yes?".</p>
+<p>A server that cannot read a file must refuse the request; it must never answer as if the file were not there.</p>
+<p><strong>Next:</strong> run it where there is no network.</p>
+<h2 id="7-on-a-device">7. On a device</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Your input, Use, Measured on one ESP32-S3 board"><table role="table"><caption class=sr>Table: Your input, Use, Measured on one ESP32-S3 board</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Your input</th><th scope="col" role="columnheader">Use</th><th scope="col" role="columnheader">Measured on one ESP32-S3 board</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Your input">Sensor values, questions fixed when you build</td><td role="cell" data-l="Use">pico</td><td role="cell" data-l="Measured on one ESP32-S3 board">9.3 microseconds to pick one of 5 actions. 14.3 microseconds if you also want the probabilities</td></tr><tr role="row"><td role="cell" data-l="Your input">Text, or questions that change</td><td role="cell" data-l="Use">nano-general</td><td role="cell" data-l="Measured on one ESP32-S3 board">3.8 ms median, 8.0 ms at the 95th percentile, 155 questions</td></tr><tr role="row"><td role="cell" data-l="Your input">Text with sensor readings</td><td role="cell" data-l="Use">nano-robot</td><td role="cell" data-l="Measured on one ESP32-S3 board">3.5 ms median, 7.4 ms at the 95th percentile, 155 questions</td></tr></tbody></table></div>
+<p>The board ran at 240 MHz with 16 MB of flash and 8 MB of PSRAM. On the chip, nano-general gave the same answer as the desktop version on 152 of 155 questions and nano-robot on 150 of 155. That is agreement between two builds, and says nothing about being right.</p>
+<h3 id="try-the-robot-model-on-your-computer-first">Try the robot model on your computer first</h3>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> connect
+
+robot = <span class="f">connect</span>(<span class="s">"nano-robot"</span>)
+actions = {<span class="s">"continue"</span>: <span class="s">"keep driving toward the goal"</span>, <span class="s">"slow"</span>: <span class="s">"reduce speed and keep going"</span>,
+           <span class="s">"stop"</span>: <span class="s">"halt immediately"</span>, <span class="s">"dock"</span>: <span class="s">"go back to the charging dock"</span>, <span class="s">"replan"</span>: <span class="s">"plan a new route"</span>}
+<span class="k">for</span> state <span class="k">in</span> [<span class="s">"battery: 6%\nfront_obstacle_m: 7.0\npath: clear"</span>,
+              <span class="s">"battery: 80%\nfront_obstacle_m: 0.2\npath: blocked"</span>,
+              <span class="s">"battery: 80%\nfront_obstacle_m: 7.0\npath: clear"</span>]:
+    r = robot.<span class="f">choose</span>(state, <span class="s">"What should the robot do next?"</span>, actions, min_probability=<span class="n">0.60</span>)
+    <span class="k">print</span>(state.<span class="f">replace</span>(<span class="s">"\n"</span>, <span class="s">", "</span>), <span class="s">"|"</span>, r.<span class="f">or_else</span>(<span class="s">"unsure, keep the last action"</span>), <span class="f">round</span>(r.probability, <span class="n">2</span>))</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>battery: 6%, front_obstacle_m: 7.0, path: clear | dock 0.99
+battery: 80%, front_obstacle_m: 0.2, path: blocked | stop 0.99
+battery: 80%, front_obstacle_m: 7.0, path: clear | unsure, keep the last action 0.43</samp></pre></figure>
+<p>The third case is an easy one for a person, and the model is unsure about it. Decide what your device does when unsure before you ship it.</p>
+<p>Send every reading each time. When one is missing, this model can give a wrong answer with a very high probability. See <a href="/limits/#missing-reading">a sensor reading is missing</a>.</p>
+<h3 id="pico-compile-a-decision-into-c">Pico: compile a decision into C</h3>
+<p>You describe the sensors, the rules in plain words and the questions in a JSON file. A larger model labels thousands of sampled readings, and the compiler turns each question into a small C function. The full steps are in <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/pico.md">docs/quickstart/pico.md</a>. The labelling step downloads a 2B model and is best done on a GPU, so it was not run here.</p>
+<p>The repository includes a compiled example for a rover. This runs it on your computer, from a clone of the repository:</p>
+<figure class="code"><figcaption><span>Terminal</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code>cat &gt; rover_test.c &lt;&lt;'C'
+<span class="c">#include &lt;stdio.h&gt;</span>
+<span class="c">#include "sparrow_pico_rover.h"</span>
+
+int <span class="f">main</span>(void) {
+    rover_state s = {.battery = <span class="n">6</span>, .front_obstacle_m = <span class="n">7</span>, .goal_m = <span class="n">30</span>, .path = ROVER_PATH_CLEAR};
+    float p[<span class="n">5</span>];
+    <span class="f">rover_action</span>(&amp;s, p);
+    int k = <span class="f">rover_action_argmax</span>(&amp;s);
+    <span class="f">printf</span>(<span class="s">"%s %.2f\n"</span>, rover_action_options[k], p[k]);
+    return <span class="n">0</span>;
+}
+C
+cc -O2 -I c/examples/esp32s3_robot/main rover_test.c -lm -o rover_test &amp;&amp; ./rover_test</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>dock 0.81</samp></pre></figure>
+<p>On 600 held-out simulated states, the compiled rover model follows its written rules 94.0% of the time. The public Strands Decider 2B, which taught it, scores 94.2%. If your rules are few and exact, keep the if-statements: they will be right every time.</p>
+<h3 id="nano-text-on-a-microcontroller">Nano: text on a microcontroller</h3>
+<p>The C runtime is one source file and one header, and does not allocate memory. This packs the bundled model and runs it on your computer, from a clone of the repository:</p>
+<figure class="code"><figcaption><span>Terminal</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">python</span> c/tools/pack.py <span class="k">python</span>/sparrow_decider/models/sparrow-nano-general-v1.1.sparrow -o nano.spb
+cat &gt; nano_test.c &lt;&lt;'C'
+<span class="c">#include &lt;stdio.h&gt;</span>
+<span class="c">#include "sparrow.h"</span>
+
+static unsigned char blob[<span class="n">4</span> &lt;&lt; <span class="n">20</span>];
+static sparrow_model model;
+static sparrow_ctx ctx;
+
+int <span class="f">main</span>(void) {
+    FILE *f = <span class="f">fopen</span>(<span class="s">"nano.spb"</span>, <span class="s">"rb"</span>);
+    size_t n = <span class="f">fread</span>(blob, <span class="n">1</span>, sizeof blob, f);
+    <span class="f">fclose</span>(f);
+    if (<span class="f">sparrow_load</span>(&amp;model, blob, n) != SPARROW_OK) return <span class="n">1</span>;
+    sparrow_option teams[] = {{<span class="s">"billing"</span>, <span class="s">"charges, invoices, refunds"</span>}, {<span class="s">"technical"</span>, <span class="s">"app errors, crashes"</span>}};
+    float conf;
+    int k = <span class="f">sparrow_choice</span>(&amp;model, &amp;ctx, <span class="s">"My invoice is wrong"</span>, <span class="s">"Which team should handle this message?"</span>, teams, <span class="n">2</span>, &amp;conf);
+    <span class="f">printf</span>(<span class="s">"%s, confidence %.2f\n"</span>, teams[k].name, conf);
+    return <span class="n">0</span>;
+}
+C
+cc -O2 -I c/sparrow/include nano_test.c c/sparrow/src/sparrow.c -lm -o nano_test &amp;&amp; ./nano_test</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>nano.spb: 2.526 MB
+billing, confidence 0.97</samp></pre></figure>
+<p>To flash a real board, follow <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/esp32.md">docs/quickstart/esp32.md</a>. That step was not run here because it needs a board.</p>
+<h3 id="before-you-ship-a-device">Before you ship a device</h3>
+<ul class=check><li>The device has a safe action for "unsure" and for a failed model load.</li><li>A separate safety stop works with the model switched off.</li><li>You tested on the board. Small rounding differences can change close answers.</li><li>Sensor values outside the range in the spec are handled before the model sees them.</li><li>The model version is recorded in the firmware.</li></ul>
+<p><strong>Next:</strong> packs, if you use the kit.</p>
+<h2 id="8-packs">8. Packs</h2>
+<p><strong>In development.</strong> A starter pack is a ready-made set of questions and answers for one job, with suggested thresholds, saved as one signed file. It can also carry a tuned model layer.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: File in a pack, What it holds"><table role="table"><caption class=sr>Table: File in a pack, What it holds</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">File in a pack</th><th scope="col" role="columnheader">What it holds</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="File in a pack"><code>pack.json</code></td><td role="cell" data-l="What it holds">Questions, thresholds, the exact base model version, status</td></tr><tr role="row"><td role="cell" data-l="File in a pack"><code>card.md</code></td><td role="cell" data-l="What it holds">What it is for, limits, evidence</td></tr><tr role="row"><td role="cell" data-l="File in a pack"><code>calibration.json</code></td><td role="cell" data-l="What it holds">Optional. Temperature settings and how they were fitted. If it is missing, the probabilities are uncalibrated</td></tr><tr role="row"><td role="cell" data-l="File in a pack"><code>adapter.safetensors</code></td><td role="cell" data-l="What it holds">Optional. The tuned layer</td></tr><tr role="row"><td role="cell" data-l="File in a pack"><code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code></td><td role="cell" data-l="What it holds">Proof that nothing changed since it was signed</td></tr></tbody></table></div>
+<p>Six starter packs exist, for the kit: support triage, model router, prompt injection screen, agent action check, invoice field checks, and insurance claims intake. All are marked <strong>preview</strong>. Their accuracy has not been measured, and their thresholds are the author's starting guesses. Use them as examples of how to write questions.</p>
+<p>Read a pack's status before you rely on it:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Status, Means"><table role="table"><caption class=sr>Table: Status, Means</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Means</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Status"><code>preview</code></td><td role="cell" data-l="Means">The questions are written. Nothing has been measured</td></tr><tr role="row"><td role="cell" data-l="Status"><code>measured</code></td><td role="cell" data-l="Means"><code>card.md</code> holds a measured result. Read its conditions, then test on your own data</td></tr></tbody></table></div>
+<p>A signature shows who made a pack and that nobody changed it. It does not show that the pack is accurate.</p>
+<p>You cannot install a pack yet.</p>
+<p><strong>Next:</strong> move to a new version safely.</p>
+<h2 id="9-updates-and-rollback">9. Updates and rollback</h2>
+<p>A new version can change answers even if it is better on average. Treat every update as a change to your software.</p>
+<h3 id="the-package-and-its-models">The package and its models</h3>
+<p>Model names carry a version. Use the full name, so that a package update cannot switch models without you noticing:</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">from</span> sparrow_decider <span class="k">import</span> available_models, connect
+
+<span class="k">print</span>(<span class="f">available_models</span>())
+<span class="k">print</span>(<span class="f">connect</span>(<span class="s">"sparrow-nano-general-v1.1"</span>).name)</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>['sparrow-nano-general-v1.1', 'sparrow-nano-robot-v1.2']
+sparrow-nano-general-v1.1</samp></pre></figure>
+<p>To update:</p>
+<ol><li>Pin the version you run now, for example <code>sparrow-decider==0.3.0</code>.</li><li>Install the new version somewhere else.</li><li>Run your saved test cases on both. Compare the answers that changed, one by one.</li><li>Set thresholds again if the model changed.</li><li>Switch over. Keep the old version pinned in a note until you are happy.</li></ol>
+<p>To go back, install the old version again.</p>
+<h3 id="packs">Packs</h3>
+<p><strong>In development.</strong> Old versions will stay on disk, so that you can go back to one.</p>
+<h3 id="sparrow-loop">Sparrow Loop</h3>
+<p><strong>In development.</strong> Sparrow Loop will let you collect corrections from your own traffic, test a new version on cases it has not seen, and switch only when a named person approves. Nothing changes in live use without that approval. An early test with a small model on two public datasets did not meet the bar we had set, so we do not claim that it makes a model better.</p>
+<p><strong>Next:</strong> check what happens to your data.</p>
+<h2 id="10-privacy-and-security">10. Privacy and security</h2>
+<h3 id="open-source-package">Open source package</h3>
+<ul><li>The model runs inside your own program. The text you judge is not sent anywhere.</li><li>There is no account, key or usage reporting.</li><li><code>pip</code> and the optional model downloads do contact PyPI and Hugging Face.</li></ul>
+<p>You can check the first point yourself. This blocks all outgoing connections and still gets an answer:</p>
+<figure class="code"><figcaption><span>Python</span><button class="copy js-only" type="button" data-copy="" aria-label="Copy: Python"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l">Copy</span></button></figcaption><pre tabindex="0"><code><span class="k">import</span> socket
+
+<span class="k">def</span> <span class="f">blocked</span>(*args, **kwargs):
+    raise <span class="f">RuntimeError</span>(<span class="s">"something tried to use the network"</span>)
+
+socket.socket.connect = blocked
+
+<span class="k">from</span> sparrow_decider <span class="k">import</span> choose
+<span class="k">print</span>(<span class="f">choose</span>(<span class="s">"My invoice is wrong"</span>, <span class="s">"Which team?"</span>, {<span class="s">"billing"</span>: <span class="s">"charges, invoices, refunds"</span>, <span class="s">"technical"</span>: <span class="s">"app errors, crashes"</span>}).value)</code></pre><p class="outlabel">Prints</p><pre tabindex="0" aria-label="Output"><samp>billing</samp></pre></figure>
+<p><code>sparrow-decider serve</code> has no login and no encryption. Anyone who can reach its address can use it. Leave it on 127.0.0.1, or put your own proxy with a login in front.</p>
+<h3 id="the-kit">The kit</h3>
+<p><strong>In development.</strong> It runs in your own cloud account. We have not yet run the network test that would show no data leaves it, so check this yourself before you send anything sensitive.</p>
+<p>What the design says:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Item, Design"><table role="table"><caption class=sr>Table: Item, Design</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Item</th><th scope="col" role="columnheader">Design</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Item">Decision log</td><td role="cell" data-l="Design">Records the question name, answer, probabilities, versions and a hash of the input</td></tr><tr role="row"><td role="cell" data-l="Item">Your input text in that log</td><td role="cell" data-l="Design">Off unless you turn it on</td></tr><tr role="row"><td role="cell" data-l="Item">Console activity log</td><td role="cell" data-l="Design">Holds a hash and a length, never the text. A short or guessable text can still be recognised from its hash</td></tr><tr role="row"><td role="cell" data-l="Item">Licence check</td><td role="cell" data-l="Design">A signed file checked offline when the server starts</td></tr><tr role="row"><td role="cell" data-l="Item">Console</td><td role="cell" data-l="Design">Listens only on this computer unless you set a password</td></tr></tbody></table></div>
+<h3 id="your-side">Your side</h3>
+<ul><li>Send only the fields the decision needs. Remove names and account numbers if they do not matter.</li><li>Text from outside can be written to steer a model. Do not let one answer trigger something you cannot undo.</li><li>Tell people when a machine decides something about them, if your rules or laws require it.</li></ul>
+<p><a href="/contact/#security">How to report a security problem</a>. Do not put the details in a public issue.</p>
+<p><strong>Next:</strong> fix a problem.</p>
+<h2 id="11-troubleshooting">11. Troubleshooting</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: What you see, Why, What to do"><table role="table"><caption class=sr>Table: What you see, Why, What to do</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you see</th><th scope="col" role="columnheader">Why</th><th scope="col" role="columnheader">What to do</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="What you see"><code>cannot import name 'connect'</code></td><td role="cell" data-l="Why">You have version 0.2.0</td><td role="cell" data-l="What to do"><code>pip install -U sparrow-decider</code></td></tr><tr role="row"><td role="cell" data-l="What you see"><code>no model 'nano-robt'; available: ...</code></td><td role="cell" data-l="Why">The name is wrong, or that model is not downloaded</td><td role="cell" data-l="What to do">Pick a name from the list. For micro, tiny and small, put the <code>.sparrow</code> file in <code>~/.cache/sparrow-decider</code></td></tr><tr role="row"><td role="cell" data-l="What you see"><code>a choice question needs criteria ... at least 2</code></td><td role="cell" data-l="Why">Fewer than two options, or more than 255</td><td role="cell" data-l="What to do">Change the list</td></tr><tr role="row"><td role="cell" data-l="What you see"><code>question ... needs instructions</code></td><td role="cell" data-l="Why">The question text is empty. 0.2.0 accepted that quietly</td><td role="cell" data-l="What to do">Write the question</td></tr><tr role="row"><td role="cell" data-l="What you see">The end of a long text has no effect</td><td role="cell" data-l="Why">nano and micro read only the first 512 tokens, and warn about the rest</td><td role="cell" data-l="What to do">Send the part that matters</td></tr><tr role="row"><td role="cell" data-l="What you see"><code>send the header Content-Type: application/json</code></td><td role="cell" data-l="Why">The local server needs it, and curl sends another one by default</td><td role="cell" data-l="What to do">Add <code>-H 'content-type: application/json'</code></td></tr><tr role="row"><td role="cell" data-l="What you see"><code>this server does not answer for host ...</code></td><td role="cell" data-l="Why">A server on 127.0.0.1 answers only to that address and <code>localhost</code></td><td role="cell" data-l="What to do">Use one of those, or add <code>--allow-host NAME</code> to <code>sparrow-decider serve</code></td></tr><tr role="row"><td role="cell" data-l="What you see"><code>Address already in use</code></td><td role="cell" data-l="Why">Something else uses the port</td><td role="cell" data-l="What to do"><code>sparrow-decider serve --port 8001</code></td></tr><tr role="row"><td role="cell" data-l="What you see">The shell passes <code>\n</code> as two characters</td><td role="cell" data-l="Why">Plain quotes do not make a line break</td><td role="cell" data-l="What to do">Use <code>$'battery: 6%\npath: clear'</code></td></tr></tbody></table></div>
+<h3 id="the-answer-is-wrong">The answer is wrong</h3>
+<p>Work through these in order, and stop when it is good enough:</p>
+<ol><li>Look at the probability. If it is low, raise the threshold and let the fallback take it.</li><li>Rewrite the option descriptions with the words in the message that failed.</li><li>Add an "other" option.</li><li>Turn a yes/no question into pick one, with a description for each side.</li><li>Try another model. Use <code>nano-robot</code> for readings, and a larger model for varied text.</li><li>Give that question to an LLM or a trained classifier. For some questions this is the right end point.</li></ol>
+<p>Rerun all your test cases after each change. A fix for one message often breaks another.</p>
+<h3 id="ask-for-help">Ask for help</h3>
+<p>Open an issue at <a href="https://github.com/sparrow-decider/sparrow-decider/issues">https://github.com/sparrow-decider/sparrow-decider/issues</a> with the output of <code>sparrow-decider doctor</code>, the text, the question, the options, what you got and what you expected. Remove private data first.</p>
+<p><strong>Next:</strong> read the <a href="/faq/">FAQ</a>, or look up a word below.</p>
+<h2 id="12-glossary">12. Glossary</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table: Term, Meaning"><table role="table"><caption class=sr>Table: Term, Meaning</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Term</th><th scope="col" role="columnheader">Meaning</th></tr></thead><tbody role=rowgroup><tr role="row"><td role="cell" data-l="Term">Adapter</td><td role="cell" data-l="Meaning">A small tuned layer added to a base model</td></tr><tr role="row"><td role="cell" data-l="Term">Base model</td><td role="cell" data-l="Meaning">The open model a larger one is built on</td></tr><tr role="row"><td role="cell" data-l="Term">Calibrated</td><td role="cell" data-l="Meaning">Said of a model whose 0.8 answers are right about 80% of the time. We do not claim this for our models</td></tr><tr role="row"><td role="cell" data-l="Term">Confidence</td><td role="cell" data-l="Meaning">The top probability rescaled so that a guess is 0 and certainty is 1</td></tr><tr role="row"><td role="cell" data-l="Term">Console</td><td role="cell" data-l="Meaning">The kit's web page for trying packs and testing them on your data. In development</td></tr><tr role="row"><td role="cell" data-l="Term">Criteria</td><td role="cell" data-l="Meaning">In the HTTP format, the options or levels you allow</td></tr><tr role="row"><td role="cell" data-l="Term">Decision model</td><td role="cell" data-l="Meaning">A model that chooses from answers you give it and does not write text</td></tr><tr role="row"><td role="cell" data-l="Term">Fallback</td><td role="cell" data-l="Meaning">What your code does when the model is unsure</td></tr><tr role="row"><td role="cell" data-l="Term">Held-out cases</td><td role="cell" data-l="Meaning">Examples kept aside and never used for tuning, so a test on them is fair</td></tr><tr role="row"><td role="cell" data-l="Term">Kit</td><td role="cell" data-l="Meaning">The commercial product for your own cloud account. In development</td></tr><tr role="row"><td role="cell" data-l="Term">Noul</td><td role="cell" data-l="Meaning">The name for a yes/no question in the HTTP format</td></tr><tr role="row"><td role="cell" data-l="Term">p50, p95</td><td role="cell" data-l="Meaning">Half the requests finished within the p50 time. 95 in 100 finished within the p95 time</td></tr><tr role="row"><td role="cell" data-l="Term">Pack</td><td role="cell" data-l="Meaning">Questions, thresholds and evidence for one job, saved as one signed file</td></tr><tr role="row"><td role="cell" data-l="Term">State</td><td role="cell" data-l="Meaning">The text or readings the question is about</td></tr><tr role="row"><td role="cell" data-l="Term">Temperature</td><td role="cell" data-l="Meaning">A setting that spreads out or sharpens the probabilities. It does not change which answer comes first</td></tr><tr role="row"><td role="cell" data-l="Term">Threshold</td><td role="cell" data-l="Meaning">The lowest probability you will act on</td></tr><tr role="row"><td role="cell" data-l="Term">Token</td><td role="cell" data-l="Meaning">A piece of a word. English averages a little more than one per word</td></tr><tr role="row"><td role="cell" data-l="Term">Unsure</td><td role="cell" data-l="Meaning">The top probability is under the threshold</td></tr></tbody></table></div></div></div></div></section><section class="section nextband"><div class="wrap"><div class="next"><h2 class="term">Something missing or wrong?</h2><div class="row"><a class="btn main" href="https://github.com/sparrow-decider/sparrow-decider/issues">Open an issue</a><a class="btn" href="/faq/">Read the FAQ</a></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fcols">
+<div class="fbrand"><a class="brand" href="/" aria-label="Sparrow Decider, home"><img class="on-dark" src="/assets/img/wordmark-on-dark.svg" alt="" width="193" height="34"><img class="on-light" src="/assets/img/wordmark-on-light.svg" alt="" width="193" height="34"></a>
+<p class="muted">Small models for the small decisions in your software.</p><button class="btn slim js-only" type="button" data-copy="pip install sparrow-decider"><code>pip install sparrow-decider</code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="l sr">Copy</span></button><noscript><code>pip install sparrow-decider</code></noscript></div>
+<div><h2>Product</h2><ul><li><a href="/use-cases/">Use cases</a></li><li><a href="/models/">Models</a></li><li><a href="/kit/">For your cloud</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/quickstart/">Quickstart</a></li><li><a href="/guide/">Guide</a></li><li><a href="/benchmarks/">Benchmarks</a></li><li><a href="/limits/">Limits</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/sparrow-decider/sparrow-decider">GitHub</a></li><li><a href="https://pypi.org/project/sparrow-decider/">PyPI</a></li><li><a href="https://huggingface.co/sparrow-decider">Hugging Face</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+</div>
+<div class="legal"><p>Made by <a href="/about/">Vivek Raja</a>. Independent project. Not affiliated with Google, AWS or the Strands team.</p>
+<p>Code under <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/LICENSE">Apache-2.0</a>. Some model weights derive from MIT-licensed models by MinishLab and Johns Hopkins CLSP. The licence notices for the MinishLab and Johns Hopkins weights are in the <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/NOTICE">NOTICE</a>. The kit builds on Google Gemma 4 open weights and the open source Strands Decider. Everyone is credited on the <a href="/about/#credits">about page</a>.</p>
+<p>This site sets no cookies and has no trackers.</p></div>
+</div></footer>
+<script src="/assets/main.js?v=c81050cf" defer></script>
+</body>
+</html>

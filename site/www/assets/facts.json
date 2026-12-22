@@ -1,164 +1,349 @@
 {
-  "_note": "Single source of truth for every number on the website and in marketing. Verified measurements only. Do not invent or round up.",
-  "name": "Sparrow Decider",
-  "disclaimer": "Unofficial community project. Not an AWS or Strands product.",
-  "repo": "https://github.com/sparrow-decider/sparrow-decider",
-  "install": "pip install sparrow-decider",
-  "version": "0.2.0",
-  "license": "Apache-2.0 (code); model weights derived from MIT-licensed potion-base-8M and Ettin encoders",
-  "what": "Decision models that answer yes/no, pick-one and score questions about a state, with calibrated probabilities, in the same shapes as Strands Decider. From a 47 MB model on a laptop down to a ~2 KB compiled model on a microcontroller.",
-  "tiers": [
-    {
-      "tier": "pico",
-      "id": "sparrow-pico-rover-v1.1",
-      "size": "~2 KB per question (501 parameters)",
-      "input": "sensor numbers, flags, enums",
-      "where": "any microcontroller",
-      "esp32s3": "9.3 µs per decision",
-      "laptop": "0.18 µs",
-      "quality": "94.0% vs the spec's rules (its 2B teacher: 94.2%)"
-    },
-    {
-      "tier": "nano",
-      "id": "sparrow-nano-general-v1.1",
-      "size": "2.2 MB",
-      "input": "text",
-      "where": "ESP32-S3, Raspberry Pi, laptop",
-      "esp32s3": "3.8 ms per decision",
-      "quality": "general text decisions; JevBench 122/231, MASSIVE intent 0.588",
-      "laptop": "0.06 ms (C)"
-    },
-    {
-      "tier": "nano",
-      "id": "sparrow-nano-robot-v1.2",
-      "size": "1.11 MB",
-      "input": "text with sensor readings",
-      "where": "ESP32-S3, Pi, laptop",
-      "esp32s3": "3.5 ms per decision",
-      "quality": "RobotBench 36/55; navigation from sensor numbers 8/10 (public 2B: 3/10)",
-      "laptop": "0.08 ms (C)"
-    },
-    {
-      "tier": "micro",
-      "id": "sparrow-micro-general-v1.1",
-      "size": "7.6 MB",
-      "input": "text",
-      "where": "Pi, laptop",
-      "laptop": "0.22 ms (C)"
-    },
-    {
-      "tier": "tiny",
-      "id": "sparrow-tiny-general-v1.0",
-      "size": "17.9 MB",
-      "input": "text",
-      "where": "laptop, Pi",
-      "laptop": "23 ms (numpy)"
-    },
-    {
-      "tier": "small",
-      "id": "sparrow-small-general-v1.0",
-      "size": "47 MB",
-      "input": "text",
-      "where": "laptop, Pi, Jetson",
-      "laptop": "64 ms (numpy)"
-    }
-  ],
-  "headline_numbers": [
-    {
-      "value": "9.3 µs",
-      "label": "per decision on a $10 ESP32-S3 (sparrow-pico)"
-    },
-    {
-      "value": "3.8 ms",
-      "label": "per text decision on the same chip (sparrow-nano-general)"
-    },
-    {
-      "value": "8 / 10",
-      "label": "navigation calls from sensor numbers right with a 1.11 MB nano-robot; the public 2-billion-parameter decider gets 3 / 10"
-    },
-    {
-      "value": "numpy only",
-      "label": "Python install; C99 runtime with no malloc"
-    },
-    {
-      "value": "~2 KB",
-      "label": "per compiled question (sparrow-pico, 501 parameters)"
-    }
-  ],
-  "speedups_on_esp32s3": {
-    "pico": "42.9 µs -> 9.3 µs",
-    "nano-general": "9.6 ms -> 3.8 ms",
-    "nano-robot": "73.5 ms -> 3.5 ms"
+ "note": "Every number has conditions. Read them at https://sparrowdecider.com/benchmarks/ before you quote one.",
+ "name": "Sparrow Decider",
+ "released_version": "0.3.0",
+ "independence": "Independent project. Not affiliated with Google, AWS or the Strands team.",
+ "facts_updated": "2026-12-23",
+ "facts": {
+  "edge.cpu.nano_general": {
+   "wording": "0.53 ms on one server core, for one question with four answers. The median for sparrow-nano-general. 95 in 100 finish within 0.67 ms. A message of about 180 words takes 1.29 ms.",
+   "conditions": "An 11-word message on one core of an Intel Xeon 8488C (AWS c7i.large). One run, no network.",
+   "page": "/#numbers",
+   "label": "MEASURED"
   },
-  "board": "ESP32-S3 (QFN56 rev0.2), 240 MHz, 16 MB flash, 8 MB PSRAM",
-  "runtimes": [
-    "Python (numpy only)",
-    "C99, no malloc, model read from flash (ESP-IDF component)",
-    "sparrow-pico compiler: device spec -> C header"
-  ],
-  "how_it_works": [
-    "A full Strands Decider (4B) teaches the text tiers through distillation on ~430k decisions.",
-    "nano: static embeddings, pruned 8-16k vocabulary, 128-d, plus key-value number pooling that reads 'battery: 6%' as a value.",
-    "pico: you write a spec (sensors, rules, questions); the public Strands Decider 2B labels sampled states; the compiler writes one tiny MLP per question as C.",
-    "On the ESP32-S3: int8 SIMD on the vector unit (ESP-NN kernel), weights in PSRAM / internal RAM."
-  ],
-  "honest_limits": [
-    "Open-ended language it never trained on: well behind the 2B (MASSIVE domain routing 0.37-0.67 across released Sparrow models vs 0.86).",
-    "Yes/no judgement on JevBench is near chance at every tier.",
-    "pico answers only the questions it was compiled for."
-  ],
-  "credits": [
-    "potion-base-8M (MinishLab, MIT)",
-    "Ettin encoders (JHU CLSP, MIT)",
-    "Strands Decider (Apache-2.0)",
-    "ESP-NN (Espressif, Apache-2.0)",
-    "Amazon MASSIVE (CC BY 4.0, evaluation only)",
-    "JevBench (MIT, evaluation only)"
-  ],
-  "contact": {
-    "github_issues": "https://github.com/sparrow-decider/sparrow-decider/issues",
-    "discussions": "https://github.com/sparrow-decider/sparrow-decider/discussions",
-    "email": "vivek@sparrowdecider.com"
+  "edge.cpu.micro_general": {
+   "wording": "sparrow-micro-general answers in 0.94 ms at the median on one server core.",
+   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), version 0.2.0, one question with four answers, an 11-word message. One run, no network. 2,000 messages, p95 1.11 ms. About 180 words: 1.16 ms",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
   },
-  "_updated": "2026-10-23: v1.1 nanos measured on the ESP32-S3",
-  "hero_trace": {
-    "_source": "computed with the released models; the C runtime on the ESP32-S3 gives the same answers",
-    "pico": {
-      "model": "sparrow-pico-rover-v1.1",
-      "state": "battery: 6%  front_obstacle_m: 7.0  goal_m: 30  path: clear",
-      "question": "What should the robot do next?",
-      "probabilities": {
-        "continue": 0.06,
-        "slow": 0.07,
-        "stop": 0.04,
-        "dock": 0.81,
-        "replan": 0.03
-      },
-      "answer": "dock",
-      "time": "9.3 µs on ESP32-S3"
-    },
-    "nano": {
-      "model": "sparrow-nano-robot-v1.2",
-      "state": "operator: grab that blue bottle",
-      "question": "Which skill should the robot run?",
-      "probabilities": {
-        "pick": 0.97,
-        "place": 0.01,
-        "navigate": 0.02,
-        "speak": 0.0,
-        "stop": 0.0
-      },
-      "answer": "pick",
-      "time": "3.5 ms on ESP32-S3"
-    }
+  "edge.cpu.tiny_general": {
+   "wording": "sparrow-tiny-general takes 39 ms at the median on one server core.",
+   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), version 0.2.0, one question with four answers, an 11-word message. One run, no network. 300 messages, p95 41 ms. About 180 words: 112 ms",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
   },
-  "bundled_in_pip": [
-    "sparrow-nano-general-v1.1",
-    "sparrow-nano-robot-v1.2"
-  ],
-  "default_branch": "main",
-  "parity": "The C runtime matches the Python runtime to within 1e-5 on the host; on the ESP32-S3, int8 builds agree with the host on 150-155 of 155 decisions.",
-  "speedups_note": "First on-chip build vs today, same board. Today's nano models also use a smaller hidden layer.",
-  "pypi": "https://pypi.org/project/sparrow-decider/",
-  "huggingface": "https://huggingface.co/sparrow-decider"
+  "edge.cpu.small_general": {
+   "wording": "sparrow-small-general takes 127 ms at the median on one server core.",
+   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), version 0.2.0, one question with four answers, an 11-word message. One run, no network. 300 messages, p95 129 ms. About 180 words: 336 ms",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "edge.esp32.pico.pick": {
+   "wording": "sparrow-pico picks one of 5 rover actions in 9.3 microseconds on an ESP32-S3.",
+   "conditions": "One ESP32-S3 board at 240 MHz, 16 MB flash, 8 MB PSRAM. Sensor numbers in, top answer out, no probabilities. 256 checks",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.esp32.pico.probs": {
+   "wording": "With probabilities returned, the same sparrow-pico question takes 14.3 microseconds on an ESP32-S3.",
+   "conditions": "Same board, with a probability for each answer",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.esp32.nano_general": {
+   "wording": "sparrow-nano-general answers a text question in 3.8 ms (median) on an ESP32-S3; the 95th percentile is 8.0 ms.",
+   "conditions": "One ESP32-S3 board at 240 MHz, 16 MB flash, 8 MB PSRAM. 155 questions: 55 robot, 100 voice assistant. 8-bit vector unit, model in PSRAM",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.esp32.nano_robot": {
+   "wording": "sparrow-nano-robot answers a text question in 3.5 ms (median) on an ESP32-S3; the 95th percentile is 7.4 ms.",
+   "conditions": "Same board and questions",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.esp32.agree": {
+   "wording": "On the chip, nano-general gave the same answer as the desktop runtime on 152 of 155 questions, and nano-robot on 150 of 155.",
+   "conditions": "Agreement, not accuracy. Mismatches are rounding near ties",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.pico.rules": {
+   "wording": "The compiled rover model follows its written rules on 94.0% of 600 held-out states. The 2B model that taught it scores 94.2%.",
+   "conditions": "One example, five answers, 600 simulated states. On the charging question 99.2% against 99.0%",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.robot.total": {
+   "wording": "sparrow-nano-robot gets 36 of 55 robot decisions right. The public 2B model gets 40 of 55.",
+   "conditions": "RobotBench v0, written by hand by the same author as the training generator, from different templates. One question is 1.8 points",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.robot.nav": {
+   "wording": "On 10 navigation questions with sensor readings, the 1.11 MB nano-robot gets 8 right and the public 2B model gets 3.",
+   "conditions": "The navigation part of the same test. The 2B model wins overall",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "edge.unsure.domain": {
+   "wording": "When sparrow-nano-general gives its top answer a probability of 0.9 or more, it is right on 70 of 72 requests. It clears that bar on 72 of 600; with no bar it is right on 300 of 600.",
+   "conditions": "Amazon MASSIVE, 18 subjects, 600 requests, never trained on",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "edge.unsure.intent": {
+   "wording": "154 of 178 right, when it accepts only answers at 0.70 or more. With no cut-off it is right on 320 of 544. At 0.70 the other 366 go to your LLM or a person.",
+   "conditions": "Amazon MASSIVE intent questions with the subject already known, never trained on.",
+   "page": "/#numbers",
+   "label": "MEASURED"
+  },
+  "kit.l40s.c1.p50": {
+   "wording": "11.7 ms p50 for a four-question request, one at a time, on one L40S.",
+   "conditions": "One L40S, four questions and about 314 tokens per request, 20 s of load. p50",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "kit.l40s.c8.p95": {
+   "wording": "With 8 requests in flight, p95 is 40.5 ms at 200 requests per second on one L40S.",
+   "conditions": "One L40S, four questions and about 314 tokens per request, 20 s of load",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "kit.l40s.c32.p95": {
+   "wording": "With 32 requests in flight, p95 is 134.5 ms at 240 requests per second on one L40S.",
+   "conditions": "One L40S, four questions and about 314 tokens per request, 20 s of load",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "kit.l40s.peak": {
+   "wording": "About 256 four-question requests per second on one L40S.",
+   "conditions": "Same run, with 64 requests in flight. This is the most it handled. At that load half the requests took 249 ms or longer",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "kit.l40s.poisson200": {
+   "wording": "At 200 requests per second of random arrivals, p95 is 71.7 ms and p99 is 92.7 ms on one L40S.",
+   "conditions": "One L40S, four questions and about 314 tokens per request, 20 s of load",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "kit.l4.c1.p50": {
+   "wording": "On an L4, a four-question request took about 31 ms p50, one at a time, with our earlier server engine.",
+   "conditions": "One full-power L4, 400 requests. The current engine has not been measured on an L4",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-14"
+  },
+  "kit.parity.current": {
+   "wording": "The current engine gives the same top answer as the H100 reference on 99.2% of 500 test questions, with a mean probability difference of 0.0033.",
+   "conditions": "Same model on an L40S and an H100. Batching can move a probability by up to about 0.025",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "docs.squad.f1.small": {
+   "wording": "On 200 SQuAD 2.0 questions, the small E2B model on our server scores F1 70.6. The larger 26B-A4B scores 86.4. It ran on a different server, so its time is not shown.",
+   "conditions": "One A100, one at a time, no fine-tuning. The small model took 74 ms per question (p50)",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "docs.squad.unanswerable": {
+   "wording": "When the answer is not in the text, the small model scores F1 84.4, close to the 26B-A4B at 87.5. When it is, the small model scores 57.9 and the large one 85.3.",
+   "conditions": "Same run: 96 questions without an answer in the text, 104 with one",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "image.pope": {
+   "wording": "Asked whether an object is in a photo, the model is right on 83.7% of 600 questions (chance is 50%).",
+   "conditions": "Gemma 4 E4B decision model on open source Python code. One L40S, one run, no fine-tuning. POPE, 600 questions",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "image.naturalbench": {
+   "wording": "On NaturalBench photo questions the model is right on 75.3% of 1,200 (chance is about 50%).",
+   "conditions": "Gemma 4 E4B decision model on open source Python code. One L40S, one run, no fine-tuning. 1,200 questions",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "audio.speech.choice": {
+   "wording": "The model picks the right spoken word out of 10 on 92.8% of 400 short clips (chance is 10%).",
+   "conditions": "Gemma 4 E4B decision model on open source Python code. One L40S, one run, no fine-tuning. 400 clips",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "audio.speech.presence": {
+   "wording": "Asked whether a clip contains a given word, the model is right on 94.0% of 400 (chance is 50%).",
+   "conditions": "Gemma 4 E4B decision model on open source Python code. One L40S, one run, no fine-tuning. 400 clips",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "audio.sound.choice": {
+   "wording": "On everyday sounds, not speech, the model picks the right one of 5 on 49.5% of 400 clips (chance is 20%).",
+   "conditions": "Gemma 4 E4B decision model on open source Python code. One L40S, one run, no fine-tuning. 400 clips",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "route.bedrock.tie": {
+   "wording": "On 740 test prompts choosing between Nova Lite and Nova Pro, our fine-tuned router matched Amazon Bedrock Intelligent Prompt Routing's quality at the same cost (0.855 vs 0.853, 95% CI of the difference -0.015 to 0.018). It did not beat it. A prompt-length rule and a TF-IDF model tied too.",
+   "conditions": "740 public benchmark prompts in English, one pair of LLMs, one run. The 0.853 is Bedrock's choice of model replayed on the same direct answers we scored. As it answered, it scored 0.847.",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-16"
+  },
+  "ft.time": {
+   "wording": "A fine-tune on 12,215 examples took 18 minutes of training on one L40S.",
+   "conditions": "Training step only. Setup, export and testing are extra",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-14"
+  },
+  "cal.ece": {
+   "wording": "After temperature scaling, expected calibration error was 0.037 on one routing task and 0.053 on another (740 prompts each).",
+   "conditions": "Fine-tuned model. The per-bin check has not been run, so we do not call the probabilities calibrated",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "desk.route.labels0": {
+   "wording": "On 1,002 role-played store messages, sparrow-nano-general as shipped picked the right one of ten teams 54.3% of the time.",
+   "conditions": "On the page.",
+   "page": "/use-cases/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "desk.route.labels1000": {
+   "wording": "After tuning on 1,000 labelled messages, nano was right on 87.7%. TF-IDF with the same labels was right on 90.2%.",
+   "conditions": "On the page.",
+   "page": "/use-cases/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "desk.route.alone1000": {
+   "wording": "With 1,000 labels and a cut-off set on them, nano handled 94.8% of the test messages without a person and got 9.4% of those wrong. TF-IDF handled 98.2% and got 8.8% wrong.",
+   "conditions": "On the page.",
+   "page": "/use-cases/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "loss.edge.massive": {
+   "wording": "On general language it was not trained on, every small Sparrow model is well behind the 2B model: 0.37 to 0.67 against 0.86 on 18-way routing.",
+   "conditions": "Amazon MASSIVE, 600 requests, five released text models",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "loss.edge.tfidf.massive": {
+   "wording": "With plenty of labelled examples, a simple text classifier does much better: 1,840 of 2,028 right against 1,044 for sparrow-nano-general as shipped.",
+   "conditions": "Amazon MASSIVE 1.1, English, 18 subjects, 2,028 validation messages. The classifier (TF-IDF with logistic regression) was trained on 11,514 labelled messages, Sparrow on none of them. At a 0.90 cut-off the classifier keeps 1,436 and Sparrow keeps 234. If you have plenty of labels, train a classifier",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "loss.edge.yesno": {
+   "wording": "On general yes/no judgement questions, every small Sparrow model is near chance. Use a larger model or an LLM for those.",
+   "conditions": "JevBench public tasks, 74 yes/no questions",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "loss.edge.jevbench": {
+   "wording": "On 231 public JevBench tasks, sparrow-nano-general gets 122 right and the public 2B model gets 180.",
+   "conditions": "Our own local scoring, not leaderboard scores. The 2B figure is from an earlier local run",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "loss.edge.speed_tradeoff": {
+   "wording": "Making nano-robot faster on the chip cost accuracy: 36 of 55 now, 40 of 55 in v1.0.",
+   "conditions": "RobotBench v0, 55 questions",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-10-23"
+  },
+  "loss.edge.example": {
+   "wording": "In our own quickstart, the nano model gives only 0.38 to \"is the user upset?\" for a customer who was charged twice.",
+   "conditions": "One example, from the README. It shows the yes/no weakness",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "loss.kit.longdoc": {
+   "wording": "One long contract took 2.28 s on our server.",
+   "conditions": "On the page.",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "loss.kit.mixed": {
+   "wording": "Long and short requests on one GPU slow each other down: at 50 mixed requests per second, p95 was 260 ms and p99 396 ms.",
+   "conditions": "One L40S. 80% about 314 tokens, 15% about 1,300, 5% about 4,500. One 4,500-token request holds the GPU for about 150 ms",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "loss.kit.1k": {
+   "wording": "With about 1,300 tokens per request, one L40S tops out near 51 requests per second, and p95 is 166 ms with 8 in flight.",
+   "conditions": "One L40S, four questions per request",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-21"
+  },
+  "loss.media.queue": {
+   "wording": "The Python reference handles one media request at a time: with 8 image requests in flight, p95 reached 13.2 s.",
+   "conditions": "Python code over HTTP on the same machine, 80 requests",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "loss.audio.conf": {
+   "wording": "Speech answers are right more often than the model's confidence suggests: average confidence 0.78, accuracy 0.93, calibration error 0.15.",
+   "conditions": "Ten-word task, 400 clips",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "loss.audio.miss": {
+   "wording": "Asked whether the speaker says yes, the model gave 0.76 to a clip of someone saying no.",
+   "conditions": "One clip, not a benchmark",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "loss.image.groups": {
+   "wording": "On NaturalBench, the model gets all four questions of a matched photo pair right in 25.7% of 300 groups.",
+   "conditions": "Gemma 4 E4B decision model on open source Python code. One L40S, one run, no fine-tuning",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-22"
+  },
+  "loss.route.threetier": {
+   "wording": "Asked to choose among three model sizes, our router lost to a simple TF-IDF model: quality 0.831 against 0.854 at similar cost.",
+   "conditions": "Same 740 prompts. No confidence interval was computed",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-16"
+  },
+  "edge.pkg.size": {
+   "wording": "3.4 MB to download, with two models inside. Smaller than any numpy wheel it can use. numpy is the only other package it needs.",
+   "conditions": "Version 0.3.0 on PyPI. Download size, not installed size.",
+   "page": "/#numbers",
+   "label": "MEASURED"
+  }
+ }
 }

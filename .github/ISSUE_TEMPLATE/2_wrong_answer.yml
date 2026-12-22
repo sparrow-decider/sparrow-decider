@@ -1,0 +1,37 @@
+name: A wrong answer
+description: The model picked the wrong option, or was unsure when it should not be
+labels: [wrong answer]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wrong answers are expected from small models, and real ones help us most. Check the
+        [known limits](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md) first.
+        This issue is public. Please do not paste customer data or anything private.
+  - type: textarea
+    id: case
+    attributes:
+      label: The text, the question and the options
+      description: As you passed them, with the descriptions.
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: What it answered, and what is right
+      description: Include the probability.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and package version
+      placeholder: sparrow-nano-general-v1.1, 0.3.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: reuse
+    attributes:
+      label: May we use this case?
+      options:
+        - label: I wrote this text or may share it, and it can be added to a public test set under Apache-2.0.

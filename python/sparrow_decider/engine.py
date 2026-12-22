@@ -56,15 +56,25 @@ class Encoder:
         h = x.shape[-1] // 2
         return np.concatenate([-x[..., h:], x[..., :h]], -1)
 
-    def __call__(self, ids: np.ndarray) -> np.ndarray:
-        """ids: (T,) int -> hidden (T, H)."""
+    def __call__(self, ids: np.ndarray, roles: np.ndarray | None = None, logical: np.ndarray | None = None) -> np.ndarray:
+        """ids: (T,) int -> hidden (T, H). Branch mode (roles/logical given): option k reads
+        only the shared prefix and itself, positions restart per option; see branch_roles."""
         c, w = self.cfg, self.w
         T = len(ids)
         x = w["embeddings.tok_embeddings.weight"][ids]
         x = layer_norm(x, w["embeddings.norm.weight"])
-        cos, sin = self._rope(T)
         pos = np.arange(T)
-        local = np.abs(pos[:, None] - pos[None, :]) > c["window"] // 2
+        if logical is None:
+            cos, sin = self._rope(T)
+            block = np.zeros((T, T), dtype=bool)
+        else:
+            f = np.outer(logical.astype(np.float32), self._inv)
+            emb = np.concatenate([f, f], -1)
+            cos, sin = np.cos(emb), np.sin(emb)
+            rq, rk = roles[:, None], roles[None, :]
+            block = ~((rq == BR_S) | (rk == BR_P) | (rq == rk))
+        lp = pos if logical is None else logical
+        local = (np.abs(lp[:, None] - lp[None, :]) > c["window"] // 2) | block
         H, nh, hd = c["hidden"], c["heads"], self.hd
         for i in range(c["layers"]):
             p = f"layers.{i}."
@@ -74,14 +84,36 @@ class Encoder:
             q = q * cos + self._rot(q) * sin
             k = k * cos + self._rot(k) * sin
             s = (q @ k.transpose(0, 2, 1)) / math.sqrt(hd)
-            if i % c["global_every"] != 0:
-                s = np.where(local[None], -1e9, s)
+            s = np.where((local if i % c["global_every"] != 0 else block)[None], -1e9, s)
             a = softmax(s) @ v
             x = x + a.transpose(1, 0, 2).reshape(T, H) @ w[p + "attn.Wo.weight"].T
             h = layer_norm(x, w[p + "mlp_norm.weight"])
             inp, gate = np.split(h @ w[p + "mlp.Wi.weight"].T, 2, -1)
             x = x + (gelu(inp) * gate) @ w[p + "mlp.Wo.weight"].T
         return layer_norm(x, w["final_norm.weight"])
+
+
+BR_P, BR_S = -1, -2
+
+
+def branch_roles(n: int, ospans: list[tuple[int, int]]):
+    """Mirror of training/branch.py roles_positions -> (roles, logical) arrays or None."""
+    K = len(ospans)
+    if not K or any(s >= e for s, e in ospans) or any(ospans[k][1] > ospans[k + 1][0] for k in range(K - 1)) \
+            or ospans[-1][1] > n:
+        return None
+    p = ospans[0][0]
+    longest = max(e - s for s, e in ospans)
+    roles = np.full(n, BR_S)
+    logical = np.zeros(n, dtype=np.int64)
+    roles[:p] = BR_P
+    logical[:p] = np.arange(p)
+    for k, (s, e) in enumerate(ospans):
+        roles[s:e] = k
+        logical[s:e] = p + np.arange(e - s)
+    rest = np.where(roles[p:] == BR_S)[0] + p
+    logical[rest] = p + longest + np.arange(len(rest))
+    return roles, logical
 
 
 class PointerHead:

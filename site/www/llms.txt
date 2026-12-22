@@ -1,0 +1,57 @@
+# Sparrow Decider
+
+> Small open source models that answer fixed questions (yes/no, pick one, score) with a probability for each answer. They run inside your own program on a CPU, with no server, account or network. They work beside an LLM: they take small decisions with a known list of answers.
+
+Released version: 0.3.0. Independent project. Not affiliated with Google, AWS or the Strands team.
+
+Install: `pip install sparrow-decider`
+
+```python
+from sparrow_decider import choose
+
+tools = {"flights": "search and book flights",
+         "refunds": "refund a payment",
+         "weather": "forecasts for a city",
+         "calendar": "create or move meetings"}
+message = "I was charged twice for order 1182, I want my money back"
+r = choose(message, "Which tool fits this request?", tools)
+print(r.or_else("ask a person"), round(r.probability, 2))
+```
+
+Prints: `refunds 0.98`
+
+Rules for good use:
+- Give every answer a description in the words users write. Add an "other" answer.
+- Act only when the probability is over a cut-off chosen from labelled examples. Below it, ask an LLM or a person.
+- The small models are near chance on general yes/no questions. Prefer pick-one questions.
+- Do not use the small models to approve or block an agent's actions.
+- For the robot model, send every reading each time. A missing one can give a wrong answer with a high probability.
+- Text can be written to steer the answer. Do not let one answer alone grant access, move money or set priority.
+- English only. The bundled models read the first 512 tokens.
+- `value` is None when the model is unsure. `or_else(x)` gives your fallback.
+- `connect("http://...")` makes the same calls against a server.
+- Not released yet: the GPU kit for documents, images and audio.
+
+## Pages
+
+- [Use cases](https://sparrowdecider.com/use-cases/)
+- [Models](https://sparrowdecider.com/models/)
+- [Quickstart](https://sparrowdecider.com/quickstart/)
+- [Benchmarks](https://sparrowdecider.com/benchmarks/)
+- [Limits](https://sparrowdecider.com/limits/)
+- [For your cloud](https://sparrowdecider.com/kit/)
+- [Pricing](https://sparrowdecider.com/pricing/)
+- [How it works](https://sparrowdecider.com/how-it-works/)
+- [Guide](https://sparrowdecider.com/guide/)
+- [FAQ](https://sparrowdecider.com/faq/)
+- [About](https://sparrowdecider.com/about/)
+- [Contact](https://sparrowdecider.com/contact/)
+
+## Source
+
+- [Repository](https://github.com/sparrow-decider/sparrow-decider)
+- [Python guide](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/python.md)
+- [Support desk guide](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/guides/support-desk.md)
+- [Already using Jev?](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/guides/compare-jev.md)
+- [ESP32-S3 guide](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/esp32.md)
+- [Models](https://huggingface.co/sparrow-decider)

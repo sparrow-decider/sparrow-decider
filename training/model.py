@@ -53,8 +53,12 @@ class TinyDecider(nn.Module):
                     layer.attn.layer_idx = j
         self.head = PointerHead(self.encoder.config.hidden_size, d)
 
-    def forward(self, ids, attn, ospans, omask, ans, **_):
-        h = self.encoder(input_ids=ids, attention_mask=attn).last_hidden_state
+    def forward(self, ids, attn, ospans, omask, ans, roles=None, pos=None, **_):
+        if roles is not None:
+            from branch import encoder_forward
+            h = encoder_forward(self.encoder, ids, attn, roles, pos)
+        else:
+            h = self.encoder(input_ids=ids, attention_mask=attn).last_hidden_state
         hq = span_mean(h, ans[:, None, :])[:, 0]
         hk = span_mean(h, ospans)
         return self.head(hq, hk, omask)

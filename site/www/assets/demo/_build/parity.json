@@ -1,0 +1,114 @@
+[
+ {
+  "model": "sparrow-nano-general-v1.1",
+  "python_package": "0.3.0",
+  "node": "v22.13.1",
+  "unicode": {
+   "python": "15.0.0",
+   "node": "16.0"
+  },
+  "n": 2008,
+  "different": 0,
+  "max_probability_difference": 7.89944759826966e-07,
+  "groups": {
+   "edge": {
+    "n": 159,
+    "same_answer": 159,
+    "same_tokens": 159,
+    "max_diff": 7.402314543547561e-07
+   },
+   "edge-question": {
+    "n": 50,
+    "same_answer": 50,
+    "same_tokens": 50,
+    "max_diff": 5.407280009861459e-07
+   },
+   "random": {
+    "n": 300,
+    "same_answer": 300,
+    "same_tokens": 300,
+    "max_diff": 6.365273250152903e-07
+   },
+   "readings": {
+    "n": 300,
+    "same_answer": 300,
+    "same_tokens": 300,
+    "max_diff": 4.2016680229517434e-07
+   },
+   "massive_domain": {
+    "n": 600,
+    "same_answer": 600,
+    "same_tokens": 600,
+    "max_diff": 6.503521036149706e-07
+   },
+   "massive_intent": {
+    "n": 544,
+    "same_answer": 544,
+    "same_tokens": 544,
+    "max_diff": 7.666337122902434e-07
+   },
+   "robotbench_v0": {
+    "n": 55,
+    "same_answer": 55,
+    "same_tokens": 55,
+    "max_diff": 7.89944759826966e-07
+   }
+  }
+ },
+ {
+  "model": "sparrow-nano-robot-v1.2",
+  "python_package": "0.3.0",
+  "node": "v22.13.1",
+  "unicode": {
+   "python": "15.0.0",
+   "node": "16.0"
+  },
+  "n": 2008,
+  "different": 0,
+  "max_probability_difference": 2.41621920615831e-06,
+  "groups": {
+   "edge": {
+    "n": 159,
+    "same_answer": 159,
+    "same_tokens": 159,
+    "max_diff": 1.3084110090655354e-06
+   },
+   "edge-question": {
+    "n": 50,
+    "same_answer": 50,
+    "same_tokens": 50,
+    "max_diff": 1.3464976246213567e-06
+   },
+   "random": {
+    "n": 300,
+    "same_answer": 300,
+    "same_tokens": 300,
+    "max_diff": 2.07745164237938e-06
+   },
+   "readings": {
+    "n": 300,
+    "same_answer": 300,
+    "same_tokens": 300,
+    "max_diff": 2.41621920615831e-06
+   },
+   "massive_domain": {
+    "n": 600,
+    "same_answer": 600,
+    "same_tokens": 600,
+    "max_diff": 8.828994143006419e-07
+   },
+   "massive_intent": {
+    "n": 544,
+    "same_answer": 544,
+    "same_tokens": 544,
+    "max_diff": 7.514537413433331e-07
+   },
+   "robotbench_v0": {
+    "n": 55,
+    "same_answer": 55,
+    "same_tokens": 55,
+    "max_diff": 1.322602108944082e-06
+   }
+  }
+ }
+]

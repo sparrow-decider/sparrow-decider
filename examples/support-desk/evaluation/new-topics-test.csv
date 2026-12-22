@@ -1,0 +1,221 @@
+id,message,team,topic
+B001,"Hi, my bank statement shows two payments of £46.20 to you on the 3rd. I only bought one kettle. Can you put one back please? Thanks, Maureen",Billing disputes,double_charge
+B002,charged me TWICE!!!! order 771203,Billing disputes,double_charge
+B003,"Good afternoon. I was looking through the card statement with my husband and we noticed the same 129.99 has gone out on Monday and again on Tuesday. There is just the one order in my history (the garden bench, no. 40-88213). I am sure it's an honest mistake but we are pensioners and it does make a difference this month. Kind regards, Mrs D. Holloway",Billing disputes,double_charge
+B004,"yo why is there 2 pending payments for the same hoodie, i pressed pay once",Billing disputes,double_charge
+B005,"Dear sir, amount debited two times from my account for order #IN-55190, Rs 2,349 each time. Kindly do the needful and reverse the one payment at the earliest.",Billing disputes,double_charge
+B006,"The page froze when I hit the pay button so I hit it again. Site is fine now and I got one confirmation, but both payments went through. $88.14 x 2. How do I get the second one back?",Billing disputes,double_charge
+B007,"Paid by card, then it looks like you also took it from my online wallet. Same basket, same minute. Which one are you keeping?",Billing disputes,double_charge
+B008,"My monthly membership came out twice in November, 9.99 on the 1st and 9.99 on the 2nd. I have only one membership as far as i know. Please check",Billing disputes,double_charge
+B009,I spoke to someone last week who promised the duplicate transaction would drop off in 3 to 5 days. It's day nine. Still there. Ref 6620417. I'd like it sorted today and I'd like something in writing.,Billing disputes,double_charge
+B010,"hello i am seeing dubble payment for the lamp, one is 34 euro and other one also 34 euro. i have only one lamp. thank you, Ilse",Billing disputes,double_charge
+B011,Checkout said $54.00. My card says $61.50. Where did the extra come from?,Billing disputes,wrong_amount
+B012,"The rug was 20% off when I ordered on Sunday, and it's in the confirmation as £96, yet £120 left my account. Please refund the £24. Order 3390-B.",Billing disputes,wrong_amount
+B013,u took 210 instead of 21.0 !!! fix asap my rent is due,Billing disputes,wrong_amount
+B014,"Hello, I don't recognise a payment of 73.45 from your shop on 14 May. Nobody in my house ordered anything. What was it for, and how do I get it back?",Billing disputes,wrong_amount
+B015,I've just seen the same blender I bought from you four days ago is now forty dollars cheaper. Bit of a kick in the teeth. Will you honour the lower price and give me the difference?,Billing disputes,wrong_amount
+B016,"There's a ""handling"" line for 6.95 on my order 118854 that I never saw when I was putting it together. What is it and can it come off before you ship?",Orders,wrong_amount
+B017,"Good morning, my order was three candles at 8 euro, so 24 euro. You have taken 32. I count again and again, is not correct. Greetings, Tomasz",Billing disputes,wrong_amount
+B018,"Not a huge deal but you've charged me full whack for the socks when the sign on the page said buy 2 get the 3rd free. Order no. ends 0092. Cheers, Dev",Billing disputes,wrong_amount
+B019,I ordered ONE box of printer paper. The order says 11. I obviously do not need eleven boxes of paper. Please correct it before it leaves the warehouse,Orders,wrong_amount
+B020,"My son says I should write to you. The coat was ninety five pounds in the catalogue you sent and I have been billed one hundred and fifteen. I do not have a computer of my own so he is typing this for me. I would be grateful if you could look into it. Yours sincerely, Arthur P.",Billing disputes,wrong_amount
+B021,need invoice for order 90017 for my tax return thx,Billing disputes,invoice_or_receipt
+B022,"Hello, could you send a VAT invoice for our purchase of 12 desk lamps? The PDF attached to the confirmation is blank when I open it. Accounts are chasing me. Best, Priyanka",Billing disputes,invoice_or_receipt
+B023,"The receipt you emailed has someone else's name on it?? Items are right, name isn't.",Billing disputes,invoice_or_receipt
+B024,"I threw away the paper slip and my employer will only reimburse the boots with proof of purchase. Is there any way to get another copy? Bought around 8 Feb, paid £64.99.",Billing disputes,invoice_or_receipt
+B025,"Company name is spelled wrong on invoice INV-20418 and our finance dept has rejected it. Please reissue with the correct spelling, which I put in the order notes.",Billing disputes,invoice_or_receipt
+B026,where do i download my reciept,Billing disputes,invoice_or_receipt
+B027,"Bonjour, I have received the package, all is good, but no facture inside and no facture by mail. I need for the garantie. Merci beaucoup, Hélène",Billing disputes,invoice_or_receipt
+B028,"Your invoice lists 3 chairs. I bought 2, I paid for 2, and I got 2. Just need the document to match, please.",Billing disputes,invoice_or_receipt
+B029,Third time asking!! I still have not got the bill for order #5512-07. How hard is it to email one piece of paper,Billing disputes,invoice_or_receipt
+B030,"Hi team - quick one. I'm doing my year-end books and I'm missing receipts for everything I bought from you between April and June. Five orders I think. Could someone send them across in one go? No rush, end of next week is fine. Ta, Glen",Billing disputes,invoice_or_receipt
+B031,"Money's gone from my account but there is no order showing anywhere and no email. £37.80, about 9pm last night.",Billing disputes,paid_but_no_order
+B032,"i payed for the skates and it says ""you have no orders"" ???? where is my money",Billing disputes,paid_but_no_order
+B033,"Good day. I made payment of 15,400 yesterday by bank transfer and till now no confirmation of the order. I am having the transaction slip with me. Please confirm if the order is placed or return my amount. Regards, Samuel",Billing disputes,paid_but_no_order
+B034,"The payment went through on my banking app. Your shop has no trace of it. The person on chat told me to order again, but I'm not paying a second time for the same tent until I know where the first $189 went.",Billing disputes,paid_but_no_order
+B035,"Did my order go through? Card was charged 22.49, screen went white, nothing in my inbox, nothing in spam either.",Billing disputes,paid_but_no_order
+B036,"Hello dear, my mother bought a sewing machine on your shop with my card, bank says paid, but in her account is empty, no order number. She is very worry. Can you find it? The total is 142,00",Billing disputes,paid_but_no_order
+B037,No order number to give you because that's the whole problem. You have my 60 bucks and I have zilch.,Billing disputes,paid_but_no_order
+B038,Paid. No order. Fix it.,Billing disputes,paid_but_no_order
+B039,"I'm writing about a transaction dated 19/09 for 310.00. According to my bank it was completed, not pending. According to your website I've never bought a thing. I need either the wardrobe or my money, and I need to know which by Friday because the fitters are booked. Joanne",Billing disputes,paid_but_no_order
+B040,omg so i was buying my bf's bday present and it took the $45 and then just went back to the basket like nothing happened?? the watch is still sitting in there. did i buy it or not lol pls help,Billing disputes,paid_but_no_order
+B041,You cancelled my order for the bike rack because it was sold out. Fine. That was two weeks ago and I still haven't got my 79 back.,Billing disputes,money_back_no_return
+B042,"can i get my money back without sending the thing back? its a 4 dollar phone case, posting it costs more than that",Billing disputes,money_back_no_return
+B043,"Hello, I would like a refund for the e-book bundle. There is nothing physical to post to you, obviously. I bought it by accident while my grandson was sitting on my lap. Thank you, Rosalind",Billing disputes,money_back_no_return
+B044,"Parcel never came. Tracking has said ""with courier"" since the 2nd of the month. I don't want it any more, I just want to know where it is and what happens next",Shipping,money_back_no_return
+B045,"Your colleague offered me 15 pounds back as an apology for the late delivery and said keep the goods. It hasn't shown up on my card. Case 88-1042. Regards, Colin F.",Billing disputes,money_back_no_return
+B046,"I want refund. I not have the product, shop say no stock after I pay. 58 euro please back to my card",Billing disputes,money_back_no_return
+B047,"So the seller's note says ""discontinued, we will reimburse you automatically."" When is automatically? It's been a month!",Billing disputes,money_back_no_return
+B048,"My sister and I both ordered the same gift for Dad. Hers is here already, mine was called off by your team yesterday before it was packed. How long until the $66 is back with me?",Billing disputes,money_back_no_return
+B049,"refund pls order 204418, you told me it was unavailable AFTER taking payment",Billing disputes,money_back_no_return
+B050,"Hi there, I agreed with an agent on Thursday that I'd keep the slightly short curtains in exchange for a partial refund of 30%. Nothing has been paid yet and I can't see a note of it on my order. Could you honour what we agreed? Many thanks, Oluwaseun",Billing disputes,money_back_no_return
+B051,My gift card doesn't work. It says invalid code.,Billing disputes,gift_card_trouble
+B052,Got a £50 voucher from work for Christmas and your checkout keeps telling me it's already been used. It has not. I scratched the panel off myself five minutes ago.,Billing disputes,gift_card_trouble
+B053,"promo WELCOME15 not accepted, says expired but ur email from this morning says valid till sunday",Billing disputes,gift_card_trouble
+B054,Do your gift cards run out after a certain time? My aunt gave me one ages ago and I found it in a drawer,Store questions,gift_card_trouble
+B055,"Dear Support, I attempted to pay for order 7741 with two gift cards of $25. The first was accepted, the second was refused with the message ""cannot be combined"". Nothing on the card itself mentions this. I would like the second one applied, or its value refunded. Sincerely, Prof. L. Anders",Billing disputes,gift_card_trouble
+B056,"the birthday code u sent me is a joke, put it in 6 times, nope every time",Billing disputes,gift_card_trouble
+B057,hi can i buy a gift card for a odd amount like 35 or is it only 25 and 50? its for my teacher,Store questions,gift_card_trouble
+B058,Card had 100 on it. I spent 40. Now it says balance zero. Where's my other 60??,Billing disputes,gift_card_trouble
+B059,"Hello I am trying use coupon for student 10 percent, the system is say ""not eligible"". But I am student and basket is more than 30. Please to help me, Nguyen",Billing disputes,gift_card_trouble
+B060,Forgot to say in my last message: the numbers on the back of the gift card are smudged and I can only read the first eight. The shop assistant at the supermarket where it was bought says it's your job to replace it. I still have the till slip showing it was activated for £20. Barbara,Billing disputes,gift_card_trouble
+B061,The vase arrived in about nine pieces. Photos attached. What do I do now?,Returns,damaged_or_faulty
+B062,toaster dead after 2 days,Returns,damaged_or_faulty
+B063,"Hi! Love the dress, but there's a brown mark near the hem that was there when I took it out of the bag. Not mine, I promise. Could I swap it for a clean one? Order 66-3127. xx Tilly",Returns,damaged_or_faulty
+B064,One leg of the coffee table is shorter than the others so it rocks. I've checked the floor with a level before anyone asks. I want it collected and I want my money back.,Returns,damaged_or_faulty
+B065,"Sir, the mixer is making very loud sound and after that smoke is coming. It is only one week old. Please arrange pickup and replacement. Order ID 4403218. Thanking you, Ramesh",Returns,damaged_or_faulty
+B066,zip broke first time i wore the jacket. FIRST TIME. absolute rubbish,Returns,damaged_or_faulty
+B067,Is a bit of colour coming off on the first wash normal for the indigo cushion covers? Label says 30 degrees. I haven't put them in with anything else yet,Product questions,damaged_or_faulty
+B068,"The headphones only play in the left ear. Tried them on my phone, my laptop and my neighbour's tablet, same every time. Bought 12 October.",Returns,damaged_or_faulty
+B069,"Hello, received today my package. The box is good but the mirror inside is broken in the corner. I don't want to cut my hands so I leave it in the box. How I can send back? Greetings from Marta",Returns,damaged_or_faulty
+B070,"I don't normally complain. The slippers I bought for my wife have started coming apart at the sole and she has worn them perhaps four times, only indoors. I kept the packaging. Would you exchange them for the same again, size 5, or is there a sturdier pair you'd suggest? With thanks, Ken",Returns,damaged_or_faulty
+B071,You sent me a dog bed. I ordered a yoga mat. I don't have a dog.,Returns,wrong_item_or_exchange
+B072,"need to swap size M for L, order 81820, tags still on",Returns,wrong_item_or_exchange
+B073,These trainers come up tiny! Can I send them back for a half size bigger or do I have to buy again and return separately?,Returns,wrong_item_or_exchange
+B074,I asked for the navy one and got black. In fairness they look alike under the kitchen light but in daylight there's no question. How do I get the right one? Pam,Returns,wrong_item_or_exchange
+B075,"Good evening, inside the parcel was a book in German. I have ordered the same book but in English. I would like to change, please. The return paper is not in the box.",Returns,wrong_item_or_exchange
+B076,"my mum got me the wrong game, its for the other console 😭 can we change it, not opened",Returns,wrong_item_or_exchange
+B077,"Just ordered the green lampshade, like ten minutes ago, and meant to click cream. Can you change it before it goes out? #772-1904",Orders,wrong_item_or_exchange
+B078,"Whoever packed order 13009 needs glasses. King size duvet on the label, single duvet in the bag. Send a courier to pick it up, I'm not queuing at the post office for your error.",Returns,wrong_item_or_exchange
+B079,"It's a gift that didn't suit. Would like to exchange the scarf for the gloves in the same range, happy to pay any difference. I have the gift receipt but not the original order number, is that OK? Best wishes, Anneliese",Returns,wrong_item_or_exchange
+B080,Recieved mens shirt insted of womens. How do i get the correct one. I need it for a wedding on 21st so please be quick,Returns,wrong_item_or_exchange
+B081,bookshelf came with no screws,Shipping,part_missing_or_lost
+B082,"Hello, my order had four items and only three were in the box. The missing one is the milk frother. Packing list says all four. Order 57-11820, thanks, Imran",Shipping,part_missing_or_lost
+B083,"Where is my parcel?? Supposed to be here Tuesday, its now Saturday",Shipping,part_missing_or_lost
+B084,"The tracking says it was handed to me at 14:12 and signed for. I was at work at 14:12. My neighbours don't have it, it isn't behind the bins, and the signature is a squiggle that isn't mine.",Shipping,part_missing_or_lost
+B085,"I built the cot this afternoon, or tried to. Bag C with the long bolts isn't there. The baby is due in eleven days, so I'd be very grateful if you could post them quickly. Order FF-20931. Hannah",Shipping,part_missing_or_lost
+B086,Parcel is lost I think. Post office say ask the shop. Shop please say something. Is 3 weeks now,Shipping,part_missing_or_lost
+B087,You dispatched my order in two boxes. Box 1 of 2 got here on Wednesday. Any idea about box 2?,Shipping,part_missing_or_lost
+B088,got the remote but not the actual drone lol,Shipping,part_missing_or_lost
+B089,"Dear Customer Care, I regret to say that the jigsaw is one piece short. I appreciate that it is a small thing, but it is the piece with the lighthouse door, and I have been at it since New Year. Is it possible to obtain just that piece? Yours, Winifred",Shipping,part_missing_or_lost
+B090,Realised I put my old flat number on order 60442 and it shipped this morning. Can the driver be told to go to 14 instead of 41? Otherwise some stranger is getting my new coffee grinder,Shipping,part_missing_or_lost
+B091,cancel my subscription,Subscriptions,cancel_or_pause_subscription
+B092,"Hi, I'm off travelling for three months from January. Can I freeze the monthly box until I'm back in April rather than stopping it altogether? Thanks! Freya",Subscriptions,cancel_or_pause_subscription
+B093,I never wanted to continue after the free trial. Please end it now and don't take the 12.99 on Friday.,Subscriptions,cancel_or_pause_subscription
+B094,I HAVE CANCELLED THIS MEMBERSHIP TWICE ALREADY AND YOU ARE STILL TAKING MONEY EVERY MONTH. STOP IT.,Subscriptions,cancel_or_pause_subscription
+B095,"Hello, how do I skip next month coffee delivery plan? We have too much coffee at home now :)",Subscriptions,cancel_or_pause_subscription
+B096,"My father passed away in March and I'm going through his affairs. He had a yearly membership with your store that is due to renew on the 28th. Could you please make sure it doesn't? I can send whatever paperwork you need. Thank you, Siobhan",Subscriptions,cancel_or_pause_subscription
+B097,"wanna stop the premium thing, cant find the button anywhere",Subscriptions,cancel_or_pause_subscription
+B098,"If I leave the membership today do I still keep the benefits until the period I've paid for ends, or do they go straight away? Depending on the answer, please cancel it for me. Member since 2019. R. Castellanos",Subscriptions,cancel_or_pause_subscription
+B099,"Please cancel order 330761. Found it cheaper elsewhere, sorry! It hasn't shipped yet according to the site",Orders,cancel_or_pause_subscription
+B100,"Good day, I want to put my membership on hold because I lose my job. Maybe 2 or 3 month. After I will start again. Is it possible without paying? Thanks you, Bogdan",Subscriptions,cancel_or_pause_subscription
+B101,"Delete my account please, and everything you hold on me.",Account details,close_account_or_stop_emails
+B102,STOP EMAILING ME,Account details,close_account_or_stop_emails
+B103,"I have clicked unsubscribe at the bottom of your newsletters at least five times since summer. They keep on coming, sometimes two a day. I like the shop, I just don't want to hear about socks at 6am. Please take me off the list. Gareth",Account details,close_account_or_stop_emails
+B104,hey can u close my acc i dont shop here anymore,Account details,close_account_or_stop_emails
+B105,"Kindly remove my profile from your store. I am moving to another country and will not be using it again. There are no open orders. Regards, Fatima",Account details,close_account_or_stop_emails
+B106,Is there a way to get fewer promo texts without losing the order updates? Those I do want.,Account details,close_account_or_stop_emails
+B107,"I seem to have two accounts, one with my maiden name and one with my married name. I'd like the maiden name one shut down and the other left exactly as it is, please. Don't mix them up! Thanks, Coral",Account details,close_account_or_stop_emails
+B108,"Take me off the paid membership but leave my normal account alone, I still want to order now and then.",Subscriptions,close_account_or_stop_emails
+B109,my daughter 13 years make account on your store with my tablet. I don't agree. please you erase it. mother,Account details,close_account_or_stop_emails
+B110,Too many mails. I am 81 and I only bought one hot water bottle. How do I make them cease? E. Whitlock (Miss),Account details,close_account_or_stop_emails
+B111,app keeps crashing when i open my basket. android,Website problems,site_or_app_error
+B112,Error 502 on every page since this morning. Is it you or me?,Website problems,site_or_app_error
+B113,"Hello, I type ""raincoat"" in the search and it shows zero results, but I can see raincoats when I click through the categories. Thought you'd want to know. Luca",Website problems,site_or_app_error
+B114,"Trying to buy a pushchair for the last HOUR. Card gets declined at the last step, though the bank says there's nothing wrong with it and they can't even see an attempt. Tried two different cards. Do you want my money or not?",Website problems,site_or_app_error
+B115,"I remove the item from cart, it comes back. I remove again, it comes back again. Now I have 3 of them. Please repair",Website problems,site_or_app_error
+B116,The photos won't load on the sofas page. Just grey squares. Using a fairly old laptop if that matters. Jean,Website problems,site_or_app_error
+B117,"Since your update the app is so slow it's basically unusable, 20+ seconds to open one product. Phone is brand new, wifi is fine, everything else flies.",Website problems,site_or_app_error
+B118,cant check out. button does nothing. tried chrome and the other one,Website problems,site_or_app_error
+B119,"Dear team, on the delivery page the drop-down for the country is empty, so it is not possible to go forward with the purchase. I tried with my phone and with my office computer, the same result. Best regards, Annika S.",Website problems,site_or_app_error
+B120,"It says ""oops something went wrong"" whenever I press save on my wish list. Been like that for about three days. Not urgent, but my wedding guests are meant to be looking at it!",Website problems,site_or_app_error
+B121,locked out. help,Sign-in,locked_account
+B122,"Hi, I put my password in wrong a few times (fat fingers) and now it says my account is locked for security. How long does that last? Thanks, Bernie",Sign-in,locked_account
+B123,"I got a new phone and the 6 digit codes still go to the old one, which is at the bottom of a lake. How do I get back in?",Sign-in,locked_account
+B124,Password reset email never arrives. Checked junk. Checked it again. Tried 4 times today.,Sign-in,locked_account
+B125,"Good morning, I can't remember which name I registered with. It might be my email or it might be something my late husband set up. Could you tell me how to find out? I would like to see my old orders. Dorothy",Sign-in,locked_account
+B126,"it says my acount is suspended, i didnt do nothing wrong, let me in pls",Sign-in,locked_account
+B127,"Verification code is always ""expired"", even when I enter it within five seconds of getting it. I've checked that my phone's clock is right. Can you switch it off for me or send it by email instead?",Sign-in,locked_account
+B128,"I'm logged in fine, but I want to change the mobile number on my profile because I'm switching provider next week and don't want to get stuck later.",Account details,locked_account
+B129,"My phone was stolen at the weekend, I need to sign in from my wife computer but it ask the code from the phone. What can I do? Paulo",Sign-in,locked_account
+B130,"Someone's been trying to get into my account I think, I had a load of alerts overnight, and now my own password is refused. Please unlock it once you've checked it's me. I can tell you my last three orders if that helps. Naomi T.",Sign-in,locked_account
+B131,thank you!!,No team,thanks_or_praise
+B132,"Just wanted to say the lady who helped me on Tuesday was an absolute star. Please pass that on to her boss. Regards, Clive",No team,thanks_or_praise
+B133,Parcel came a day early and beautifully wrapped. You've made a little girl very happy. No reply needed x,No team,thanks_or_praise
+B134,great shop 10/10 will buy again,No team,thanks_or_praise
+B135,"All sorted now, the refund landed this morning. Appreciate the quick work, Zainab",No team,thanks_or_praise
+B136,"Dear all, I have been a customer for eleven years and have never once been let down. In these times that's worth saying. The blanket is as soft as the last one, and the cat has already claimed it. Warmest wishes to everyone in the warehouse, Edith",No team,thanks_or_praise
+B137,"Many thanks for you help, my problem is finish. Good day to you",No team,thanks_or_praise
+B138,ur packaging is so cute omg 💕 obsessed,No team,thanks_or_praise
+B139,"Love the plates, really gorgeous, thank you! Only thing is there were meant to be six and I've unpacked five. Could you pop the last one in the post? Jo",Shipping,thanks_or_praise
+B140,"Ok perfect, that answers it. Cheers mate",No team,thanks_or_praise
+B141,"Hi there, I noticed your website isn't on page one of search results. We can get you there in 30 days, guaranteed. When is a good time for a quick call?",No team,spam_or_sales_pitch
+B142,"CONGRATULATIONS!! You have been selected to receive 1,000,000 USD. Reply with bank details to claim today.",No team,spam_or_sales_pitch
+B143,"Dear Purchasing Manager, we are professional factory for cardboard boxes and poly bags with 15 year experience. Good quality, best price, fast sample. Please tell me your quantity. Waiting for your kind reply, Lily",No team,spam_or_sales_pitch
+B144,"make $$$ from home, no experience, ask me how",No team,spam_or_sales_pitch
+B145,"Following up on my last three emails! I'd still love to show you how our chatbot cuts support tickets by 60%. Would Thursday at 2 suit you, or is there someone better to speak to?",No team,spam_or_sales_pitch
+B146,"We buy unpaid invoices. Fast cash for your business, no credit checks, decision in 24h.",No team,spam_or_sales_pitch
+B147,Your domain is about to expire. Click the secure link to renew immediately and avoid losing your website. Final notice.,No team,spam_or_sales_pitch
+B148,"Hello friend, crypto signals group, 300% last month, only 5 places remain, join now",No team,spam_or_sales_pitch
+B149,"Is your office cleaned properly? Our local team offers a free first clean for new business clients. We're insured, friendly and in your area next week. Reply YES to book. - Brightmop Bryan",No team,spam_or_sales_pitch
+B150,5000 real followers for 19 dollar. Also likes and good reviews for your products. Very cheap very safe,No team,spam_or_sales_pitch
+B151,agent,No team,wants_a_human
+B152,Can I please talk to a real person? I've been going round in circles with this bot,No team,wants_a_human
+B153,HUMAN. NOT ROBOT. HUMAN.,No team,wants_a_human
+B154,"Good afternoon, is there a telephone number I could ring? I'm not very good at typing and would prefer to explain it by voice. Thank you, Mr. Pettigrew",No team,wants_a_human
+B155,pls connect me with customer care executive,No team,wants_a_human
+B156,"I need a person, not an automated reply. The heater I bought from you sparks when I plug it in and I want to send it back. Will somebody ring me?",Returns,wants_a_human
+B157,Could Danielle call me back? We spoke yesterday and she knows all about it.,No team,wants_a_human
+B158,i dont want help articles i want someone to answer me,No team,wants_a_human
+B159,Let me speak to somebody. My package has been sitting in the same depot for eight days and your bot just keeps sending me the link I already have,Shipping,wants_a_human
+B160,"Hello, I have a somewhat complicated situation and none of the options in the menu fit. I'd rather not write it all down here. Who can I speak to, and what hours are they in? Many thanks, Yevgenia",No team,wants_a_human
+B161,Worst shop ever.,No team,complaint_without_detail
+B162,"I am extremely disappointed with the service I have received. This isn't what I expect from a store with your reputation, and I'll be telling my friends the same. Mrs. Abernathy",No team,complaint_without_detail
+B163,you people are useless honestly,No team,complaint_without_detail
+B164,Again?? Really? Same thing as last time. Sort yourselves out,No team,complaint_without_detail
+B165,Not happy. Not happy at all. Please respond.,No team,complaint_without_detail
+B166,"Very bad experience, I am never buying here more. You have lost one good customer",No team,complaint_without_detail
+B167,"I've been patient, I've been polite, and I have now run out of both. Nobody there seems to care one bit. What are you going to do about it?",No team,complaint_without_detail
+B168,"What a shambles. Second month in a row I've found a payment to you that I never made, 18.75 this time. Do you actually check anything?",Billing disputes,complaint_without_detail
+B169,zero stars if i could,No team,complaint_without_detail
+B170,To whom it may concern: I wish to register a formal complaint regarding the way I was treated. I have shopped with you since you opened and I have never felt so let down. I expect a reply from a manager within seven days. H. Forsythe-Lane,No team,complaint_without_detail
+B171,are u hiring,No team,jobs
+B172,"Hello, I'm a second year student looking for part-time work over the Christmas period. I've done two summers in a warehouse and can start on 1 December. Who should I send my CV to? Best, Callum",No team,jobs
+B173,I applied for the picker role three weeks ago and haven't heard back. Is it still open?,No team,jobs
+B174,"Good day sir/madam, I am looking for driver job. I have licence, 8 years experience, no accident. Please contact me. Emeka",No team,jobs
+B175,Do you take 15 year olds for work experience? My school needs a form signed by the 10th,No team,jobs
+B176,I'm a freelance product photographer and I'd love to be considered for any upcoming shoots. Portfolio available on request.,No team,jobs
+B177,"My interview is tomorrow at 10 and I've lost the email with the address of your office. Could someone let me know where I'm meant to go? Thanks so much, Shreya",No team,jobs
+B178,need job urgently any position. can do nights,No team,jobs
+B179,I used to work in your packing team until 2021 and need an employment reference for a new landlord. Which department deals with that?,No team,jobs
+B180,"Do you offer apprenticeships in web design or IT? Asking for my son, who's finishing college in June and is far too shy to write in himself. Lorraine",No team,jobs
+B181,"Hi, I'm a reporter on a regional paper writing about online shopping habits. Could I speak to someone for a short quote by Wednesday noon? Thanks, Imogen",No team,press_or_partnership_or_wholesale
+B182,do u do wholesale prices? want 200 mugs for my cafe,No team,press_or_partnership_or_wholesale
+B183,I have 48k followers and I think we'd be a perfect match!! Send me some free stuff and I'll post about it 😘,No team,press_or_partnership_or_wholesale
+B184,"Dear Sirs, we operate four gift shops on the coast and would like to stock your candle range. Please send your trade terms, minimum order and lead times. Yours faithfully, J. Marchetti",No team,press_or_partnership_or_wholesale
+B185,"Our primary school is holding a summer raffle and we're asking local businesses for a prize. Anything at all would be wonderful. We'd put your name in the programme. Mrs Oyelaran, Year 4",No team,press_or_partnership_or_wholesale
+B186,Who handles affiliate deals on your side?,No team,press_or_partnership_or_wholesale
+B187,We make handmade soap in small batches and are looking for shops to sell it. Can I post you a few samples? Which address and whose attention? Greta,No team,press_or_partnership_or_wholesale
+B188,"I host a podcast about small retailers and would be delighted to have your founder on. It's 40 minutes, recorded remotely, very relaxed.",No team,press_or_partnership_or_wholesale
+B189,"We are distributor in Baltic region, interest to represent your brand here. Please forward to the export manager. With respect, Andrius",No team,press_or_partnership_or_wholesale
+B190,"Need the high-res logo and a company boilerplate for an awards brochure, deadline is tonight. Who's your PR contact?",No team,press_or_partnership_or_wholesale
+B191,Is this the dentist? I need to move my 3 o'clock,No team,off_topic_or_wrong_number
+B192,what's the capital of mongolia,No team,off_topic_or_wrong_number
+B193,"Hi love, running 10 min late, put the oven on x",No team,off_topic_or_wrong_number
+B194,"My boiler is making a banging noise and I've got no hot water. Can you send someone out today? Flat 3, top buzzer.",No team,off_topic_or_wrong_number
+B195,"can you write my history essay about the romans, 500 words, due tmrw",No team,off_topic_or_wrong_number
+B196,"Hello, I would like a table for four on Saturday evening, by the window if possible. One of us can't eat nuts. Thank you, Bertrand",No team,off_topic_or_wrong_number
+B197,Do you know if the number 9 bus is running today with all this snow?,No team,off_topic_or_wrong_number
+B198,"Coach, Jayden can't make practice tonight he has a fever",No team,off_topic_or_wrong_number
+B199,"I found a set of keys with a red tag outside the library. Are they yours? If not, who would I give them to?",No team,off_topic_or_wrong_number
+B200,who do you think wins the match on sunday? i say 2-1,No team,off_topic_or_wrong_number
+B201,You will be hearing from my solicitor.,No team,legal_threat_without_detail
+B202,im gonna sue you all,No team,legal_threat_without_detail
+B203,This is my final letter before action. If the matter isn't resolved within 14 days I'll begin proceedings in the small claims court without further notice. V. Lindqvist,No team,legal_threat_without_detail
+B204,I know my rights as a consumer and you have broken the law. I'm reporting you to trading standards tomorrow morning,No team,legal_threat_without_detail
+B205,My lawyer has advise me to not discuss with you by chat. Give me the address of your legal department.,No team,legal_threat_without_detail
+B206,See you in court!!!,No team,legal_threat_without_detail
+B207,"If the $240 you took for a TV I never bought isn't back in my account by Monday, I'm going to a lawyer. I've already got the bank statement printed.",Billing disputes,legal_threat_without_detail
+B208,I act on behalf of a client who has a grievance against your company. Kindly confirm the correct postal address for service of documents and the name of the responsible officer. No further details will be provided at this stage.,No team,legal_threat_without_detail
+B209,Last warning. Fix this or I go to the consumer tribunal and to the newspapers. You know very well what it's about.,No team,legal_threat_without_detail
+B210,my cousin is a lawyer and he says i have a really strong case against you so maybe think about that before ignoring me again,No team,legal_threat_without_detail
+B211,?,No team,unclear_or_nearly_empty
+B212,hi,No team,unclear_or_nearly_empty
+B213,order,No team,unclear_or_nearly_empty
+B214,It's about the thing from before. Did you do it?,No team,unclear_or_nearly_empty
+B215,64419072,No team,unclear_or_nearly_empty
+B216,asdfgh sorry cat on keyboard,No team,unclear_or_nearly_empty
+B217,"Yes please, the second one.",No team,unclear_or_nearly_empty
+B218,"Hello, I have a question about my account and my order. Can you help me? Thx",No team,unclear_or_nearly_empty
+B219,it not work,No team,unclear_or_nearly_empty
+B220,See attached.,No team,unclear_or_nearly_empty

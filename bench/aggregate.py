@@ -26,7 +26,7 @@ def main():
         t = f"{r['p50_ms']} ms (1 CPU core)" if "p50_ms" in r else f"{r['sec_per_q'] * 1000:.0f} ms ({r['device']}, batched)"
         out.append(f"| {r['model']} | {r['right']}/{r['n']} | {r['acc']:.3f} | {f['skill']} | {f['nav']} | {f['check']} | "
                    f"{f['recover']} | {f['urgency']} | {t} |")
-    out += ["", "## MASSIVE routing (Amazon MASSIVE 1.1 en-US test, 600 utterances, held out of training)", "",
+    out += ["", "## MASSIVE routing (Amazon MASSIVE 1.1 en-US test: 600 domain and 544 intent questions, held out of training)", "",
             "| Model | Domain (18 options) | Intent within domain | Time / question |", "|---|---|---|---|"]
     for m, d in sorted(massive.items(), key=lambda kv: -sum(x["acc"] for x in kv[1].values())):
         dm, it = d.get("massive_domain", {}), d.get("massive_intent", {})

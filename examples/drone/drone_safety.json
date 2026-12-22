@@ -1,0 +1,16 @@
+{
+  "name": "drone",
+  "context": "Compiled from the hand-written rules in rules.py, not learned from a larger model. The thresholds are placeholders for a demo and not limits from any drone maker. Flying modes are takeoff, hover and manual. land when battery is below 3.5 V, link age is above 2 s or tilt is above 35 deg; hold when battery is below 3.6 V, link age is above 0.5 s or tilt is above 25 deg; abort when tilt is above 60 deg with thrust on or in fault with thrust on; otherwise continue.",
+  "features": [
+    {"name": "battery_v", "type": "number", "min": 3.0, "max": 4.4, "unit": " V"},
+    {"name": "tilt_deg", "type": "number", "min": 0, "max": 90, "unit": " deg"},
+    {"name": "link_age_s", "type": "number", "min": 0, "max": 10, "unit": " s"},
+    {"name": "thrust", "type": "number", "min": 0, "max": 1},
+    {"name": "mode", "type": "enum", "values": ["idle", "takeoff", "hover", "manual", "land", "fault"]}
+  ],
+  "questions": {
+    "action": {"type": "choice", "instructions": "What should the flight supervisor do now?",
+               "criteria": {"continue": "no intervention", "hold": "stop moving, level hover",
+                            "land": "descend and land now", "abort": "cut thrust immediately"}}
+  }
+}

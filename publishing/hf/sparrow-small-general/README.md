@@ -21,13 +21,14 @@ tags:
 
 The largest Sparrow Decider model: 47 MB, built on the Ettin 68M bidirectional encoder. It answers
 yes/no (`noul`), pick-one (`choice`) and rate-on-a-scale (`score`) questions about a text state,
-with calibrated probabilities, in **64 ms per decision on one laptop core** with numpy only.
+with a probability for every answer. It takes 127 ms at the median on one server core with numpy only
+(Intel Xeon 8488C, AWS c7i.large, one question with 4 options, an 11-word message, one run).
 
 Part of [Sparrow Decider](https://github.com/sparrow-decider/sparrow-decider), a family of decision
 models from 47 MB down to a few KB. Same question and answer shapes as
 [Strands Decider](https://github.com/strands-labs/strands-decider).
 
-> Unofficial community project. Not an AWS or Strands product.
+> Independent project. Not affiliated with Google, AWS or the Strands team.
 
 | | |
 |---|---|
@@ -40,12 +41,12 @@ models from 47 MB down to a few KB. Same question and answer shapes as
 
 ## Intended use
 
-- The most general Sparrow tier: text decisions (routing, gating, urgency) where tens of
+- The most general Sparrow tier: text decisions (routing, labelling, urgency) where 100 to 350
   milliseconds on a CPU are fine and no GPU or model server is available.
 - Best MASSIVE domain routing of the released Sparrow models (0.673).
 
 **Out of scope:** microcontrollers (use a nano), open-ended language far from its training data,
-yes/no judgement that needs reasoning, and being the only safety mechanism on a physical system.
+yes/no judgement that needs reasoning, and being the only safety mechanism on a physical system. Do not use it to approve commands, payments or deletions.
 
 ## How to use
 
@@ -77,22 +78,20 @@ hf download sparrow-decider/sparrow-small-general sparrow-small-general-v1.0.spa
 
 All numbers are from the project's
 [bench/RESULTS.md](https://github.com/sparrow-decider/sparrow-decider/blob/main/bench/RESULTS.md) and
-`site/facts.json`. Local runs on one Apple M4 Pro core, not leaderboard scores.
+`site/facts.json`. Local runs, not leaderboard scores.
 
-**Speed (numpy, 1 core)**
+**Speed** (Python package 0.2.0, one core of an Intel Xeon 8488C (AWS c7i.large), one question with 4 options, one run)
 
-| Measure | Value |
+| Where | Time per decision |
 |---|--:|
-| Time per decision (p50) | **64 ms** |
-| JevBench p50 / p95 | 64.17 ms / 328.14 ms |
-| RobotBench time per question | 54.78 ms |
-| Peak RSS, JevBench run | 948.6 MB |
+| Server CPU, 1 core, 11-word message | 127 ms p50, 129 ms p95 |
+| Server CPU, 1 core, about 180 words | 336 ms p50 |
 
 **Quality**
 
 | Benchmark | sparrow-small-general-v1.0 | Strands Decider 2B (public) |
 |---|--:|--:|
-| MASSIVE 1.1 en-US, 600 held-out utterances: domain / intent | 0.673 / 0.599 | 0.86 / 0.871 |
+| MASSIVE 1.1 en-US, held-out utterances: domain (600) / intent (544) | 0.673 / 0.599 | 0.86 / 0.871 |
 | JevBench public, 231 tasks (local v1.5 proxy) | 122/231 | |
 | RobotBench v0, 55 hand-written robot decisions | 24/55 | 40/55 |
 
@@ -118,8 +117,9 @@ All numbers are from the project's
   them.
 - **Data:** a general decision mix. Only tasksource rows marked for commercial use were used;
   sources keep their own licences.
-- **Teacher:** distilled from a Strands Decider 4B checkpoint (targets 50% teacher, 50% gold);
-  per-kind temperature calibration.
+- **Teacher:** the author's own unofficial fine-tune of a 4B model, made with the open source Strands Decider
+  project. It is not one of that project's releases. Targets are 50% teacher and 50% gold;
+  one fitted temperature per question type.
 
 Details: [research report](https://github.com/sparrow-decider/sparrow-decider/blob/main/research/REPORT.md).
 
@@ -133,7 +133,7 @@ Details: [research report](https://github.com/sparrow-decider/sparrow-decider/bl
   (Apache-2.0).
 - **Evaluation only:** Amazon MASSIVE 1.1 (CC BY 4.0), JevBench (MIT).
 
-Unofficial community project. Not an AWS or Strands product.
+Independent project. Not affiliated with Google, AWS or the Strands team.
 
 ## Contact
 
@@ -148,7 +148,7 @@ Unofficial community project. Not an AWS or Strands product.
   author  = {Raja P S, Vivek},
   title   = {Sparrow Decider: decision models from 47 MB down to a few KB},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/sparrow-decider/sparrow-decider}
 }
 ```

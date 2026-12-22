@@ -1,0 +1,26 @@
+name: Something is broken
+description: An install failure, an error, a crash, or behaviour that differs from the docs
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: The smallest code or command that shows it
+      description: Remove private text and keys first.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `sparrow-decider doctor`
+      description: If the install failed, paste the pip output and your system and Python version.
+      render: text
+    validations:
+      required: true

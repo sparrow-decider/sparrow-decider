@@ -1,221 +1,206 @@
 <p align="center">
-  <img src="https://sparrowdecider.com/assets/img/og.png" alt="Sparrow Decider: decisions that fit on a chip. 9.3 µs per decision on an ESP32-S3." width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sparrow-decider/sparrow-decider/main/site/brand/previews/logo-wordmark.png">
+    <img src="https://raw.githubusercontent.com/sparrow-decider/sparrow-decider/main/site/brand/previews/logo-wordmark-light.png" alt="Sparrow Decider" width="360">
+  </picture>
 </p>
+
+<p align="center"><b>A decision step inside any software.</b></p>
 
 <p align="center">
-  <a href="https://huggingface.co/sparrow-decider"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97-models-ffcc4d"></a>
-  <a href="https://pypi.org/project/sparrow-decider/"><img alt="PyPI" src="https://img.shields.io/pypi/v/sparrow-decider?color=f59e0b"></a>
-  <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab">
-  <img alt="numpy only" src="https://img.shields.io/badge/deps-numpy%20only-f59e0b">
-  <img alt="C99, no malloc" src="https://img.shields.io/badge/C99-no%20malloc-555">
-  <img alt="ESP32-S3" src="https://img.shields.io/badge/runs%20on-ESP32--S3-e7352c">
+  <a href="https://pypi.org/project/sparrow-decider/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/sparrow-decider"></a>
+  <a href="https://github.com/sparrow-decider/sparrow-decider/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sparrow-decider/sparrow-decider/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-blue"></a>
 </p>
 
-<p align="center">
-  <a href="#quickstart">Quickstart</a> ·
-  <a href="#the-family">Models</a> ·
-  <a href="#benchmarks">Benchmarks</a> ·
-  <a href="https://github.com/sparrow-decider/sparrow-decider/tree/main/docs/quickstart">Guides</a> ·
-  <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/research/REPORT.md">Research report</a>
-</p>
-
----
-
-<h3 align="center">Decisions that fit on a chip.</h3>
-
-**Sparrow Decider** is a family of decision models small enough to live inside your agent, your robot
-or your microcontroller. They answer three kinds of question about a state:
-
-- **yes / no** (`noul`)
-- **pick one** (`choice`)
-- **rate on a scale** (`score`)
-
-They return calibrated probabilities in the same shapes as
-[Strands Decider](https://github.com/strands-labs/strands-decider). They do it in about a
-millisecond on one CPU core, or microseconds on a chip, with no GPU, no network and no model server.
-
-```text
-state     battery: 6%   front_obstacle_m: 7.0   path: clear
-question  What should the robot do next?   continue | slow | stop | dock | replan
-answer    dock                        9.3 µs on a $10 ESP32-S3 (sparrow-pico)
-```
-
-> Unofficial community project. Not an AWS or Strands product.
-
-## Quickstart
+Your software keeps asking the same small questions. Sparrow picks from the answers you write, inside your
+own program, and gives each a probability, so unsure cases can go to an LLM or a person. It needs no server,
+GPU, account or network.
 
 ```bash
-pip install sparrow-decider          # numpy only, 3.3 MB installed, two models bundled
+pip install sparrow-decider        # Python 3.10 or newer
 ```
 
 ```python
-from sparrow_decider import Decider
+from sparrow_decider import choose
 
-d = Decider.load()                                  # sparrow-nano-general-v1.1
-d.ask("User: I was charged twice for order 1182, I want my money back", {
-    "tool":    {"type": "choice", "instructions": "Which tool fits this request?",
-                "criteria": {"flights": "search and book flights", "refunds": "refund a payment",
-                             "weather": "forecasts for a city", "calendar": "create or move meetings"}},
-    "upset":   {"type": "noul",   "instructions": "Is the user upset?"},
-    "urgency": {"type": "score",  "instructions": "How urgent is this?", "criteria": ["can wait", "today", "now"]},
-})                                                  # tool -> refunds (p = 0.98)
+message = "User: I was charged twice for order 1182, I want my money back"
+tools = {"flights": "search and book flights", "refunds": "refund a payment",
+         "weather": "forecasts for a city", "calendar": "create or move meetings"}
+r = choose(message, "Which tool fits this request?", tools)
+print(r.or_else("ask a person"), r.probability)      # refunds 0.9795
 ```
+
+- **Small.** A 3.4 MB download with two models inside. numpy is the only dependency.
+- **Quick on an ordinary CPU.** The default model takes 0.53 ms at the median on one server core
+  ([conditions](#speed)).
+- **Honest about doubt.** When it is unsure, `r.value` is `None` and `or_else` returns your fallback.
+- **Yours to keep.** Open code and model files that do not change unless you change them.
+
+[Documentation](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/README.md) ·
+[Models](#pick-a-model-by-job) ·
+[Limits](#limits) ·
+[Benchmarks](#benchmarks) ·
+[Changelog](https://github.com/sparrow-decider/sparrow-decider/blob/main/CHANGELOG.md)
+
+## Pick a model by job
+
+| Job | Model | Size | Time, one server core |
+|:--|:--|--:|--:|
+| Route a message, pick a tool or category, rate urgency | `nano-general`, included, the default | 2.2 MB | 0.53 ms |
+| Decide from readings written as text, such as `battery: 6%` | `nano-robot`, included | 1.11 MB | not measured |
+| Route across many topics | `micro-general` | 7.6 MB | 0.94 ms |
+| Route across many topics, when time matters less | `small-general` | 47 MB | 127 ms |
+| Middle size, seldom the best pick (see the benchmarks) | `tiny-general` | 17.9 MB | 39 ms |
+| Repeat one fixed decision from numbers, in C | `pico`, compiled for your inputs | about 2 KB a question | see the guide |
+
+Start with the default. A larger model is not always better: `tiny-general` is behind `nano-general` on
+topic routing. The ones not included are on [Hugging Face](https://huggingface.co/sparrow-decider);
+[how to add one](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/python.md#pick-a-model).
+
+<sub>Special case: pico and the nano models also run on microcontrollers, through a C99 library. See the
+<a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/esp32.md">ESP32-S3 guide</a>.</sub>
+
+## Use it
+
+**Three kinds of question.** Describe the options: the models match words, so a short description helps.
+
+```python
+from sparrow_decider import connect
+
+d = connect()                                       # the default model, in this process
+team = d.choose(message, "Which team?", {"billing": "charges, refunds", "travel": "flights, hotels"})
+urgency = d.score(message, "How urgent is this?", ["can wait", "today", "right now"])
+upset = d.yes_no(message, "Is the user upset?")     # the weak spot of these models: see Limits
+print(team.value, "|", urgency.label, "|", upset.value)      # billing | right now | None
+```
+
+**The same code against a server.** Change one argument. The server keeps its terminal busy, so use a second one.
 
 ```bash
-sparrow-decider ask "operator: grab that blue bottle" --choice "Which skill?" \
-    -o "pick=pick up an object" -o "navigate=move somewhere" -o "speak=answer the person"
-sparrow-decider serve --port 8000                   # POST /v1/systemone
+sparrow-decider serve --port 8000
 ```
 
-| Guide | |
+```python
+d = connect("http://127.0.0.1:8000", timeout=5, retries=2)
+```
+
+**From the command line.** `sparrow-decider demo` shows three decisions, `sparrow-decider doctor` checks
+the install, and `sparrow-decider ask --help` has examples.
+
+**In your framework.** Each is an optional extra with an example that the tests run.
+
+| Framework | Install | What you get |
+|---|---|---|
+| LangChain | `sparrow-decider[langchain]` | tools, and a Runnable that routes a chain ([example](https://github.com/sparrow-decider/sparrow-decider/blob/main/examples/langchain_routing.py)) |
+| LlamaIndex | `sparrow-decider[llamaindex]` | a selector for `RouterQueryEngine`, and tools ([example](https://github.com/sparrow-decider/sparrow-decider/blob/main/examples/llamaindex_router.py)) |
+| Strands Agents | `sparrow-decider[strands]` | tools, and a `DecisionModel` ([example](https://github.com/sparrow-decider/sparrow-decider/blob/main/examples/strands_tools.py)) |
+| MCP | `sparrow-decider[mcp]` | `sparrow-decider mcp`, a stdio server ([example](https://github.com/sparrow-decider/sparrow-decider/blob/main/examples/mcp_client.py)) |
+| OpenAI-style clients | `sparrow-decider[openai]` | `ModelRouter`: choose a chat model per message ([example](https://github.com/sparrow-decider/sparrow-decider/blob/main/examples/openai_router.py)) |
+
+**A finished job: a support desk.** A web page that sends each customer message to a team, leaves the unsure ones
+to a person, keeps corrections and tunes on them. It runs on your computer. On 1,002 role-played messages it
+picked the right one of ten teams for 54.3% as shipped and 87.7% after tuning on 1,000 labelled messages. A
+word-count classifier with the same labels reached 90.2%, and the desk can compare both on your messages.
+It comes with a ready-made model for ten sample teams. On 220 new messages written by an AI agent, that model sent 50
+to a team, 4 of them wrongly, down from 35 of 52 for an earlier version. About two in three messages that have a team
+now wait for a person.
+[Guide](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/guides/support-desk.md) ·
+[Results](https://github.com/sparrow-decider/sparrow-decider/blob/main/examples/support-desk/evaluation/RESULTS.md)
+
+## When to use something else
+
+| You have | Use |
 |---|---|
-| [Python](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/python.md) | API, models, CLI, HTTP server |
-| [Agents](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/agents.md) | routing and gating inside an agent, including as a Strands tool |
-| [ESP32-S3](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/esp32.md) | text decisions on a microcontroller in 3.5-7.6 ms, plus QEMU if you have no board |
-| [sparrow-pico](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/pico.md) | compile a decision for your device into a few KB of C |
-| [C library](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/quickstart/c.md) | the runtime anywhere a C99 compiler runs |
+| Exact rules | Code. It will be right every time |
+| One question that never changes, with plenty of labelled examples | A trained classifier. It can do much better (see [Limits](#limits)) |
+| Writing, long reasoning, facts, or general yes/no judgement | An LLM, or a larger decision model |
+| Images, or a hosted API with a vendor behind it | A hosted decision model such as Jev. It accepts images and needs an account and a key |
 
-## The family
+Sparrow fits when the answers are a short list, the question is asked often, the text should stay in
+your process, and a wrong answer can be caught. We have not run Sparrow against Jev or other hosted
+decision models, so we make no accuracy or speed claim against them. Try both on your own examples.
+[Already using Jev?](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/guides/compare-jev.md) says where each fits.
 
-| Tier | Model | Size | Input | Runs on | Time / question |
-|:--|:--|--:|:--|:--|--:|
-| **pico** | compiled per device, e.g. `sparrow-pico-rover-v1.1` | **~2 KB** / question | numbers, flags, enums | any MCU | 0.18 µs · **9.3 µs on ESP32-S3** |
-| **nano** | `sparrow-nano-general-v1.1` | 2.2 MB | text | ESP32-S3, Pi, laptop | 0.06 ms · **3.8 ms on ESP32-S3** |
-| **nano** | `sparrow-nano-robot-v1.2` | 1.11 MB | text with sensor readings | ESP32-S3, Pi, laptop | 0.08 ms · **3.5 ms on ESP32-S3** |
-| **micro** | `sparrow-micro-general-v1.1` | 7.6 MB | text | Pi, laptop, 16 MB ESP32-S3 | 0.22 ms |
-| **tiny** | `sparrow-tiny-general-v1.0` | 17.9 MB | text | Pi, laptop | 23 ms |
-| **small** | `sparrow-small-general-v1.0` | 47 MB | text | Pi, laptop, Jetson | 64 ms |
+## Limits
 
-<sub>Times are p50 on one Apple M4 Pro core: the C runtime for pico, nano and micro, numpy for tiny and
-small. The nanos are bundled with the Python package; the others are on <a href="https://huggingface.co/sparrow-decider">Hugging Face</a> and the <a href="https://github.com/sparrow-decider/sparrow-decider/releases">releases page</a>. IDs follow <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/NAMING.md">NAMING.md</a>.</sub>
+Read these before you rely on an answer. The full list, with numbers, is in
+[docs/limits.md](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md).
 
-### pico or nano?
-
-```mermaid
-flowchart LR
-    Q{"Are the inputs sensor values,<br/>and the questions known at build time?"}
-    Q -- yes --> P["<b>sparrow-pico</b><br/>compile a spec into C<br/>~2 KB · 9.3 µs on ESP32-S3"]
-    Q -- "no: text, or questions change" --> R{"Do decisions hinge on<br/>numbers like battery: 6%?"}
-    R -- yes --> NR["<b>sparrow-nano-robot</b><br/>1.11 MB · 3.5 ms"]
-    R -- no --> NG["<b>sparrow-nano-general</b><br/>2.2 MB · 3.8 ms"]
-    NG -. "need more breadth,<br/>and have the RAM" .-> M["micro · tiny · small"]
-```
-
-**nano** reads text and answers any question you pose at runtime. **pico** has no text and no
-vocabulary: you describe your device's sensors and questions in a spec, a full Strands Decider labels
-thousands of sampled states, and the compiler writes one tiny MLP per question as a C header. Many
-devices use both: pico in the control loop, nano for anything said or written.
+- **Do not let it approve commands, payments or deletions,** and never make it the only safety check.
+- **Yes/no questions are weak.** On general yes/no judgement every model here is near chance. In the
+  example above, "Is the user upset?" comes back unsure.
+- **It does not know facts or follow reasoning.** The nano and micro models mostly ignore word order and
+  negation.
+- **Unfamiliar topics are hard.** On 18-way routing it never trained on, `nano-general` is right on half of 600
+  requests. The public Strands Decider 2B, a far larger model, is right on 86%.
+- **With plenty of labelled examples, a simple text classifier does much better.** On 2,028 messages, 18-way
+  routing, a TF-IDF classifier trained on 11,514 labelled messages is right on 1,840. `nano-general` as
+  shipped, trained on none of them, is right on 1,044.
+- **A probability is a score, not a promise.** Sure answers can be wrong. Set the cut-off on your own cases.
+- **Short English text.** The included models read the first 512 tokens.
 
 ## Benchmarks
 
-<table>
-<tr><th>Model</th><th align="right">Size</th><th align="right">RobotBench<br/><sub>55 robot decisions</sub></th><th align="right">MASSIVE<br/><sub>domain / intent</sub></th><th align="right">JevBench<br/><sub>231 public tasks</sub></th></tr>
-<tr><td>Strands Decider 4B v22 <sub>(teacher)</sub></td><td align="right">4B params</td><td align="right">46</td><td align="right">not run</td><td align="right">188</td></tr>
-<tr><td>Strands Decider 2B v1 <sub>(public)</sub></td><td align="right">2B params</td><td align="right">40</td><td align="right">0.86 / 0.87</td><td align="right">180</td></tr>
-<tr><td><b>sparrow-nano-robot-v1.2</b></td><td align="right">1.11 MB</td><td align="right">36</td><td align="right">0.52 / 0.52</td><td align="right">115</td></tr>
-<tr><td><b>sparrow-nano-general-v1.1</b></td><td align="right">2.2 MB</td><td align="right">32</td><td align="right">0.50 / 0.59</td><td align="right"><b>122</b></td></tr>
-<tr><td>sparrow-micro-general-v1.1</td><td align="right">7.6 MB</td><td align="right">30</td><td align="right">0.64 / 0.54</td><td align="right">117</td></tr>
-<tr><td>sparrow-tiny-general-v1.0</td><td align="right">17.9 MB</td><td align="right">20</td><td align="right">0.37 / 0.59</td><td align="right">123</td></tr>
-<tr><td>sparrow-small-general-v1.0</td><td align="right">47 MB</td><td align="right">24</td><td align="right">0.67 / 0.60</td><td align="right">122</td></tr>
-</table>
+Right answers, higher is better. All of these are local runs, not leaderboard scores.
 
-<sub>
-<b>RobotBench v0:</b> written by hand, separately from the robot training generator.
-<b>MASSIVE:</b> Amazon MASSIVE 1.1 en-US test, 600 utterances, never trained on.
-<b>JevBench:</b> local v1.5 proxy, not leaderboard scores; the 4B and 2B JevBench numbers are earlier local runs.
-Full tables, ablations and C parity are in <a href="https://github.com/sparrow-decider/sparrow-decider/blob/main/bench/RESULTS.md">bench/RESULTS.md</a>.
-</sub>
+| Model | Topic routing<br><sub>MASSIVE, 600</sub> | Intent<br><sub>MASSIVE, 544</sub> | General tasks<br><sub>JevBench public, 231</sub> | Robot decisions<br><sub>RobotBench, 55</sub> |
+|:--|--:|--:|--:|--:|
+| Strands Decider 2B, public, for reference | 0.86 | 0.87 | 180 | 40 |
+| `nano-general` v1.1 | 0.50 | 0.59 | 122 | 32 |
+| `nano-robot` v1.2 | 0.52 | 0.52 | 115 | 36 |
+| `micro-general` v1.1 | 0.64 | 0.54 | 117 | 30 |
+| `tiny-general` v1.0 | 0.37 | 0.59 | 123 | 20 |
+| `small-general` v1.0 | 0.67 | 0.60 | 122 | 24 |
 
-**sparrow-pico**, compiled from the public 2B for the [rover spec](https://github.com/sparrow-decider/sparrow-decider/blob/main/c/examples/specs/rover.json) and
-tested on 600 held-out states:
+**What a cut-off buys you.** On the 544 intent questions, `nano-general` is right on 320 if it always
+answers. If you accept only answers at 0.70 or more, it answers 178 and is right on 154. The rest go to
+your fallback.
 
-| Question | pico vs teacher | Teacher vs the spec's rules | pico vs the spec's rules |
-|---|--:|--:|--:|
-| next action (5 options) | 97.7% | 94.2% | **94.0%** |
-| needs charging (yes/no) | 99.8% | 99.0% | **99.2%** |
+No Sparrow model here trained on MASSIVE. RobotBench is small, and the author of the robot training data
+wrote it. The 2B JevBench figure is from an earlier run.
+[How to reproduce these](https://github.com/sparrow-decider/sparrow-decider/blob/main/bench/README.md) ·
+[all results](https://github.com/sparrow-decider/sparrow-decider/blob/main/bench/RESULTS.md)
 
-### On a real ESP32-S3
+### Speed
 
-Measured on an ESP32-S3 (240 MHz, 16 MB flash, 8 MB PSRAM) with `bench/esp32/run.py`. There are 155
-decisions (RobotBench and 100 MASSIVE intent cases), and every on-chip answer was compared with the
-host runtime.
+Measured on 22 December 2026 on one core of an Intel Xeon 8488C (AWS c7i.large) with the 0.2.0 Python
+package: one question with 4 options, an 11-word message, one run, no network. For `nano-general`, 95 in
+100 decisions finish within 0.67 ms, and a message of about 180 words takes 1.29 ms.
+[Result file](https://github.com/sparrow-decider/sparrow-decider/blob/main/bench/results/server-cpu-c7i-large.json) ·
+[script](https://github.com/sparrow-decider/sparrow-decider/blob/main/bench/server_cpu.py)
 
-| Model | p50 per decision | First on-chip build | Matches host |
-|---|--:|--:|--:|
-| sparrow-pico-rover-v1.1 | **9.3 µs** | 42.9 µs | 256/256 |
-| sparrow-nano-general-v1.1 | **3.8 ms** | 9.6 ms | 152/155 |
-| sparrow-nano-robot-v1.2 | **3.5 ms** | 73.5 ms | 150/155 |
+## Built with Sparrow
 
-These speedups come from the configuration, not new hardware:
-- options scored in batches
-- int8 dot products on the S3 vector unit (ESP-NN kernel)
-- a 64 KB data cache
-- the model blob in PSRAM, with the MLP weights in internal RAM
+Two projects by the same author. Neither is part of the package.
 
-The few mismatches against the host are int8 rounding near ties.
+- **[Ezhuthu](https://ezhuthu.sparrowdecider.com)** suggests fills for gaps in damaged Tamil inscriptions. It
+  uses a separate 2B model, trained on texts that are mostly CC BY-SA 4.0.
+- **[Drone](https://github.com/sparrow-decider/sparrow-decider/tree/main/examples/drone)** compiles written rules
+  into a small C function. It has run on a computer only, and it is not a safety system.
 
-### What this means
+[Results and limits of both](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/models.md#built-with-sparrow)
 
-- **Good at:** fast, local decisions in a known domain. On navigation from sensor readings, the 1.11 MB
-  nano-robot gets 8/10 calls right where the public 2B gets 3/10.
-- **Weak at:** open-ended language it never trained on. On MASSIVE, every Sparrow model is well
-  behind the 2B.
-- **Weak at:** yes/no judgement. On JevBench's yes/no tasks, every tier is near chance. Use a full
-  decider or an LLM for those.
+## Project
 
-## How it works
+- **Status:** beta, version 0.x. [What stays stable, and what support to
+  expect](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/versioning.md).
+- **Next:** [ROADMAP.md](https://github.com/sparrow-decider/sparrow-decider/blob/main/ROADMAP.md).
+- **Help:** [Discussions](https://github.com/sparrow-decider/sparrow-decider/discussions) for questions,
+  [Issues](https://github.com/sparrow-decider/sparrow-decider/issues) for bugs and wrong answers.
+- **Security:** [SECURITY.md](https://github.com/sparrow-decider/sparrow-decider/blob/main/SECURITY.md). Please do
+  not put details in a public issue.
+- **Contributing:** [CONTRIBUTING.md](https://github.com/sparrow-decider/sparrow-decider/blob/main/CONTRIBUTING.md).
+  To cite, use [CITATION.cff](https://github.com/sparrow-decider/sparrow-decider/blob/main/CITATION.cff).
 
-```mermaid
-flowchart LR
-    T["Strands Decider 4B<br/>(teacher)"] -- "soft labels on<br/>~430k decisions" --> S["static tiers<br/>micro · nano"]
-    T --> E["encoder tiers<br/>tiny · small"]
-    T2["Strands Decider 2B<br/>(public)"] -- "labels on sampled<br/>device states" --> PC["sparrow-pico<br/>compiler"]
-    S --> PY["numpy runtime"]
-    S --> C["C99 runtime<br/>SPB1 blob in flash"]
-    E --> PY
-    PC --> H["C header<br/>one MLP per question"]
-```
+## Licence and credits
 
-- **Static tiers (micro, nano):**
-  - Each segment (state, question, option) is mean-pooled from an int8 embedding table.
-  - An MLP scores every option against the state and the question.
-  - nano prunes the vocabulary to 8k-16k pieces and projects the vectors to 128-d.
-  - `nano-robot` adds **key-value number pooling**: `battery: 6%` becomes the battery's vector times a
-    learned function of 6. Across seeds this is worth 6-8 RobotBench points.
-- **Encoder tiers (tiny, small):** Ettin encoders with a pointer head over the options.
-- **pico:** distillation into a per-question MLP over the raw feature vector.
+Apache-2.0. The nano and micro models start from
+[potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) (MinishLab, MIT), and tiny and small from the
+[Ettin encoders](https://huggingface.co/jhu-clsp) (Johns Hopkins CLSP, MIT). The question format follows
+[Strands Decider](https://github.com/strands-labs/strands-decider) (Apache-2.0). The teacher was my own
+unofficial fine-tune of a 4B model, made with the open source Strands Decider project. It is not one of that
+project's releases. Tests use Amazon MASSIVE (CC BY 4.0) and JevBench (MIT). Details are in
+[NOTICE](https://github.com/sparrow-decider/sparrow-decider/blob/main/NOTICE).
 
-Methods, ablations and limits are in the [research report](https://github.com/sparrow-decider/sparrow-decider/blob/main/research/REPORT.md).
-
-## Repository
-
-```text
-python/sparrow_decider   numpy runtime, CLI, bundled nano models
-c/sparrow                C99 runtime (ESP-IDF component)     c/tools   packer, ESP-IDF wrapper
-c/examples               ESP32-S3 example, pico specs        c/tests   C-vs-Python parity
-training/                every training, distillation, calibration and compile script
-bench/                   RobotBench, MASSIVE, JevBench runners, results, RESULTS.md
-research/REPORT.md       methods, ablations, findings
-docs/                    quickstarts, model card
-site/www                 the website (static, generated from site/facts.json by site/www/_build/build.py)
-site/brand               logo, colours (tokens.css), brand guide      site/marketing   launch post, press kit
-```
-
-## Credits
-
-- **Code:** Apache-2.0.
-- **Base weights:** micro and nano are initialised from
-  [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) (MinishLab, MIT). tiny and small
-  are initialised from the [Ettin encoders](https://huggingface.co/jhu-clsp) (Johns Hopkins CLSP, MIT).
-- **Teachers and prompt format:** [Strands Decider](https://github.com/strands-labs/strands-decider)
-  (Apache-2.0).
-- **Evaluation only:** JevBench (MIT) and Amazon MASSIVE (CC BY 4.0).
-
-See [NOTICE](https://github.com/sparrow-decider/sparrow-decider/blob/main/NOTICE) and [docs/models.md](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/models.md). To cite, use [CITATION.cff](https://github.com/sparrow-decider/sparrow-decider/blob/main/CITATION.cff).
-
-## Contact
-
-- **Email:** [vivek@sparrowdecider.com](mailto:vivek@sparrowdecider.com)
-- **Questions and results:** [GitHub Discussions](https://github.com/sparrow-decider/sparrow-decider/discussions)
-- **Bugs:** [GitHub Issues](https://github.com/sparrow-decider/sparrow-decider/issues)
+Independent project. Not affiliated with Google, AWS or the Strands team.

@@ -19,7 +19,8 @@ tags:
 
 An **example** of what the sparrow-pico compiler produces: a single dependency-free C header that
 answers three fixed questions for a small rover from its sensor readings. About **2 KB per question
-(501 parameters)**, **9.3 µs per decision on a $10 ESP32-S3**, 0.18 µs on a laptop.
+(501 parameters)**, 9.3 µs to pick one of 5 actions on an ESP32-S3, or 14.3 µs
+with probabilities.
 
 pico models are not general: each one is compiled for one device spec and answers only the
 questions it was compiled for. This repo is here so you can see, compile and time a real one before
@@ -29,7 +30,7 @@ compiling your own. To make one for your device, follow the
 Part of [Sparrow Decider](https://github.com/sparrow-decider/sparrow-decider). Same question shapes
 as [Strands Decider](https://github.com/strands-labs/strands-decider).
 
-> Unofficial community project. Not an AWS or Strands product.
+> Independent project. Not affiliated with Google, AWS or the Strands team.
 
 | | |
 |---|---|
@@ -92,7 +93,6 @@ From the project's `site/facts.json`.
 |---|--:|
 | Size | ~2 KB per question (501 parameters) |
 | ESP32-S3, 240 MHz, per decision | **9.3 µs** (first on-chip build: 42.9 µs) |
-| Laptop, per decision | 0.18 µs |
 | Agreement with the spec's rules (held-out states) | 94.0% (its 2B teacher: 94.2%) |
 
 A pico model is as good as its teacher on your spec, and no better.
@@ -121,7 +121,7 @@ A pico model is as good as its teacher on your spec, and no better.
 - **Teacher and prompt format:** [Strands Decider](https://github.com/strands-labs/strands-decider)
   (Apache-2.0).
 
-Unofficial community project. Not an AWS or Strands product.
+Independent project. Not affiliated with Google, AWS or the Strands team.
 
 ## Contact
 
@@ -136,7 +136,7 @@ Unofficial community project. Not an AWS or Strands product.
   author  = {Raja P S, Vivek},
   title   = {Sparrow Decider: decision models from 47 MB down to a few KB},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/sparrow-decider/sparrow-decider}
 }
 ```

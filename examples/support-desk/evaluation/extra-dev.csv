@@ -1,0 +1,67 @@
+message,team,topic,source
+Bank app says the store took 72.00 from me two times on the same day,Billing disputes,double_charge,author-written
+"pls check, paid double for the kids boots",Billing disputes,double_charge,author-written
+"I bought one rug and paid for it twice, send one payment back",Billing disputes,double_charge,author-written
+My credit card was hit twice for a single purchase,Billing disputes,double_charge,author-written
+The basket said 40 and my card was debited 58,Billing disputes,wrong_amount,author-written
+"Somebody used my card at your shop, that purchase is not mine",Billing disputes,wrong_amount,author-written
+You put the wrong price through,Billing disputes,wrong_amount,author-written
+My boss wants the invoice for the desk I bought,Billing disputes,invoice_or_receipt,author-written
+"Bill has an error, it lists an item I did not take",Billing disputes,invoice_or_receipt,author-written
+Where can I get proof of payment for order 1920?,Billing disputes,invoice_or_receipt,author-written
+"Money gone, no order. What happened?",Billing disputes,paid_but_no_order,author-written
+My payment was accepted but I cannot see any order and no mail came,Billing disputes,paid_but_no_order,author-written
+"Paid 30 minutes ago, still nothing confirms that I bought something",Billing disputes,paid_but_no_order,author-written
+When will I see my money again? I cancelled the sofa on Sunday,Billing disputes,money_back_no_return,author-written
+I'd like to be refunded for this purchase,Billing disputes,money_back_no_return,author-written
+Pay me back what I paid,Billing disputes,money_back_no_return,author-written
+I got a 50 gift card for Christmas and it will not go through,Billing disputes,gift_card_trouble,author-written
+"gift voucher rejected, says expired but it is new",Billing disputes,gift_card_trouble,author-written
+The mirror was cracked in the box,Returns,damaged_or_faulty,author-written
+"Headphones stopped working after one day, can they go back?",Returns,damaged_or_faulty,author-written
+The table has a broken leg,Returns,damaged_or_faulty,author-written
+Got a hat instead of gloves,Returns,wrong_item_or_exchange,author-written
+Could I trade the medium for a large,Returns,wrong_item_or_exchange,author-written
+The charger was supposed to be in the parcel and it is not there,Shipping,part_missing_or_lost,author-written
+Nothing has turned up and the delivery date was ten days ago,Shipping,part_missing_or_lost,author-written
+The driver lost my package I think,Shipping,part_missing_or_lost,author-written
+End my membership today,Subscriptions,cancel_or_pause_subscription,author-written
+Is it possible to freeze the subscription over summer,Subscriptions,cancel_or_pause_subscription,author-written
+"I don't want an account with you any longer, remove it",Account details,close_account_or_stop_emails,author-written
+"Too many newsletters, make it stop",Account details,close_account_or_stop_emails,author-written
+Blank screen when I open the shop on my phone,Website problems,site_or_app_error,author-written
+Every click gives me an error message,Website problems,site_or_app_error,author-written
+Access blocked after three tries,Sign-in,locked_account,author-written
+"can't get into my profile, says disabled",Sign-in,locked_account,author-written
+"Take the scarf off my order please, keep the rest",Orders,clear_other,author-written
+Can the linen trousers be ironed?,Product questions,clear_other,author-written
+What time do you close on Saturdays?,Store questions,clear_other,author-written
+"Cheers, that fixed it",No team,thanks_or_praise,author-written
+What a wonderful team you have,No team,thanks_or_praise,author-written
+"Got it, much appreciated",No team,thanks_or_praise,author-written
+"My daughter adores the present, well done",No team,thanks_or_praise,author-written
+"Get 10,000 visitors to your store for only 49",No team,spam_or_sales_pitch,author-written
+"You have been selected for a free phone, confirm today",No team,spam_or_sales_pitch,author-written
+"We sell packaging tape in bulk, shall I send prices?",No team,spam_or_sales_pitch,author-written
+Improve your Google ranking with our experts,No team,spam_or_sales_pitch,author-written
+Pass me to an operator,No team,wants_a_human,author-written
+"I'd rather discuss this on the phone, call me",No team,wants_a_human,author-written
+human please,No team,wants_a_human,author-written
+Shocking. Absolutely shocking.,No team,complaint_without_detail,author-written
+I expected better from you,No team,complaint_without_detail,author-written
+Fourth email. Is anybody reading these?,No team,complaint_without_detail,author-written
+Do you have any vacancies?,No team,jobs,author-written
+"I sent my application for the cashier post, is it still open",No team,jobs,author-written
+I run a small shop and want to buy 200 units at trade price,No team,press_partnership_wholesale,author-written
+"Radio station here, could someone comment on Christmas shopping?",No team,press_partnership_wholesale,author-written
+"I make videos about fashion, want to collaborate?",No team,press_partnership_wholesale,author-written
+Is this the pizza place on Main Street?,No team,off_topic_wrong_number,author-written
+What is the capital of Peru,No team,off_topic_wrong_number,author-written
+"Mum, call me when you land",No team,off_topic_wrong_number,author-written
+See you in court,No team,legal_threat,author-written
+I am passing this to my legal team,No team,legal_threat,author-written
+??,No team,unclear,author-written
+hey,No team,unclear,author-written
+Can you do something about it,No team,unclear,author-written
+number 4417,No team,unclear,author-written
+the thing from last time,No team,unclear,author-written

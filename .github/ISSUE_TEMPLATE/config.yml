@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/sparrow-decider/sparrow-decider/discussions
+    about: How to word a question, choose a model or fit it into your software.
+  - name: Report a security problem
+    url: https://github.com/sparrow-decider/sparrow-decider/security/policy
+    about: Please do not put details in a public issue.

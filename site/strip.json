@@ -1,0 +1,12 @@
+{"_note": "first_screen: the three short figures in the home page hero. cells: the results block further down, one per line. To add a cell, add a line and rebuild: the fact must be approved in facts.json. No microcontroller number here.",
+ "first_screen": [
+  {"big": "0.53 ms", "text": "on one server core"},
+  {"big": "2.2 MB", "text": "model"},
+  {"big": "Free", "text": "and open source"}
+ ],
+ "first_screen_note": "Time and size: sparrow-nano-general.",
+ "cells": [
+  {"fact": "edge.pkg.size", "big": "3.4 MB", "what": "to download, with two models inside", "than": "Smaller than any numpy wheel it can use. numpy is the only other package it needs.", "cond": "Version 0.3.0 on PyPI. Download size, not installed size.", "href": "https://pypi.org/project/sparrow-decider/#files", "link": "See the file"},
+  {"fact": "edge.cpu.nano_general", "big": "0.53 ms", "what": "on one server core, for one question with four answers", "than": "The median for sparrow-nano-general. 95 in 100 finish within 0.67 ms. A message of about 180 words takes 1.29 ms.", "cond": "An 11-word message on one core of an Intel Xeon 8488C (AWS c7i.large). One run, no network.", "href": "/benchmarks/#server", "link": "Conditions and larger models"},
+  {"fact": "edge.unsure.intent", "big": "154 of 178", "what": "right, when it accepts only answers at 0.70 or more", "than": "With no cut-off it is right on 320 of 544. At 0.70 the other 366 go to your LLM or a person.", "cond": "Amazon MASSIVE intent questions with the subject already known, never trained on.", "href": "/benchmarks/#quality", "link": "Conditions"}
+ ]}

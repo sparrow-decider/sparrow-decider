@@ -1,0 +1,31 @@
+{
+  "name": "Online store support desk",
+  "model": "sparrow-nano-general-v1.1",
+  "ready_model": {
+    "file": "online-store.sparrow",
+    "cutoff": 0.9
+  },
+  "question": "Which team should handle this customer message?",
+  "teams": {
+    "Shipping": "where a parcel is, late, lost or missing delivery, part of a parcel missing, wrong delivery address, shipping cost",
+    "Orders": "add, change or cancel items in an order, place an order, delivery speed, unexpected fee or wrong quantity on an order",
+    "Returns": "send back or exchange a product: wrong size, wrong colour, wrong item, damaged, faulty or stained, and refund status for a return",
+    "Billing disputes": "charged twice, charged the wrong amount or for something not bought, payment taken but no order, wrong or missing invoice or receipt, money back without a return, price differences, promo code or gift card refused, item out of stock",
+    "Subscriptions": "subscription or membership: fee, due date, amount owed, extend, renew, pause or cancel it, pay the subscription bill",
+    "Sign-in": "forgotten username or password, lost phone, two-factor code, locked account, cannot log in",
+    "Account details": "change name, address, email, phone or saved payment method, close the account, stop marketing emails, a service added to or removed from the account, missing credit",
+    "Website problems": "the site or app is slow, broken or shows an error, search does not work, cart does not update, credit card is refused at checkout",
+    "Product questions": "details of one product: size, fit, material, washing, stains, stock",
+    "Store questions": "general store questions: membership levels, prices, gift cards, opening and sale times, store policy"
+  },
+  "cutoff": 0.95,
+  "urgency": {
+    "enabled": false,
+    "question": "How soon does this message need an answer?",
+    "levels": [
+      "can wait: a general question or thanks",
+      "today: a problem that slows the customer",
+      "now: money is being lost, or the customer is locked out"
+    ]
+  }
+}

@@ -12,12 +12,16 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import time
 
-import torch
-from strands_decider.data.format import Example
-from strands_decider.evaluate import collect_logits
-from strands_decider.modeling import StrandsDeciderModel
+try:
+    import torch
+    from strands_decider.data.format import Example
+    from strands_decider.evaluate import collect_logits
+    from strands_decider.modeling import StrandsDeciderModel
+except ModuleNotFoundError as e:
+    sys.exit(f"{e.name} is not installed here. The install commands are in docs/quickstart/pico.md, step 2.")
 
 
 def main():
@@ -25,10 +29,13 @@ def main():
     ap.add_argument("ckpt")
     ap.add_argument("src")
     ap.add_argument("out")
-    ap.add_argument("--device", default="mps")
+    ap.add_argument("--device", help="cuda, mps or cpu; default: the first one this machine has")
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--chunk", type=int, default=256)
     a = ap.parse_args()
+    a.device = a.device or ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
+    if not os.path.exists(a.src):
+        sys.exit(f"{a.src} is not there. Make it with: python training/pico_compile.py sample SPEC.json --work FOLDER")
     try:
         model = StrandsDeciderModel.load(a.ckpt)
     except Exception:
