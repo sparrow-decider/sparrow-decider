@@ -25,7 +25,7 @@ tags:
 A 2.2 MB general-purpose decision model. It answers yes/no (`noul`), pick-one (`choice`) and
 rate-on-a-scale (`score`) questions about a text state, with a probability for every answer. It takes
 0.53 ms at the median on one server core with the Python package (Intel Xeon 8488C, AWS c7i.large, one
-question with 4 options, an 11-word message, one run). It also runs on an ESP32-S3 microcontroller.
+question with 4 options, a 12-word message, one run). It also runs on an ESP32-S3 microcontroller.
 It is the default model of the `sparrow-decider` pip package.
 
 Part of [Sparrow Decider](https://github.com/sparrow-decider/sparrow-decider), a family of decision
@@ -126,7 +126,7 @@ All numbers are from the project's
 | Where | Time per decision (p50) |
 |---|--:|
 | ESP32-S3, 240 MHz (int8 SIMD) | **3.8 ms** (first on-chip build: 9.6 ms) |
-| Server CPU, 1 core, 11-word message | 0.53 ms p50, 0.67 ms p95 |
+| Server CPU, 1 core, 12-word message | 0.53 ms p50, 0.67 ms p95 |
 | Server CPU, 1 core, about 180 words | 1.29 ms p50 |
 
 **Quality**
@@ -193,7 +193,7 @@ Independent project. Not affiliated with Google, AWS or the Strands team.
   author  = {Raja P S, Vivek},
   title   = {Sparrow Decider: decision models from 47 MB down to a few KB},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.5.0},
   url     = {https://github.com/sparrow-decider/sparrow-decider}
 }
 ```

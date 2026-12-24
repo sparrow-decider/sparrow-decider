@@ -88,6 +88,18 @@ html:not(.js) .js-only { display: none !important; }
 .top .btn { display: none; }
 @media (min-width: 480px) { .top .btn { display: inline-flex; } }
 @media (min-width: 1100px) { .nav { display: flex; } .menu { display: none; } }
+/* The two pages about things in development sit apart from what can be installed today. */
+.navdev { display: inline-flex; align-items: center; margin-left: 8px; padding-left: 12px; border-left: 1px solid var(--sd-border-strong); }
+.navdev .tag { font-size: .75rem; white-space: nowrap; }
+.navdev .tag::before { margin-right: 6px; }
+.navdev a { color: var(--sd-text-subtle); }
+@media (max-width: 1319px) { .navdev .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .navdev .tag::before { margin-right: 0; } .navdev { margin-left: 4px; padding-left: 10px; } }
+.menu nav .devlabel { padding: 16px 4px 4px; }
+.tag.new { color: var(--sd-leaf-text); font-size: .8125rem; }
+.tag.new::before { background: currentColor; }
+.devline { max-width: 78ch; color: var(--sd-text-muted); }
+.when .plain li { padding: 10px 0; }
+.when .plain strong { display: block; }
 .nav a, .top .btn { white-space: nowrap; }
 @media (max-width: 1239px) { .nav a { padding-inline: 8px; } }
 @media (max-width: 380px) { .brand img { height: 30px; } }
@@ -124,6 +136,24 @@ html:not(.js) .js-only { display: none !important; }
 .figures { display: grid; gap: 4px; }
 .figures ul { gap: 2px 28px; }
 .figures b { font: 600 1.25rem var(--sd-font-display); letter-spacing: -.02em; color: var(--sd-marigold-text); }
+/* The proof and its cost, then the three layers with their status. */
+.proof { display: grid; gap: 4px 40px; }
+.proof p { max-width: 62ch; }
+.proof b { font: 600 1.25rem var(--sd-font-display); letter-spacing: -.02em; color: var(--sd-marigold-text); white-space: nowrap; }
+.proof .cost { color: var(--sd-text-muted); }
+.proof .cost b { font: inherit; font-weight: 600; color: var(--sd-text); letter-spacing: 0; }
+.ladder ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ladder li { margin: 0; }
+.ladder a { display: grid; gap: 2px; height: 100%; align-content: start; padding: 12px 16px; border: 1px solid var(--sd-border-strong); border-radius: 12px; color: var(--sd-text); text-decoration: none; }
+.ladder a:hover { background: var(--sd-surface-2); }
+.ladder b { font: 600 1.125rem/1.3 var(--sd-font-display); letter-spacing: -.01em; }
+.ladder a > span:last-child { font-size: .9375rem; color: var(--sd-text-muted); }
+.ladder .tag { font-size: .8125rem; }
+.ladder .now a { border-color: var(--sd-leaf-text); border-width: 2px; }
+.ladder .later a { border-style: dashed; }
+.ladder .later b { color: var(--sd-text-muted); }
+.ladder code { font-size: .875em; white-space: nowrap; }
+@media (min-width: 760px) { .ladder ul { grid-template-columns: 2fr 1fr 1fr; gap: 12px; } }
 @media (max-width: 639px) {
   .hero .wrap { gap: 14px; padding-block: 18px 24px; }
   .hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.125rem); }
@@ -136,7 +166,7 @@ html:not(.js) .js-only { display: none !important; }
   .hero .msg { font-size: 1rem; }
   .hero .ask { font-size: .9375rem; }
   .stage { gap: 0; }
-  .stage .wire { width: 88%; margin-inline: auto; margin-block: -14px -20px; }
+  .stage .wire { width: 88%; margin-inline: auto; }
   .stage .cap { display: none; }
   .jobs { gap: 8px; }
   .jobs h2 { font-size: 1.0625rem; }
@@ -144,6 +174,14 @@ html:not(.js) .js-only { display: none !important; }
   .jobs a { padding: 3px 10px; min-height: 42px; font-size: .9375rem; gap: 0 6px; }
   .figures ul { gap: 0 14px; font-size: .9375rem; }
   .figures b { font-size: 1.0625rem; }
+  .proof { font-size: .9375rem; line-height: 1.4; gap: 2px; }
+  .proof b { font-size: 1.0625rem; }
+  .ladder ul { gap: 6px; }
+  .ladder a { grid-template-columns: 1fr auto; align-items: center; align-content: center; gap: 0 10px; padding: 0 12px; min-height: 42px; }
+  .ladder a .tag { order: 2; }
+  .ladder b { font-size: 1rem; }
+  .ladder a > span:last-child { display: none; }
+  .stage .wire { margin-block: -30px -20px; }
 }
 @media (min-width: 1000px) {
   .hero .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px 56px; padding-block: 44px 36px; align-items: center; }
@@ -152,7 +190,9 @@ html:not(.js) .js-only { display: none !important; }
   /* The wire starts beside the words and leaves by the right edge of the window. */
   .stage { clip-path: inset(-20px -100vw -20px 0); }
   .stage .wire.wide { display: none; } .stage .wire.narrow { display: block; }
-  .jobs, .figures { grid-column: 1 / -1; }
+  .jobs, .figures, .proof, .ladder { grid-column: 1 / -1; }
+  .proof { padding-top: 18px; border-top: 1px solid var(--sd-border-strong); grid-template-columns: auto 1fr; align-items: baseline; }
+  .proof .cost { justify-self: end; }
   .figures { padding-top: 20px; border-top: 1px solid var(--sd-border-strong); grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; gap: 4px 32px; }
 }
 
@@ -239,7 +279,7 @@ html:not(.js) .js-only { display: none !important; }
 .family h3 a { color: inherit; }
 .family .size { font-weight: 600; }
 .family p { font-size: .9688rem; }
-.family .kit { border-color: var(--sd-eye); }
+.family .srv { border-color: var(--sd-eye); }
 @media (min-width: 1000px) {
   .family { grid-template-columns: repeat(5, 1fr) 1.5fr; gap: 24px; }
   .family li { grid-template-columns: 1fr; align-content: start; gap: 6px; }

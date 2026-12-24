@@ -21,6 +21,9 @@ import difflib
 import io
 import json
 import os
+import re
+import shutil
+import sys
 import time
 import warnings
 import zipfile
@@ -39,13 +42,25 @@ from .results import Answers, Choice, Score, YesNo, decide
 from .static import StaticModel
 from .tokenizer import BPETokenizer
 
-__version__ = "0.3.0"
+__version__ = "0.5.0"
 __all__ = ["Decider", "RemoteDecider", "AsyncDecider", "connect", "connect_async", "yes_no", "choose", "score",
            "Answers", "YesNo", "Choice", "Score", "decide", "SparrowError", "SparrowAPIError",
-           "SparrowConnectionError", "SparrowTimeout", "available_models", "__version__"]
+           "SparrowConnectionError", "SparrowTimeout", "available_models", "add_model", "__version__"]
 
 _HERE = os.path.dirname(__file__)
 DEFAULT_MODEL = "sparrow-nano-general-v1.1"
+
+
+LIMITS_URL = "https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md#the-order-of-the-answers"
+EXPERIMENTAL = ("sparrow-tiny-", "sparrow-small-")
+_warned: set[str] = set()
+
+# What a model file may hold. The largest released model is 47 MB; these leave room and still stop a
+# damaged or hostile file from asking for memory it has no data for.
+MAX_CONFIG, MAX_TOKENIZER, MAX_WEIGHTS = 1 << 20, 64 << 20, 1 << 30
+MEMBERS = {"config.json": MAX_CONFIG, "tokenizer.json": MAX_TOKENIZER, "model.npz": MAX_WEIGHTS}
+_STEM = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")          # no spaces: "name (1).sparrow" is a browser's second copy
+_VERSION = re.compile(r"-v(\d+(?:\.\d+)*)$")
 
 
 def _search_dirs() -> list[str]:
@@ -53,12 +68,27 @@ def _search_dirs() -> list[str]:
     return [os.path.join(_HERE, "models")] + [d for d in extra.split(os.pathsep) if d]
 
 
+def _stems(folder: str) -> list[str]:
+    """Model names in a folder: regular files called NAME.sparrow. Copies with a space in the name, such as
+    "NAME (1).sparrow", unfinished downloads and folders are not models."""
+    try:
+        files = os.listdir(folder)
+    except OSError:
+        return []
+    return [f[:-8] for f in files if f.endswith(".sparrow") and _STEM.fullmatch(f[:-8])
+            and os.path.isfile(os.path.join(folder, f))]
+
+
+def _newest(stem: str) -> tuple:
+    m = _VERSION.search(stem)
+    return (tuple(int(x) for x in m[1].split(".")) if m else (), stem)
+
+
 def available_models() -> list[str]:
     """Names of the models that Decider.load() can find without a path."""
-    out = set()
+    out: set[str] = set()
     for d in _search_dirs():
-        if os.path.isdir(d):
-            out.update(f[:-8] for f in os.listdir(d) if f.endswith(".sparrow"))
+        out.update(_stems(d))
     return sorted(out)
 
 
@@ -78,18 +108,153 @@ def _resolve(name: str | None) -> str:
     if os.path.isfile(name):
         return name
     key = name.removesuffix(".sparrow")
+    for d in _search_dirs():                       # the exact name first: a model saved by `sparrow-decider tune --out NAME`
+        if key in _stems(d):
+            return os.path.join(d, key + ".sparrow")
     key = key if key.startswith("sparrow-") else f"sparrow-{key}"
     for d in _search_dirs():
-        if not os.path.isdir(d):
-            continue
-        hits = sorted(f for f in os.listdir(d) if f.endswith(".sparrow") and f[:-8].startswith(key))
+        hits = [f for f in _stems(d) if f.startswith(key)]
         if hits:
-            return os.path.join(d, hits[-1])  # newest version wins
+            return os.path.join(d, max(hits, key=_newest) + ".sparrow")  # newest version wins: v1.10 is after v1.9
     if any(c in name for c in "/\\"):
         raise FileNotFoundError(f"no model file at {name!r}")
     raise FileNotFoundError(f"no model {name!r}{_did_you_mean(name)}; available: {', '.join(available_models()) or 'none'}. "
                             "The larger models (micro, tiny, small) are at https://huggingface.co/sparrow-decider: "
                             "put the .sparrow file in ~/.cache/sparrow-decider or pass its path.")
+
+
+def _bad(path: str, why: str, fix: str = "") -> ValueError:
+    fix = fix or ("If you downloaded or copied it, that may have been interrupted: delete it and fetch it again."
+                  if not path.startswith(os.path.join(_HERE, "models")) else
+                  "It came with the package: reinstall with `pip install --force-reinstall sparrow-decider`.")
+    return ValueError(f"{path} cannot be used as a model: {why}. {fix}")
+
+
+def _check_arrays(raw: bytes) -> None:
+    """Refuse weights whose headers ask for more memory than the file has data for. numpy sets the memory aside
+    before it reads the data, so a damaged header must be caught first. Raises ValueError."""
+    from numpy.lib import format as npy
+    total = 0
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos = z.infolist()
+        if not infos or len(infos) > 4096 or len({i.filename for i in infos}) != len(infos):
+            raise ValueError("the weights are empty, repeat a name or hold over 4096 arrays")
+        for info in infos:
+            if info.header_offset + info.compress_size > len(raw) or info.compress_size > len(raw):
+                raise ValueError(f"the array {info.filename!r} points outside the file")
+            if info.compress_type != zipfile.ZIP_STORED and info.file_size > 1100 * info.compress_size + 4096:
+                raise ValueError(f"the array {info.filename!r} claims more data than it can hold")
+            total += info.file_size
+            if total > MAX_WEIGHTS:
+                raise ValueError(f"the weights claim over {MAX_WEIGHTS >> 20} MB")
+            with z.open(info) as f:
+                version = npy.read_magic(f)
+                if version not in ((1, 0), (2, 0)):
+                    raise ValueError(f"the array {info.filename!r} is in an unknown format version {version}")
+                shape, _, dtype = (npy.read_array_header_1_0 if version == (1, 0) else npy.read_array_header_2_0)(f)
+                start = f.tell()
+            if dtype.hasobject or dtype.kind not in "iuf" or dtype.itemsize > 8:
+                raise ValueError(f"the array {info.filename!r} holds {dtype}, not plain numbers")
+            want = dtype.itemsize
+            for n in shape:
+                want *= int(n)
+            if want != info.file_size - start:
+                raise ValueError(f"the array {info.filename!r} says it holds {want} bytes of numbers, "
+                                 f"and the file has {info.file_size - start}")
+
+
+def _read_model(path: str) -> tuple[dict, dict, dict[str, np.ndarray]]:
+    """-> (config, tokenizer, weights) of a .sparrow file. Raises ValueError, with the reason, for a file that is
+    cut short, is something else, or declares sizes it has no data for."""
+    if os.path.isdir(path):
+        raise _bad(path, "it is a folder, not a file", "Pass the .sparrow file itself.")
+    try:
+        if os.path.getsize(path) == 0:
+            raise _bad(path, "the file is empty")
+        with zipfile.ZipFile(path) as zf:
+            have: dict[str, zipfile.ZipInfo] = {}
+            for info in zf.infolist():
+                if info.filename in MEMBERS and info.filename in have:
+                    raise _bad(path, f"it holds {info.filename} twice")
+                have[info.filename] = info
+            parts = {}
+            for name, limit in MEMBERS.items():
+                if name not in have:
+                    raise _bad(path, f"it has no {name} inside", "Is this a .sparrow file? The C runtime's .spb files and "
+                               "other archives do not load here.")
+                if have[name].file_size > limit:
+                    raise _bad(path, f"its {name} claims {have[name].file_size} bytes, over the limit of {limit}",
+                               "No released model is that large, so the file is damaged or is not a model.")
+                with zf.open(have[name]) as f:
+                    parts[name] = f.read(limit + 1)
+                if len(parts[name]) != have[name].file_size:
+                    raise _bad(path, f"its {name} is not the size the file says")
+        cfg, tk = json.loads(parts["config.json"]), json.loads(parts["tokenizer.json"])
+        if not isinstance(cfg, dict) or not isinstance(tk, dict):
+            raise _bad(path, "its config or tokenizer is not a JSON object")
+        raw = parts.pop("model.npz")
+        _check_arrays(raw)
+        with np.load(io.BytesIO(raw), allow_pickle=False) as z:
+            weights = _dequant({k: z[k] for k in z.files})
+    except ValueError as e:
+        raise e if str(e).startswith(path) else _bad(path, str(e) or type(e).__name__) from None
+    except (zipfile.BadZipFile, EOFError, KeyError, IndexError, TypeError, NotImplementedError, MemoryError,
+            OverflowError, UnicodeDecodeError, RecursionError, RuntimeError) as e:
+        why = "it is not a complete .sparrow file" if isinstance(e, (zipfile.BadZipFile, EOFError)) else "its contents are damaged"
+        raise _bad(path, f"{why} ({type(e).__name__}: {e})") from None
+    except OSError as e:
+        if isinstance(e, FileNotFoundError):
+            raise
+        raise _bad(path, f"it cannot be read ({e})", "Check the file's permissions.") from None
+    return cfg, tk, weights
+
+
+def add_model(source: str | os.PathLike, folder: str | os.PathLike | None = None) -> str:
+    """Copy a .sparrow file into the folder where models are found by name, and return the new path.
+
+    The file is checked first and copied under a temporary name, so an interrupted copy leaves no model
+    behind. If the same model is already there, nothing is copied. `folder` defaults to the first folder
+    of $SPARROW_MODELS, else ~/.cache/sparrow-decider."""
+    source = os.fspath(source)
+    if not os.path.isfile(source):
+        raise FileNotFoundError(f"no model file at {source!r}")
+    stem = os.path.basename(source).removesuffix(".sparrow")
+    if not os.path.basename(source).endswith(".sparrow") or not _STEM.fullmatch(stem):
+        raise ValueError(f"{os.path.basename(source)!r} is not a model file name. Rename it to NAME.sparrow, with letters, "
+                         "digits, dots and dashes only, for example sparrow-micro-general-v1.1.sparrow")
+    Decider.load(source)                               # refuses a file that is cut short or is not a model
+    folder = os.fspath(folder) if folder is not None else _search_dirs()[1] if len(_search_dirs()) > 1 \
+        else os.path.expanduser("~/.cache/sparrow-decider")
+    target = os.path.join(folder, stem + ".sparrow")
+    if os.path.exists(target):
+        if os.path.isfile(target) and _same_bytes(source, target):
+            return target
+        raise ValueError(f"a different file is already at {target}. A released model never changes, so one of the two is "
+                         "not the model it is named after. Remove that file first if you want this one.")
+    os.makedirs(folder, exist_ok=True)
+    part = os.path.join(folder, f".{stem}.{os.getpid()}.part")
+    try:
+        with open(source, "rb") as src, open(part, "wb") as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+            dst.flush()
+            os.fsync(dst.fileno())
+        os.replace(part, target)
+    finally:
+        if os.path.exists(part):
+            os.remove(part)
+    return target
+
+
+def _same_bytes(a: str, b: str) -> bool:
+    if os.path.getsize(a) != os.path.getsize(b):
+        return False
+    with open(a, "rb") as fa, open(b, "rb") as fb:
+        while True:
+            x, y = fa.read(1 << 20), fb.read(1 << 20)
+            if x != y:
+                return False
+            if not x:
+                return True
 
 
 _LAZY = ("encoder.embeddings.tok_embeddings.weight", "emb.weight")
@@ -150,21 +315,38 @@ class Decider(Friendly):
         Decider.load("path/to/model.sparrow")
         """
         path = _resolve(path)
-        with zipfile.ZipFile(path) as zf:
-            cfg = json.loads(zf.read("config.json"))
-            tk = json.loads(zf.read("tokenizer.json"))
-            raw = zf.read("model.npz")
-            with np.load(io.BytesIO(raw)) as z:
-                weights = _dequant({k: z[k] for k in z.files})
-            del raw
-        if cfg.get("arch") in ("static", "pico"):
-            return cls(cfg, weights, static_vocab=tk["vocab"])
-        pieces = tk["pieces"]
-        keep = {i: i for i in range(len(pieces))}
-        vocab = {p: i for i, p in enumerate(pieces)}
-        added = {p: vocab[p] for p in tk["added"]}
-        tok = BPETokenizer(vocab, tk["merges"], added, keep, vocab["[CLS]"], vocab["[SEP]"], vocab["[PAD]"])
-        return cls(cfg, weights, tok)
+        cfg, tk, weights = _read_model(path)
+        try:
+            if cfg.get("arch") in ("static", "pico"):
+                d = cls(cfg, weights, static_vocab=tk["vocab"])
+            else:
+                pieces = tk["pieces"]
+                keep = {i: i for i in range(len(pieces))}
+                vocab = {p: i for i, p in enumerate(pieces)}
+                added = {p: vocab[p] for p in tk["added"]}
+                tok = BPETokenizer(vocab, tk["merges"], added, keep, vocab["[CLS]"], vocab["[SEP]"], vocab["[PAD]"])
+                d = cls(cfg, weights, tok)
+            d._self_check()
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError, ArithmeticError, MemoryError) as e:
+            raise _bad(path, f"its parts do not fit together ({type(e).__name__}: {e})") from None
+        if d.name.startswith(EXPERIMENTAL) and d.name not in _warned:
+            _warned.add(d.name)
+            warnings.warn(f"{d.name} is experimental: its answer can change when only the order of the answers changes. "
+                          "In our test of 200 questions, each asked in four orders, tiny changed its pick on 34.5% and "
+                          f"small on 29.0%; nano and micro changed none. See {LIMITS_URL}", UserWarning, stacklevel=2,
+                          **({"skip_file_prefixes": (_HERE,)} if sys.version_info >= (3, 12) else {}))
+        return d
+
+    def _self_check(self) -> None:
+        """Wrong shapes in a model file show up here, at load, and not later in the middle of someone's request."""
+        if self.static:
+            rows = self.static.emb.shape[0]
+            if not all(isinstance(i, int) and 0 <= i < rows for i in self.static.tok.vocab.values()):
+                raise ValueError("the tokenizer names words that the weights have no row for")
+        with np.errstate(all="ignore"):
+            p = self._probs("check: 1", {"type": "choice", "instructions": "check", "criteria": {"a": "one", "b": "two"}})[3]
+        if p.shape != (2,) or not np.isfinite(p).all():
+            raise ValueError("a test question did not get two finite probabilities")
 
     # ---- one question -------------------------------------------------------------------
     def _encode(self, state: Any, instructions: Any, kind: str, opts: list[tuple[str, str]]):
@@ -265,10 +447,10 @@ class Decider(Friendly):
     def close(self) -> None:
         """Nothing to release; here so local and remote deciders can be used the same way."""
 
-    def __enter__(self):
+    def __enter__(self) -> "Decider":
         return self
 
-    def __exit__(self, *exc):
+    def __exit__(self, *exc: Any) -> None:
         self.close()
 
     def __repr__(self) -> str:
@@ -282,16 +464,41 @@ def _default():
     return connect()
 
 
-def yes_no(state: Any, question: str, **kw: Any) -> YesNo:
-    """connect().yes_no(...), loading the default decider once."""
-    return _default().yes_no(state, question, **kw)
+@lru_cache(maxsize=8)
+def _named(model: str):
+    return connect(model)
 
 
-def choose(state: Any, question: str, options: Mapping[str, str] | Iterable[str], **kw: Any) -> Choice:
-    """connect().choose(...), loading the default decider once."""
-    return _default().choose(state, question, options, **kw)
+def _one(model: Any):
+    """The decider behind the one-line calls: the default one, or `model` (a name, a path, a URL or a decider)."""
+    if model is None:
+        return _default()
+    return _named(os.fspath(model)) if isinstance(model, (str, os.PathLike)) else connect(model)
 
 
-def score(state: Any, question: str, levels: Iterable[str], **kw: Any) -> Score:
-    """connect().score(...), loading the default decider once."""
-    return _default().score(state, question, levels, **kw)
+def yes_no(state: Any, question: str, *, model: Any = None, **kw: Any) -> YesNo:
+    """connect().yes_no(...), loading the default decider once.
+
+    The result's `value` is True, False, or None when the model is unsure: below 0.70 unless you pass
+    `min_probability`. `best` always holds the likelier answer. `model` names another model to ask."""
+    return _one(model).yes_no(state, question, **kw)
+
+
+def choose(state: Any, question: str, options: Mapping[str, str] | Iterable[str], *, model: Any = None, **kw: Any) -> Choice:
+    """connect().choose(...), loading the default decider once.
+
+        r = choose("User: I was charged twice", "Which team?", {"billing": "charges, refunds", "travel": "flights"})
+        if r.unsure:                 # r.value is None: the top answer did not reach the cut-off
+            print("unsure, best guess", r.best, r.probability)
+
+    There is a default cut-off even when you pass none: 0.70 for two options, 0.60 for three, 0.55 for four,
+    towards 0.40 for many. Below it `value` is None and `unsure` is True; `best` always holds the top answer and
+    `or_else(x)` gives `value`, or `x` when unsure. Pass `min_probability` to set your own (0 always answers).
+    `model` names another model to ask, such as one saved by `sparrow-decider tune --out NAME`."""
+    return _one(model).choose(state, question, options, **kw)
+
+
+def score(state: Any, question: str, levels: Iterable[str], *, model: Any = None, **kw: Any) -> Score:
+    """connect().score(...), loading the default decider once. `value` is None when the model is unsure; `best`
+    always holds the expected level. `model` names another model to ask."""
+    return _one(model).score(state, question, levels, **kw)

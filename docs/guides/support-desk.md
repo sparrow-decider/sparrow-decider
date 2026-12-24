@@ -73,6 +73,9 @@ most messages wait for you at first. Answer them, then tune.
 Open **Accuracy** and press **Tune now** once you have 50 answers. Aim for 200 or more. You see the result before the new model is used, and you can
 go back. If you already have labelled messages, use a CSV with `message` and `team` columns.
 
+Without the desk, `sparrow-decider tune labelled.csv --out NAME` does the tuning from the package alone and reports the
+same comparison: see [Your own data](your-own-data.md#tune-sparrow-decider-tune).
+
 To try this with public data first (a 37 MB download):
 
 ```bash
@@ -110,11 +113,12 @@ load it from your own program.
   your own messages:
 
   ```bash
-  pip install scikit-learn
   python desk.py compare routing/tune-me.csv
   ```
 
-  It says which one did better, or that there is no clear winner. With scikit-learn installed, **Accuracy** shows the same after each tuning. If the
+  It says which one did better, or that there is no clear winner, and **Accuracy** shows the same after each tuning. Nothing more needs
+  installing: the classifier is `wordcount.py` beside the desk, about 100 lines of numpy. If scikit-learn is installed the desk uses that
+  instead, as our published results did, and the output says which one made the numbers. The two agree closely but not exactly. If the
   classifier wins, see [below](#if-a-word-count-classifier-wins).
 
 - **You need more than a team**, such as a reply, a summary or facts pulled from the message. Use a language model.
@@ -125,8 +129,9 @@ load it from your own program.
 
 ## If a word-count classifier wins
 
-Use it. The desk cannot run one yet, so train it in your own program from your answers. Press **Export CSV**, put `support-desk.csv` in
-`examples/support-desk`, and run this there:
+Use it. The desk cannot route with one yet, so train it in your own program from your answers. Press **Export CSV**, put `support-desk.csv` in
+`examples/support-desk`, and run this there. The recipe uses scikit-learn (`pip install scikit-learn`). To stay with numpy alone, `WordCounts` in
+`wordcount.py` has the same `fit` and `predict_proba`, and takes team numbers in place of names:
 
 ```python
 import csv, warnings

@@ -18,6 +18,15 @@ The Python package holds two of them, sparrow-nano-general and sparrow-nano-robo
 The full MIT text is at the end of this file. It applies to the weights and files named above and below as MIT.
 The text for potion-base-8M is also in LICENSES/LICENSE-potion-base-8M.txt.
 
+The Python package also holds test data from a third party:
+
+- sparrow_decider/_bench_massive.py holds 600 requests from Amazon MASSIVE 1.1 (en-US test split),
+  Copyright Amazon.com, Inc. or its affiliates, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/alexa/massive
+  Changes: 600 utterances were sampled and each was turned into a pick-one question over the 18 assistant
+  domains. The short descriptions of the domains are ours. The command `sparrow-decider bench` scores them.
+  No Sparrow model trained on MASSIVE. Amazon does not endorse this project.
+
 Question format, prompt layout and answer shapes follow Strands Decider, licensed Apache-2.0.
 https://github.com/strands-labs/strands-decider
 The teacher of the text models was the author's own unofficial fine-tune of a 4B model, made with that
@@ -39,8 +48,9 @@ In this repository only, not in the Python package
   none from ABCD. Apache-2.0. See examples/support-desk/extra-messages-LICENSE.txt.
 - site/www/assets/demo/*.bin are the two nano models in another format. The MIT notice above applies.
 - bench/massive/*.jsonl, and the counts in bench/results/massive-*.json, are derived from Amazon MASSIVE 1.1
-  (en-US), Copyright Amazon.com, Inc. or its affiliates, licensed CC BY 4.0. The rows were changed into
-  multiple-choice questions. https://github.com/alexa/massive
+  (en-US), Copyright Amazon.com, Inc. or its affiliates, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). The rows were changed into multiple-choice questions.
+  https://github.com/alexa/massive
 - c/sparrow/port/esp32s3/esp_nn_dot_s8_esp32s3.S is from ESP-NN (https://github.com/espressif/esp-nn),
   Copyright Espressif Systems (Shanghai) CO LTD, licensed Apache-2.0.
 - site/www/assets/fonts/ holds Inter, JetBrains Mono and Sora, each under the SIL Open Font License 1.1. The

@@ -18,6 +18,10 @@ DRAFT = True          # build.py --final sets this to False
 REPO, HF, PYPI, MAIL = CONF["repo"], CONF["huggingface"], CONF["pypi"], CONF["email"]
 BLOB = f"{REPO}/blob/{CONF['default_branch']}/"
 STRANDS = "https://github.com/strands-labs/strands-decider"
+# One line each, printed at the first mention on a page.
+SD_IS = "Strands Decider is an open source project for larger decision models, which usually run on a GPU. We build on it and are not affiliated with it."
+JEV_IS = "Jev is a hosted decision API from TypeSafe."
+JEVBENCH_IS = "JevBench is a public set of test tasks for decision models. " + JEV_IS
 
 
 def fact(i):
@@ -222,12 +226,14 @@ def markdown(src):
 
 
 # ---- page chrome
-NAV = [("use-cases/", "Use cases"), ("models/", "Models"), ("quickstart/", "Quickstart"), ("benchmarks/", "Benchmarks"), ("limits/", "Limits"), ("kit/", "For your cloud"), ("pricing/", "Pricing")]
-MORE = [("how-it-works/", "How it works"), ("guide/", "Guide"), ("faq/", "FAQ"), ("about/", "About"), ("contact/", "Contact")]
+# What can be installed today comes first. The two pages about things in development sit apart, with their label.
+NAV = [("use-cases/", "Use cases"), ("models/", "Models"), ("benchmarks/", "Benchmarks"), ("limits/", "Limits"), ("pricing/", "Open and paid")]
+DEVNAV = [("server/", "Server"), ("tools/", "Tools")]
+MORE = [("quickstart/", "Quickstart"), ("how-it-works/", "How it works"), ("guide/", "Guide"), ("faq/", "FAQ"), ("about/", "About"), ("contact/", "Contact")]
 
 
 def pick(*paths):
-    return [(p, dict(NAV + MORE)[p]) for p in paths]
+    return [(p, dict(NAV + DEVNAV + MORE)[p]) for p in paths]
 
 
 def asset(path):
@@ -285,11 +291,11 @@ def page(path, title, desc, body, og="og.png", og_alt="Sparrow Decider", extra="
 {'<aside class="draft" aria-label="Draft notice">DRAFT. Not published. Wording and numbers are waiting for approval.</aside>' if DRAFT else ""}
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="Sparrow Decider, home">{logo}</a>
-<nav class="nav" aria-label="Main">{links(NAV, path)}</nav>
+<nav class="nav" aria-label="Main">{links(NAV, path)}<span class="navdev"><span class="tag"><span class="t">In development</span></span>{links(DEVNAV, path)}</span></nav>
 <button class="icon js-only" id="theme" type="button" aria-label="Switch theme">{SUN}</button>
 <a class="icon" href="{REPO}" aria-label="Sparrow Decider on GitHub">{GITHUB}</a>
-<a class="btn main slim" href="/#try">Try it</a>
-<details class="menu"><summary class="icon" aria-label="Menu">{MENU}</summary><nav aria-label="Menu">{links(NAV + MORE, path)}</nav></details>
+<a class="btn main slim" href="/quickstart/">Quickstart</a>
+<details class="menu"><summary class="icon" aria-label="Menu">{MENU}</summary><nav aria-label="Menu">{links(NAV + MORE, path)}<p class="devlabel"><span class="tag">In development, cannot be installed yet</span></p>{links(DEVNAV, path)}</nav></details>
 </div></header>
 <main id="main" tabindex="-1">
 {body}
@@ -298,12 +304,12 @@ def page(path, title, desc, body, og="og.png", og_alt="Sparrow Decider", extra="
 <div class="fcols">
 <div class="fbrand"><a class="brand" href="/" aria-label="Sparrow Decider, home">{logo}</a>
 <p class="muted">Small models for the small decisions in your software.</p>{install_button("btn slim")}</div>
-<div><h2>Product</h2><ul>{col(pick("use-cases/", "models/", "kit/", "pricing/"))}</ul></div>
-<div><h2>Learn</h2><ul>{col(pick("how-it-works/", "quickstart/", "guide/", "benchmarks/", "limits/", "faq/"))}</ul></div>
+<div><h2>Product</h2><ul>{col(pick("use-cases/", "models/", "quickstart/", "pricing/"))}{"".join(f'<li><a href="/{h}">{t}, in development</a></li>' for h, t in DEVNAV)}</ul></div>
+<div><h2>Learn</h2><ul>{col(pick("how-it-works/", "guide/", "benchmarks/", "limits/", "faq/"))}</ul></div>
 <div><h2>Project</h2><ul>{ext(REPO, "GitHub")}{ext(PYPI, "PyPI")}{ext(HF, "Hugging Face")}{col(pick("about/", "contact/"))}</ul></div>
 </div>
-<div class="legal"><p>Made by <a href="/about/">Vivek Raja</a>. {CONF["independence"]}</p>
-<p>Code under <a href="{BLOB}LICENSE">Apache-2.0</a>. Some model weights derive from MIT-licensed models by MinishLab and Johns Hopkins CLSP. The licence notices for the MinishLab and Johns Hopkins weights are in the <a href="{BLOB}NOTICE">NOTICE</a>. The kit builds on Google Gemma 4 open weights and the open source Strands Decider. Everyone is credited on the <a href="/about/#credits">about page</a>.</p>
+<div class="legal"><p>Made by <a href="/about/">Vivek Raja</a>, AWS AI Hero. {CONF["independence"]}</p>
+<p>Code under <a href="{BLOB}LICENSE">Apache-2.0</a>. Some model weights derive from MIT-licensed models by MinishLab and Johns Hopkins CLSP. The licence notices for the MinishLab and Johns Hopkins weights are in the <a href="{BLOB}NOTICE">NOTICE</a>. The server in development builds on Google Gemma 4 open weights and on Strands Decider, an open source project for larger decision models. Everyone is credited on the <a href="/about/#credits">about page</a>.</p>
 <p>This site sets no cookies and has no trackers.</p></div>
 </div></footer>
 <script src="{asset("main.js")}" defer></script>

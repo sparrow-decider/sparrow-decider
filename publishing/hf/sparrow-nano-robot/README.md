@@ -196,7 +196,7 @@ Independent project. Not affiliated with Google, AWS or the Strands team.
   author  = {Raja P S, Vivek},
   title   = {Sparrow Decider: decision models from 47 MB down to a few KB},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.5.0},
   url     = {https://github.com/sparrow-decider/sparrow-decider}
 }
 ```

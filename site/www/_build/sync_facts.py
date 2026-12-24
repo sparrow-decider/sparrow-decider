@@ -22,9 +22,10 @@ CHANGES = {
     "loss.edge.tfidf.massive": {"files": ["bench/results/massive-domain-validation-vs-tfidf.json"]},
     "edge.pkg.size": {"wording": "A 3.4 MB download with two models inside. numpy is the only dependency.", "value": 3.4},
     "edge.pkg.vs_numpy": {"value": "3.4 vs 5.0 or more"},
-    "edge.pkg.version": {"wording": "Version 0.3.0 is on PyPI: pip install sparrow-decider", "value": "0.3.0"},
+    "edge.pkg.version": {"wording": "Version 0.5.0 is on PyPI: pip install sparrow-decider", "value": "0.5.0"},     # the release this site goes out with
 }
-SKIP = {"docs.same.answers"}
+# The three routing facts wait for a disclosure to the service they compare with, so no page may print them.
+SKIP = {"docs.same.answers", "route.bedrock.tie", "route.auroc", "route.latency.hosted"}
 
 facts = {}
 for f in src["facts"]:

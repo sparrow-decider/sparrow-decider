@@ -20,7 +20,10 @@ def content(c: Any) -> str:
         return ""
     if isinstance(c, str):
         return c.strip()
-    return json.dumps(c, indent=2, ensure_ascii=False)
+    try:
+        return json.dumps(c, indent=2, ensure_ascii=False)
+    except (TypeError, RecursionError) as e:  # a set, an object, a tuple as a key: the same refusal as the client gives
+        raise ValueError(f"cannot be written as JSON: {e}. Use text, numbers, true/false, None, lists and dicts") from None
 
 
 def kind_of(q: Mapping[str, Any]) -> str:
@@ -49,7 +52,10 @@ def options(q: Mapping[str, Any]) -> tuple[str, list[tuple[str, str]]]:
     if kind == "choice":
         if not isinstance(crit, dict) or not 2 <= len(crit) <= 255:
             raise ValueError("a choice question needs criteria: {name: description}, at least 2 (at most 255)")
-        return kind, [(str(k), content(v)) for k, v in crit.items()]
+        opts = [(str(k), content(v)) for k, v in crit.items()]
+        if len({n for n, _ in opts}) != len(opts):  # 1 and "1": one name on the wire, so one name here too
+            raise ValueError("two options have the same name once written as text; give each option its own name")
+        return kind, opts
     if kind == "score":
         if not isinstance(crit, list) or not 2 <= len(crit) <= 10:
             raise ValueError("a score question needs criteria: a list of 2-10 levels, lowest first")
@@ -72,6 +78,20 @@ def check_questions(questions: Any) -> None:
             options(q)
         except ValueError as e:
             raise ValueError(f"question {name!r}: {e}") from None
+
+
+def as_sent(questions: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """The questions as plain dicts whose option names are text, so that a model in this process and a server
+    read the same request. JSON would turn the names True, False and None into "true", "false" and "null";
+    here they are "True", "False" and "None", as str() gives them. Call check_questions first."""
+    out = {}
+    for name, q in questions.items():
+        q = dict(q)
+        crit = q.get("criteria")
+        if isinstance(crit, dict) and not all(type(k) is str for k in crit):
+            q["criteria"] = {str(k): v for k, v in crit.items()}
+        out[name] = q
+    return out
 
 
 def check_state(state: Any) -> None:

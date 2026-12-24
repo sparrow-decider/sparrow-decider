@@ -6,6 +6,7 @@
 |---|---|
 | Get a first answer, handle "unsure", call a server | [Python guide](quickstart/python.md) |
 | Route or label inside an agent, or use LangChain, LlamaIndex, Strands Agents or MCP | [Agents guide](quickstart/agents.md) |
+| Measure it on my own labelled rows, word the answers well, or tune it, without writing code | [Your own data](guides/your-own-data.md) |
 | Sort a support inbox, with a review queue and tuning | [Support desk guide](guides/support-desk.md) |
 | Decide whether I need this if I already use Jev | [Already using Jev?](guides/compare-jev.md) |
 | Know what it gets wrong before I rely on it | [Limits](limits.md) |

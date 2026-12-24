@@ -1,0 +1,76 @@
+{
+ "model": "minishlab/potion-base-8M",
+ "date": "2026-12-23",
+ "results": {
+  "massive_domain_600": {
+   "n": 600,
+   "primary_name+desc_norole": {
+    "right": 428,
+    "acc": 0.7133
+   },
+   "desc_only_norole": {
+    "right": 414,
+    "acc": 0.69
+   },
+   "name_only_norole": {
+    "right": 335,
+    "acc": 0.5583
+   },
+   "name+desc_withrole": {
+    "right": 406,
+    "acc": 0.6767
+   },
+   "instr+msg_name+desc": {
+    "right": 235,
+    "acc": 0.3917
+   }
+  },
+  "massive_intent_544": {
+   "n": 544,
+   "primary_name+desc_norole": {
+    "right": 351,
+    "acc": 0.6452
+   },
+   "desc_only_norole": {
+    "right": 349,
+    "acc": 0.6415
+   },
+   "name_only_norole": {
+    "right": 348,
+    "acc": 0.6397
+   },
+   "name+desc_withrole": {
+    "right": 353,
+    "acc": 0.6489
+   },
+   "instr+msg_name+desc": {
+    "right": 333,
+    "acc": 0.6121
+   }
+  },
+  "robotbench_v0_choice": {
+   "n": 35,
+   "primary_name+desc_norole": {
+    "right": 22,
+    "acc": 0.6286
+   },
+   "desc_only_norole": {
+    "right": 19,
+    "acc": 0.5429
+   },
+   "name_only_norole": {
+    "right": 17,
+    "acc": 0.4857
+   },
+   "name+desc_withrole": {
+    "right": 19,
+    "acc": 0.5429
+   },
+   "instr+msg_name+desc": {
+    "right": 15,
+    "acc": 0.4286
+   }
+  }
+ },
+ "note": "A second, separate run of the same baseline with other ways of joining the text. Accuracy only: times were removed, because they came from a laptop."
+}

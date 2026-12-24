@@ -22,12 +22,17 @@ import ssl
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any, Mapping
+from typing import TYPE_CHECKING, Any, Mapping, TypeVar, Union, overload
 from urllib.parse import urlsplit
 
 from .friendly import AsyncFriendly, Friendly
-from .questions import check_questions, check_state
+from .questions import as_sent, check_questions, check_state
 from .results import Answers, check_answers
+
+if TYPE_CHECKING:
+    from . import Decider
+
+_D = TypeVar("_D", bound=Friendly)
 
 RETRY_STATUS = (429, 502, 503, 504)
 MAX_RESPONSE = 16 << 20
@@ -122,7 +127,8 @@ class RemoteDecider(Friendly):
         server as given; a server that cannot read them refuses the request."""
         check_state(state)
         check_questions(questions)
-        body: dict[str, Any] = {"state": state, "questions": dict(questions)}
+        questions = as_sent(questions)  # option names as text: True is "True" here and in process, not JSON's "true"
+        body: dict[str, Any] = {"state": state, "questions": questions}
         for k, v in (("model", self.model), ("pack", pack or self.pack), ("images", images), ("audio", audio)):
             if v is not None:
                 body[k] = v
@@ -148,10 +154,10 @@ class RemoteDecider(Friendly):
         for c in idle:
             c.close()
 
-    def __enter__(self):
+    def __enter__(self) -> "RemoteDecider":
         return self
 
-    def __exit__(self, *exc):
+    def __exit__(self, *exc: Any) -> None:
         self.close()
 
     def __repr__(self) -> str:
@@ -278,12 +284,12 @@ class AsyncDecider(AsyncFriendly):
     threads, so the event loop is never blocked. Cancelling a call stops waiting for it; the
     thread itself ends when the call does, at the latest after its timeout."""
 
-    def __init__(self, sync: Any, max_concurrency: int = 32):
-        self.sync = sync
-        self.name = sync.name
+    def __init__(self, sync: "Union[Decider, RemoteDecider]", max_concurrency: int = 32):
+        self.sync = sync               #: the decider that does the work: a local model or a RemoteDecider
+        self.name: str = sync.name
         self._pool = ThreadPoolExecutor(max_concurrency, thread_name_prefix="sparrow")
 
-    async def _run(self, fn, *args, **kw):
+    async def _run(self, fn: Any, *args: Any, **kw: Any) -> Any:
         return await asyncio.get_running_loop().run_in_executor(self._pool, lambda: fn(*args, **kw))
 
     async def ask(self, state: Any, questions: Mapping[str, dict], **kw: Any) -> Answers:
@@ -292,16 +298,20 @@ class AsyncDecider(AsyncFriendly):
     __call__ = ask
 
     async def health(self) -> dict[str, Any]:
-        return await self._run(self.sync.health)
+        """The server's /health answer. Only for a server: a local model has none, and this raises TypeError."""
+        health = getattr(self.sync, "health", None)
+        if health is None:
+            raise TypeError("health() asks a server; this decider is a local model")
+        return await self._run(health)
 
     async def aclose(self) -> None:
         self._pool.shutdown(wait=False)
         self.sync.close()
 
-    async def __aenter__(self):
+    async def __aenter__(self) -> "AsyncDecider":
         return self
 
-    async def __aexit__(self, *exc):
+    async def __aexit__(self, *exc: Any) -> None:
         await self.aclose()
 
 
@@ -309,12 +319,22 @@ def is_url(target: Any) -> bool:
     return isinstance(target, str) and target.lower().startswith(("http://", "https://"))
 
 
-def connect(target: Any = None, **options: Any):
+@overload
+def connect(target: _D, **options: Any) -> _D: ...
+@overload
+def connect(target: "Union[str, os.PathLike[str], None]" = None, **options: Any) -> "Union[Decider, RemoteDecider]": ...
+
+
+def connect(target: Any = None, **options: Any) -> Any:
     """A decider for `target`: a model name or .sparrow path (runs here) or an http(s) URL.
 
     With no target it uses $SPARROW_URL if set (with $SPARROW_API_KEY), else the bundled default
     model. `options` go to RemoteDecider and are refused for a local model, which has no use for
     them. A decider object is returned unchanged.
+
+    For a type checker the result is `Decider | RemoteDecider`: a name and a URL are both text, so
+    it cannot tell which one comes back. ask, yes_no, choose, score, close and `with` are on both.
+    For health() or packs(), build `RemoteDecider(url)` yourself or test with isinstance.
     """
     from . import Decider
     if target is not None and not isinstance(target, (str, os.PathLike)):
@@ -332,6 +352,7 @@ def connect(target: Any = None, **options: Any):
     return Decider.load(None if target is None else os.fspath(target))
 
 
-def connect_async(target: Any = None, *, max_concurrency: int = 32, **options: Any) -> AsyncDecider:
+def connect_async(target: "Union[str, os.PathLike[str], Decider, RemoteDecider, None]" = None, *,
+                  max_concurrency: int = 32, **options: Any) -> AsyncDecider:
     """connect(), with awaitable ask, yes_no, choose and score."""
     return AsyncDecider(connect(target, **options), max_concurrency)

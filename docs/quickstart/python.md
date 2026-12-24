@@ -31,16 +31,30 @@ print(upset.unsure, upset.p_yes)       # True 0.3803
 ```
 
 `from sparrow_decider import choose, score, yes_no` gives the same calls on the default model, without
-`connect()`.
+`connect()`. Each takes `model=` to ask another one, such as `choose(..., model="nano-robot")`.
 
 Describe the options. `{"refunds": "refund a payment"}` works much better than a bare `"refunds"`,
-because these models match words and do not reason.
+because these models match words and do not reason. How to word them, with a before and after, is in
+[Your own data](../guides/your-own-data.md#writing-good-answers).
+
+**`value` can be `None` even when you pass no cut-off.** There is a default cut-off, and an answer below it
+comes back unsure: `value` is `None`, and `best` holds the top answer. Code that formats or compares `value`
+must handle that case:
+
+```python
+queues = {"billing": "invoices and charges", "feature_request": "asking for a new feature", "bug": "something is broken"}
+r = d.choose("please add bulk edit for tags", "Which queue?", queues)
+if r.unsure:                           # r.value is None: 0.5305 is below the default 0.60 for three answers
+    print("unsure, top answer:", r.best, r.probability)      # unsure, top answer: feature_request 0.5305
+else:
+    print(r.value)
+```
 
 ## When the model is unsure
 
 | Field | Meaning |
 |---|---|
-| `value` | the answer, or `None` when unsure |
+| `value` | the answer, or `None` when unsure. This happens with the default cut-off too, when you pass none |
 | `best` | the likeliest answer, sure or not |
 | `probability` | the probability of `best` (for `score`, of the likeliest single level) |
 | `unsure` | `True` when `probability` is below the minimum |
@@ -56,7 +70,9 @@ print(d.yes_no(message, "Is the user upset?", min_probability=0.9).value)   # No
 
 The default minimum is 40% of the way from chance to certainty: 0.70 for yes/no and for two options,
 0.60 for three, 0.55 for four, towards 0.40 for many. This is a judgement, not a fitted value.
-`bench/unsure.py` measures what it does. Set `min_probability` from your own cases.
+`bench/unsure.py` measures what it does. Set `min_probability` from your own cases: `sparrow-decider eval
+your-rows.csv` prints, for several cut-offs, how many of your rows are answered and how many of those are right
+([Your own data](../guides/your-own-data.md)). `min_probability=0` always answers, so `value` is never `None`.
 
 `if d.yes_no(...):` raises a `TypeError` on purpose, because an unsure answer is neither yes nor no.
 Use `.value` or `.or_else(False)`.
@@ -135,10 +151,18 @@ print([r.best for r in asyncio.run(main())])
 - **Async** runs the calls on up to 32 threads. A cancelled call stops being waited for, but its request
   still runs to its timeout.
 - **Not supported:** proxy environment variables, and redirects.
-- **`serve` has no authentication and no TLS.** Keep it on 127.0.0.1 or put a proxy in front. It needs
-  `Content-Type: application/json`, and it refuses requests that a web page of another site sends.
-  On 127.0.0.1 it answers only to that address and `localhost`. For another name, such as `host.docker.internal`, add
-  `--allow-host NAME`.
+- **`serve` has no sign-in and no TLS.** By default it listens on 127.0.0.1, which only programs on the same computer
+  can reach. `--host ::1` is the same over IPv6; connect with `http://[::1]:8000`. `--host 0.0.0.0` (or `::`) listens
+  on every network interface: anyone who can reach the computer on that port can ask the model and read its answers,
+  and the server then answers to any host name. Use that only on a network you trust, or put a proxy with sign-in
+  and TLS in front.
+- **`serve` needs** `Content-Type: application/json`, and it refuses requests that a web page of another site sends.
+  On 127.0.0.1 or ::1 it answers only to that address and `localhost`. For another name, such as
+  `host.docker.internal`, add `--allow-host NAME`: a host name or an IP address, with no `http://`, port or path.
+- **Option names are text.** A name that is not text is written as Python's `str()` gives it, in this process and
+  through a server alike: `True` is `"True"` and `None` is `"None"`. Two names that become the same text are refused.
+- **Type checkers:** `connect()` is typed as `Decider | RemoteDecider`, because a model name and a URL are both text.
+  The calls on this page are on both. For `health()` or `packs()`, build `RemoteDecider(url)` directly.
 
 ## Pick a model
 
@@ -156,16 +180,31 @@ print(robot.choose("battery: 6%\nfront_obstacle_m: 7.0", "What next?",
 | Any short text decision, the usual starting point | `nano-general` (bundled) |
 | Decisions that depend on sensor readings such as `battery: 6%` | `nano-robot` (bundled) |
 | Routing across many topics | `micro-general` |
-| Routing across many topics, when 100 ms or more is fine | `small-general` |
+| Trying a larger model, when 100 ms or more is fine and a changed pick is acceptable | `small-general` (experimental) |
 
-Larger is not always better: see the [benchmarks](../../bench/RESULTS.md). micro, tiny and small are on
-[Hugging Face](https://huggingface.co/sparrow-decider) and the GitHub releases. Put the `.sparrow` files in
-`~/.cache/sparrow-decider/` (or a folder listed in `$SPARROW_MODELS`) to load them by name:
+Larger is not always better: see the [benchmarks](../../bench/RESULTS.md). `tiny-general` and `small-general` are
+**experimental**: their pick can change when only the order of the answers changes (34.5% and 29.0% of 200
+questions, [Limits](../limits.md#the-order-of-the-answers)), and the package warns once when it loads either.
+
+micro, tiny and small are on [Hugging Face](https://huggingface.co/sparrow-decider) and the GitHub releases. Put the
+`.sparrow` files in `~/.cache/sparrow-decider/` (or a folder listed in `$SPARROW_MODELS`) to load them by name:
 
 ```bash
 pip install huggingface_hub
 hf download sparrow-decider/sparrow-micro-general sparrow-micro-general-v1.1.sparrow --local-dir ~/.cache/sparrow-decider
 ```
+
+If you already have the file somewhere else, let the package check it and copy it into place:
+
+```bash
+sparrow-decider models --add ~/Downloads/sparrow-micro-general-v1.1.sparrow
+```
+
+`add_model(path)` does the same from Python. The copy is made under a temporary name, so stopping it halfway
+leaves no model behind, and adding the same file twice makes no second copy. A file that was cut short, is not a
+model, or declares sizes it has no data for is refused with a `ValueError` that names the file and the reason;
+it is never loaded. Files such as `name (1).sparrow` are not found by name. `sparrow-decider doctor` lists what it
+finds in the model folders.
 
 ## Command line
 
@@ -177,7 +216,12 @@ sparrow-decider ask $'battery: 6%\nfront_obstacle_m: 7.0' --model nano-robot \
     --choice "What next?" -o "continue=keep driving toward the goal" -o "dock=go back to the charging dock"
 cat message.txt | sparrow-decider ask - --yes-no "Is this about a refund?" --url http://127.0.0.1:8000
 sparrow-decider serve --port 8000
+sparrow-decider eval rows.csv -o "billing=charges, refunds" -o "shipping=parcels, delivery"   # score your own labelled rows
+sparrow-decider tune rows.csv --out desk-v1      # tune on them; then --model desk-v1 loads the result
 ```
+
+`eval` and `tune` read a CSV file with the columns `text` and `label`: see [Your own data](../guides/your-own-data.md).
+In the JSON that `ask` prints, `"unsure": true` means the top answer is below the default cut-off.
 
 Write line breaks as `$'...\n...'` or pipe the text in: inside plain quotes the shell passes `\n` as two
 characters.

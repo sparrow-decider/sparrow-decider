@@ -5,7 +5,7 @@
   python desk.py route messages.csv          decide a file, print CSV
   python desk.py check labelled.csv          how often is it right on messages you have labelled?
   python desk.py tune labelled.csv           tune the model on them, on this computer
-  python desk.py compare labelled.csv        would a plain word-count classifier do better? (needs scikit-learn)
+  python desk.py compare labelled.csv        would a plain word-count classifier do better?
 
 Runs on this computer. No account, key or network.
 """
@@ -145,7 +145,7 @@ def advice(tuned_right, other_right, name):
     clear = won + lost > 0 and abs(won - lost) / (won + lost) ** 0.5 > 1.96
     if clear and won > lost:
         return "word counts", (f"Use a word-count classifier for this. On your messages, {name} picked the right team for {int(b.sum())} of {len(b)}, and the "
-                               f"tuned Sparrow model for {int(a.sum())}. This desk cannot run that classifier yet. Export your answers and follow "
+                               f"tuned Sparrow model for {int(a.sum())}. This desk cannot route with that classifier yet. Export your answers and follow "
                                "'If a word-count classifier wins' in docs/guides/support-desk.md. You can keep using this desk to review and label.")
     if clear:
         return "sparrow", f"The tuned Sparrow model did better on your messages: {int(a.sum())} of {len(a)} right, against {int(b.sum())} for {name}."
@@ -154,15 +154,19 @@ def advice(tuned_right, other_right, name):
 
 
 def compare_with_word_counts(router, messages, y, held_out):
-    """Two word-count classifiers on the same folds as the held-out scores. None if scikit-learn is not installed. Messages
-    marked "No team" are left out."""
+    """Two word-count classifiers on the same folds as the held-out scores. Messages marked "No team" are left out.
+
+    They are made with scikit-learn when it is installed, as the published results were, and otherwise with the numpy
+    classifier in wordcount.py, which needs nothing more. "made_with" in the result says which."""
     import tune
     try:
         from sklearn.feature_extraction.text import TfidfVectorizer
         from sklearn.linear_model import LogisticRegression
         from sklearn.pipeline import make_pipeline
+        made_with = "scikit-learn"
     except ImportError:
-        return None
+        from wordcount import WordCounts
+        made_with = "numpy (wordcount.py)"
     f, keep = tune.folds(y), np.where(y >= 0)[0]
     messages, y, f, held_out = [messages[i] for i in keep], y[keep], f[keep], held_out[keep]
     probs = {"tuned Sparrow": held_out}
@@ -170,6 +174,12 @@ def compare_with_word_counts(router, messages, y, held_out):
         z = np.full((len(y), len(router.teams)), 1e-9)
         for k in range(tune.FOLDS):
             a, b = np.where(f != k)[0], np.where(f == k)[0]
+            if not len(a) or not len(b):
+                continue
+            if made_with != "scikit-learn":
+                m = WordCounts(letters=name == "letter groups").fit([messages[i] for i in a], y[a], len(router.teams))
+                z[b] = np.maximum(m.predict_proba([messages[i] for i in b]), 1e-9)
+                continue
             m = make_pipeline(TfidfVectorizer(sublinear_tf=True, **how), LogisticRegression(C=100, max_iter=2000))
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", FutureWarning)      # scikit-learn 1.10 renames C; older versions need it
@@ -183,7 +193,7 @@ def compare_with_word_counts(router, messages, y, held_out):
         methods[name], right[name] = summary(p, y, cut), p.argmax(1) == y
     best = max(("word counts", "letter groups"), key=lambda n: right[n].sum())
     verdict, text = advice(right["tuned Sparrow"], right[best], best)
-    return {"methods": methods, "verdict": verdict, "advice": text}
+    return {"methods": methods, "verdict": verdict, "advice": text, "made_with": made_with}
 
 
 def tune_desk(router, messages, labels, folder, seed=0, progress=None):
@@ -506,13 +516,12 @@ def main(argv=None):
             except ValueError as e:
                 raise DeskError(str(e)) from None
             res = compare_with_word_counts(router, messages, y, held)
-            if res is None:
-                raise DeskError("compare needs scikit-learn: pip install scikit-learn")
             if a.json:
                 print(json.dumps(res, indent=1))
             else:
                 show_comparison(res)
-                print(f"\nScored on {len(messages)} messages, each by a model that had not seen it.")
+                print(f"\nScored on {len(messages)} messages, each by a model that had not seen it. "
+                      f"The word-count classifiers were made with {res['made_with']}.")
             return 0
         if a.command == "check":
             res = summary(router.probs(messages), y, router.cutoff)

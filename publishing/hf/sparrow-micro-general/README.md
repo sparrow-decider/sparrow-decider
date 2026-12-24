@@ -24,7 +24,7 @@ tags:
 A 7.6 MB decision model with the full potion-base-8M vocabulary. It answers yes/no (`noul`),
 pick-one (`choice`) and rate-on-a-scale (`score`) questions about a text state, with a
 probability for every answer. It takes 0.94 ms at the median on one server core with the Python package
-(Intel Xeon 8488C, AWS c7i.large, one question with 4 options, an 11-word message, one run).
+(Intel Xeon 8488C, AWS c7i.large, one question with 4 options, a 12-word message, one run).
 
 Part of [Sparrow Decider](https://github.com/sparrow-decider/sparrow-decider), a family of decision
 models from 47 MB down to a few KB. Same question and answer shapes as
@@ -106,7 +106,7 @@ benchmarked on a microcontroller.
 
 | Where | Time per decision (p50) |
 |---|--:|
-| Server CPU, 1 core, 11-word message | 0.94 ms p50, 1.11 ms p95 |
+| Server CPU, 1 core, 12-word message | 0.94 ms p50, 1.11 ms p95 |
 | Server CPU, 1 core, about 180 words | 1.16 ms p50 |
 
 **Quality**
@@ -171,7 +171,7 @@ Independent project. Not affiliated with Google, AWS or the Strands team.
   author  = {Raja P S, Vivek},
   title   = {Sparrow Decider: decision models from 47 MB down to a few KB},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.5.0},
   url     = {https://github.com/sparrow-decider/sparrow-decider}
 }
 ```

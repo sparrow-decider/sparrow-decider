@@ -90,7 +90,7 @@
     const R = JSON.parse($("#chooser-data").textContent), out = $("output", form);
     const show = () => {
       const v = Object.fromEntries(new FormData(form));
-      let k = "kit";
+      let k = "server";
       if (v.input === "sensors") k = v.change === "no" ? "pico" : "nano-robot";
       else if (v.input === "both") k = "nano-robot";
       else if (v.input === "text") k = v.place === "chip" ? "nano-general" : "text-computer";

@@ -85,7 +85,7 @@ MODELS: dict[str, dict] = {
                                                   "64b3a9dd2ed5e963685a16ae43ae24acff6eb042fa529c4baf36b9bce82ad7df"),
         },
         "third_party": "LICENSE-ettin.txt",
-        "note": "17.9 MB, Ettin 32M encoder. 39 ms per decision on one server core.",
+        "note": "Experimental: its pick can change when the answers are reordered. 17.9 MB, Ettin 32M encoder. 39 ms per decision on one server core.",
     },
     "sparrow-small-general": {
         "tag": "v1.0",
@@ -94,7 +94,7 @@ MODELS: dict[str, dict] = {
                                                    "2dc6e280b4d2a963b5c072b882060c62d0fe59aa5edc084415d88a984bf98921"),
         },
         "third_party": "LICENSE-ettin.txt",
-        "note": "47 MB, Ettin 68M encoder, the most general tier. 127 ms per decision on one server core.",
+        "note": "Experimental: its pick can change when the answers are reordered. 47 MB, Ettin 68M encoder. 127 ms per decision on one server core.",
     },
 }
 

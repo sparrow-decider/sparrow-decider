@@ -45,11 +45,11 @@ for path, html in pages.build_all().items():
     f.write_text(html)
 
 # Old and short addresses. The script keeps the #section; the refresh works without scripts.
-for old, new in {"architecture/": "how-it-works/", "results/": "benchmarks/", "docs/": "guide/"}.items():
+for old, new in {"architecture/": "how-it-works/", "results/": "benchmarks/", "docs/": "guide/", "kit/": "server/"}.items():
     (WWW / old).mkdir(exist_ok=True)
     (WWW / old / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Moved | Sparrow Decider</title><meta name="robots" content="noindex">
-<link rel="canonical" href="{CONF["site"]}{new}"><script>location.replace("/{new}" + location.hash)</script><meta http-equiv="refresh" content="0; url=/{new}"></head>
+<link rel="canonical" href="{CONF["site"]}{new}"><script>var h=location.hash,t={{"#console":1,"#packs":1,"#loop":1}};location.replace((t[h]&&"/{new}"=="/server/"?"/tools/":"/{new}") + h)</script><meta http-equiv="refresh" content="0; url=/{new}"></head>
 <body><p>This page moved to <a href="/{new}">{CONF["site"]}{new}</a>.</p></body></html>
 ''')
 
@@ -79,7 +79,7 @@ for c in pages.STRIP["cells"]:
 S = pages.S
 (WWW / "llms.txt").write_text(f"""# Sparrow Decider
 
-> Small open source models that answer fixed questions (yes/no, pick one, score) with a probability for each answer. They run inside your own program on a CPU, with no server, account or network. They work beside an LLM: they take small decisions with a known list of answers.
+> Sparrow is a decision model small enough to call like a function: you write the question and the answers you allow, and it picks one, with a probability for each, inside your own program. It is open source, runs on a CPU and needs no server, account or network. An LLM writes text. A decision model chooses from the answers you give it.
 
 Released version: {CONF["released_version"]}. {CONF["independence"]}
 
@@ -101,11 +101,12 @@ Rules for good use:
 - English only. The bundled models read the first 512 tokens.
 - `value` is None when the model is unsure. `or_else(x)` gives your fallback.
 - `connect("http://...")` makes the same calls against a server.
-- Not released yet: the GPU kit for documents, images and audio.
+- In development, and not installable: a server for larger open decision models on your own GPU, and tools around it (console, packs, routers, gateway, Loop).
+- We do not host anything. There is no Sparrow cloud, account or API key.
 
 ## Pages
 
-""" + "".join(f"- [{t}]({CONF['site']}{h})\n" for h, t in lib.NAV + lib.MORE) + f"""
+""" + "".join(f"- [{t}]({CONF['site']}{h})\n" for h, t in lib.NAV + lib.MORE) + "".join(f"- [{t}, in development and not installable]({CONF['site']}{h})\n" for h, t in lib.DEVNAV) + f"""
 ## Source
 
 - [Repository]({lib.REPO})

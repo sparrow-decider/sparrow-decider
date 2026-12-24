@@ -14,7 +14,8 @@ python desk.py --sample
 | File | |
 |---|---|
 | `desk.py` | routing, cut-off, queue, export, command line |
-| `tune.py` | tuning in numpy |
+| `tune.py` | tuning in numpy; the code is in the package (`sparrow_decider.tuning`), and `sparrow-decider tune` runs it without this folder |
+| `wordcount.py` | a word-count (TF-IDF) classifier in numpy, the baseline that `python desk.py compare` sets beside the Sparrow model; the code is in the package |
 | `messages.py` | reading message files, and the errors it reports |
 | `app.py`, `page.html` | the web page |
 | `desk.json` | your teams and what each handles |

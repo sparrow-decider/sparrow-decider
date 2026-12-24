@@ -1,0 +1,75 @@
+{
+ "massive_domain": {
+  "n": 600,
+  "right": {
+   "nano-general-v1.1": 300,
+   "micro-general-v1.1": 381,
+   "nearest:primary_msg_vs_description": 414,
+   "nearest:msg_vs_name_and_description": 428,
+   "nearest:msg_with_prefix_vs_description": 374,
+   "nearest:msg_plus_instructions_vs_description": 191
+  },
+  "paired_vs_nano_general": {
+   "nearest:primary_msg_vs_description": {
+    "nano_only_right": 33,
+    "baseline_only_right": 147,
+    "mcnemar_p": 0.0
+   },
+   "nearest:msg_vs_name_and_description": {
+    "nano_only_right": 21,
+    "baseline_only_right": 149,
+    "mcnemar_p": 0.0
+   },
+   "nearest:msg_with_prefix_vs_description": {
+    "nano_only_right": 32,
+    "baseline_only_right": 106,
+    "mcnemar_p": 0.0
+   },
+   "nearest:msg_plus_instructions_vs_description": {
+    "nano_only_right": 137,
+    "baseline_only_right": 28,
+    "mcnemar_p": 0.0
+   }
+  }
+ },
+ "massive_intent": {
+  "n": 544,
+  "right": {
+   "nano-general-v1.1": 320,
+   "micro-general-v1.1": 295,
+   "nearest:primary_msg_vs_description": 349,
+   "nearest:msg_vs_name_and_description": 351,
+   "nearest:msg_with_prefix_vs_description": 346,
+   "nearest:msg_plus_instructions_vs_description": 314
+  },
+  "paired_vs_nano_general": {
+   "nearest:primary_msg_vs_description": {
+    "nano_only_right": 45,
+    "baseline_only_right": 74,
+    "mcnemar_p": 0.00997
+   },
+   "nearest:msg_vs_name_and_description": {
+    "nano_only_right": 43,
+    "baseline_only_right": 74,
+    "mcnemar_p": 0.00532
+   },
+   "nearest:msg_with_prefix_vs_description": {
+    "nano_only_right": 43,
+    "baseline_only_right": 69,
+    "mcnemar_p": 0.01777
+   },
+   "nearest:msg_plus_instructions_vs_description": {
+    "nano_only_right": 65,
+    "baseline_only_right": 59,
+    "mcnemar_p": 0.6536
+   }
+  }
+ },
+ "conditions": {
+  "baseline": "minishlab/potion-base-8M (untrained parent of nano/micro, about 30 MB float), cosine of mean-pooled static embeddings, no training, no labels",
+  "date": "2026-12-23",
+  "machine": "Apple laptop CPU",
+  "runs": 1,
+  "primary_variant": "primary_msg_vs_description (fixed before scoring)"
+ }
+}

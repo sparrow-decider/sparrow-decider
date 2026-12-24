@@ -17,16 +17,23 @@ tags:
   - robotics
 ---
 
-# sparrow-tiny-general (v1.0)
+# sparrow-tiny-general (v1.0), experimental
 
 A 17.9 MB decision model built on the Ettin 32M bidirectional encoder. It answers yes/no (`noul`),
 pick-one (`choice`) and rate-on-a-scale (`score`) questions about a text state, with a
 probability for every answer. It takes 39 ms at the median on one server core with numpy only (Intel Xeon
-8488C, AWS c7i.large, one question with 4 options, an 11-word message, one run).
+8488C, AWS c7i.large, one question with 4 options, a 12-word message, one run).
 
 Part of [Sparrow Decider](https://github.com/sparrow-decider/sparrow-decider), a family of decision
 models from 47 MB down to a few KB. Same question and answer shapes as
 [Strands Decider](https://github.com/strands-labs/strands-decider).
+
+> **Experimental.** This model can change its answer when only the order of the answers changes. On 200
+> questions, each asked in four orders, it changed its pick on 34.5% (small: 29.0%; nano and micro: none).
+> Start with [sparrow-nano-general](https://huggingface.co/sparrow-decider/sparrow-nano-general) or
+> [sparrow-micro-general](https://huggingface.co/sparrow-decider/sparrow-micro-general). The Python package warns
+> once when it loads this model.
+> [Details](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md#the-order-of-the-answers)
 
 > Independent project. Not affiliated with Google, AWS or the Strands team.
 
@@ -84,7 +91,7 @@ All numbers are from the project's
 
 | Where | Time per decision |
 |---|--:|
-| Server CPU, 1 core, 11-word message | 39 ms p50, 41 ms p95 |
+| Server CPU, 1 core, 12-word message | 39 ms p50, 41 ms p95 |
 | Server CPU, 1 core, about 180 words | 112 ms p50 |
 
 **Quality**
@@ -147,7 +154,7 @@ Independent project. Not affiliated with Google, AWS or the Strands team.
   author  = {Raja P S, Vivek},
   title   = {Sparrow Decider: decision models from 47 MB down to a few KB},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.5.0},
   url     = {https://github.com/sparrow-decider/sparrow-decider}
 }
 ```

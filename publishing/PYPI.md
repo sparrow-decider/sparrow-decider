@@ -1,6 +1,6 @@
 # Publishing `sparrow-decider` to PyPI
 
-**To release a version, follow [RELEASE-0.3.0.md](RELEASE-0.3.0.md).** This page is the one-time setup, written on
+**To release a version, follow [RELEASE-0.5.0.md](RELEASE-0.5.0.md).** This page is the one-time setup, written on
 2026-10-23 for version 0.2.0. Commands that need an
 account or a token are marked **(owner)**.
 
@@ -13,7 +13,7 @@ GitHub shows the README of `main`, and its first example must work with the vers
 3. The workflow installs the new version from PyPI and runs the README's first example.
 4. When that passes, `main` moves to the same commit.
 
-The commands are in [RELEASE-0.3.0.md](RELEASE-0.3.0.md). `tests/readme_gate.sh` is the check in step 3. CI and the build
+The commands are in [RELEASE-0.5.0.md](RELEASE-0.5.0.md). `tests/readme_gate.sh` is the check in step 3. CI and the build
 job also run it, on the wheel built from the same commit. The `pypi` environment accepts the branch `main` and tags
 that start with `v`, so the tag does not have to be on `main`.
 

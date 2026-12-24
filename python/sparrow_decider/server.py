@@ -1,12 +1,15 @@
 """A small standard-library server for one local model: POST /v1/systemone, GET /health, GET /v1/packs.
 
-It is for development and small local use. It has no authentication and no TLS: keep it on
-127.0.0.1 or put a proxy in front.
+It is for development and small local use. It has no sign-in and no TLS: keep it on 127.0.0.1
+(or ::1, the same for IPv6) or put a proxy in front. On 0.0.0.0 or :: it listens on every network
+interface, and anyone who can reach the computer can ask the model.
 """
 from __future__ import annotations
 
 import ipaddress
 import json
+import re
+import socket
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Iterable
@@ -45,6 +48,14 @@ def _hostname(netloc: str) -> str:
         return ""
 
 
+def _same(name: str) -> str:
+    """An IP address in one spelling, so that ::0001 in a Host header matches ::1 in --allow-host."""
+    try:
+        return str(ipaddress.ip_address(name))
+    except ValueError:
+        return name.rstrip(".")
+
+
 def _is_loopback(name: str) -> bool:
     try:
         return name == "localhost" or ipaddress.ip_address(name).is_loopback
@@ -52,21 +63,77 @@ def _is_loopback(name: str) -> bool:
         return False
 
 
+_NAME = re.compile(r"(?=.{1,253}$)[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?(\.[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?)*\.?")
+
+
+def _bare(host: str) -> str:
+    """'[::1]' -> '::1'. Other text is returned as it is."""
+    return host[1:-1] if host.startswith("[") and host.endswith("]") else host
+
+
+def _allowed_name(value: Any) -> str:
+    """One --allow-host value as the lower-case name to compare a Host header with. Raises ValueError."""
+    name = _bare(value.strip().lower()) if isinstance(value, str) else ""
+    try:
+        return str(ipaddress.ip_address(name))
+    except ValueError:
+        pass
+    if not _NAME.fullmatch(name) or name == ".":
+        raise ValueError(f"--allow-host takes one host name or IP address, such as desk.example.com or 192.168.1.20, "
+                         f"with no http://, port, path or space; got {value!r}")
+    return name.rstrip(".")
+
+
+def _family(host: str, port: int) -> socket.AddressFamily:
+    """IPv6 for an IPv6 address, or for a name that has no IPv4 address. IPv4 otherwise, as before."""
+    try:
+        return socket.AF_INET6 if ipaddress.ip_address(host).version == 6 else socket.AF_INET
+    except ValueError:
+        pass
+    if host:
+        try:
+            socket.getaddrinfo(host, port, socket.AF_INET, socket.SOCK_STREAM)
+        except OSError:
+            try:
+                socket.getaddrinfo(host, port, socket.AF_INET6, socket.SOCK_STREAM)
+                return socket.AF_INET6
+            except OSError:
+                pass
+    return socket.AF_INET
+
+
+def url_host(host: str) -> str:
+    """The host as it is written in a URL: an IPv6 address goes in square brackets."""
+    return f"[{host}]" if ":" in host else host
+
+
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+
 
     def handle_error(self, request, client_address):
         if not isinstance(sys.exc_info()[1], OSError):  # the client left; model errors never get here
             super().handle_error(request, client_address)
 
 
+class _Server6(Server):
+    address_family = socket.AF_INET6
+
+
 def make_server(decider: Any, host: str = "127.0.0.1", port: int = 8000, *,
                 allow_hosts: Iterable[str] | None = None) -> Server:
-    """allow_hosts: the names this server answers to. By default that is any name when `host` is a network
+    """host: an IPv4 or IPv6 address or a name. 127.0.0.1 and ::1 are this computer only; 0.0.0.0 and ::
+    are every network interface, with no sign-in.
+
+    allow_hosts: the names this server answers to. By default that is any name when `host` is a network
     address, and only this computer's own names when it is a loopback address, so that a web page that
-    points its own name at 127.0.0.1 (DNS rebinding) is refused."""
+    points its own name at 127.0.0.1 (DNS rebinding) is refused. Raises ValueError for a value that is
+    not a host name or an IP address."""
     from . import __version__
-    names = {h.lower() for h in allow_hosts} if allow_hosts else set()
+    if isinstance(allow_hosts, str):
+        allow_hosts = [allow_hosts]
+    names = {_allowed_name(h) for h in allow_hosts} if allow_hosts else set()
+    host = _bare(host.strip())
     any_host = not names and not _is_loopback(host.lower())
 
     class Handler(BaseHTTPRequestHandler):
@@ -93,7 +160,7 @@ def make_server(decider: Any, host: str = "127.0.0.1", port: int = 8000, *,
             """Refuses what a web page of another site can make the user's browser send."""
             host = self.headers.get("host", "")
             name = _hostname(host)
-            if not (any_host or not host or name in names or _is_loopback(name)):
+            if not (any_host or not host or _same(name) in names or _is_loopback(name)):
                 self._error(421, "bad_host", f"this server does not answer for host {name!r}. "
                             "Use http://127.0.0.1, or start it with --allow-host NAME", close=True)
                 return True
@@ -149,4 +216,4 @@ def make_server(decider: Any, host: str = "127.0.0.1", port: int = 8000, *,
         def log_message(self, *args):
             pass
 
-    return Server((host, port), Handler)
+    return (_Server6 if _family(host, port) == socket.AF_INET6 else Server)((host, port), Handler)

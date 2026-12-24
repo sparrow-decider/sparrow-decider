@@ -54,6 +54,6 @@ See [docs/quickstart/pico.md](../docs/quickstart/pico.md).
 ## Hardware used
 
 - **Static models (micro, nano):** one RTX 4090 (about 20-30 min per run, several runs in parallel)
-  or an Apple M4 Pro.
+  or a Mac with an Apple GPU.
 - **Encoder tiers and teacher labelling:** RTX 4090s rented on vast.ai.
 - **Sweeps:** `remote/sweep_*.sh` are the sweeps behind the ablations in the report.

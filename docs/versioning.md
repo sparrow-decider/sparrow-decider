@@ -28,7 +28,7 @@ d = connect("sparrow-nano-general-v1.1")
 
 ## Platforms
 
-- **Python:** 3.10 or newer. We drop a version in a minor release, after its upstream support ends.
+- **Python:** 3.10 or newer. We drop a version in a minor release, after the Python project stops supporting it.
 - **Systems:** Linux and macOS are tested on every change. A Windows job was added with 0.3.0. Windows is
   not a supported platform until that job has a passing record.
 - **Dependency:** numpy 1.22 or newer. The integrations are optional.

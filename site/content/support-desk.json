@@ -6,33 +6,45 @@
   "desk.route.labels1000",
   "desk.route.alone1000"
  ],
- "honest": "With 200 or more labelled messages, the word-count classifier did as well or better. The desk can compare both on your messages and tells you which one won. These messages were typed by people playing customers of one made-up store, so expect lower scores on real mail.",
+ "honest": "With 200 or more labelled messages, the word-count classifier did as well or better. The desk can compare both on your messages and tells you which one won. We have not run an embedding lookup on these messages; on another test with no labels it was right on 414 to 428 of 600 requests where nano was right on 300. These messages were typed by people playing customers of one made-up store, so expect lower scores on real mail.",
  "table_title": "Right team out of ten, on 1,002 role-played messages",
  "table_head": [
   "Labelled messages",
   "Sparrow nano, right",
-  "Word-count classifier, right"
+  "Word-count classifier, right",
+  "Embedding lookup, right"
  ],
  "table": [
   [
    "0",
    "54.3%",
-   "Cannot start without labels"
+   "Cannot start without labels",
+   "Not run on these messages"
+  ],
+  [
+   "50",
+   "65.2%",
+   "57.3%",
+   "Not run"
   ],
   [
    "200",
    "77.2%",
-   "80.5%"
+   "80.5%",
+   "Not run"
   ],
   [
    "1,000",
    "87.7%",
-   "90.2%"
+   "90.2%",
+   "Not run"
   ]
  ],
  "table_facts": [
+  "desk.route.labels50",
   "desk.route.labels200",
-  "desk.ready.new"
+  "desk.ready.new",
+  "loss.edge.embed"
  ],
  "example": {
   "message": "I forgot my password and the reset email never arrives",

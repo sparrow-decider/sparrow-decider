@@ -1,7 +1,7 @@
 {
  "_note": "Site settings, then the approved facts. Facts are written by www/_build/sync_facts.py; do not edit them here.",
  "name": "Sparrow Decider",
- "released_version": "0.3.0",
+ "released_version": "0.5.0",
  "install": "pip install sparrow-decider",
  "independence": "Independent project. Not affiliated with Google, AWS or the Strands team.",
  "repo": "https://github.com/sparrow-decider/sparrow-decider",
@@ -10,15 +10,15 @@
  "huggingface": "https://huggingface.co/sparrow-decider",
  "email": "vivek@sparrowdecider.com",
  "site": "https://sparrowdecider.com/",
- "facts_updated": "2026-12-23",
+ "facts_updated": "2026-12-24",
  "facts": {
   "edge.pkg.version": {
-   "wording": "Version 0.3.0 is on PyPI: pip install sparrow-decider",
-   "value": "0.3.0",
+   "wording": "Version 0.5.0 is on PyPI: pip install sparrow-decider",
+   "value": "0.5.0",
    "unit": null,
    "label": "SOURCED",
    "n": null,
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "files": []
   },
   "edge.pkg.size": {
@@ -27,7 +27,7 @@
    "unit": "MB",
    "label": "SOURCED",
    "n": null,
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "files": []
   },
   "edge.pkg.vs_numpy": {
@@ -485,24 +485,6 @@
    "date": "2026-12-22",
    "files": []
   },
-  "route.bedrock.tie": {
-   "wording": "On 740 test prompts choosing between Nova Lite and Nova Pro, our fine-tuned router matched Amazon Bedrock Intelligent Prompt Routing's quality at the same cost (0.855 vs 0.853, 95% CI of the difference -0.015 to 0.018). It did not beat it. A prompt-length rule and a TF-IDF model tied too.",
-   "value": "0.855 vs 0.853",
-   "unit": "quality",
-   "label": "MEASURED",
-   "n": 740,
-   "date": "2026-12-16",
-   "files": []
-  },
-  "route.auroc": {
-   "wording": "In the same test our router ranked prompts with an AUROC of 0.781; the others we ran scored 0.55 to 0.72.",
-   "value": 0.781,
-   "unit": "AUROC",
-   "label": "MEASURED",
-   "n": 740,
-   "date": "2026-12-16",
-   "files": []
-  },
   "route.latency.ours": {
    "wording": "Our router added about 12.5 ms p50 per prompt, one at a time, on an L40S.",
    "value": 12.5,
@@ -512,17 +494,8 @@
    "date": "2026-12-16",
    "files": []
   },
-  "route.latency.hosted": {
-   "wording": "Measured from our client over the network: Bedrock Intelligent Prompt Routing added a median 73 ms (95% CI 25 to 108), a Nova Micro classifier call took 593 ms p50 and a Claude Haiku 4.5 classifier call took 826 ms p50.",
-   "value": "73 / 593 / 826",
-   "unit": "ms",
-   "label": "MEASURED",
-   "n": "150 (IPR), 740 (classifiers)",
-   "date": "2026-12-16",
-   "files": []
-  },
   "route.homeground": {
-   "wording": "On a four-level difficulty task, a router we fine-tuned scored 0.929 against 0.841 for the next of 11 open-weight routers (difference 0.088, 95% CI 0.009 to 0.168). We trained on labels made the same way as the test labels, and the others ran without training.",
+   "wording": "On a small four-level difficulty test, a router we fine-tuned scored 0.929 against 0.841 for the next of 11 open-weight routers. When we trained it again it scored 0.920, and the lead was no longer clear of zero (95% CI 0.000 to 0.159). We trained on labels made the same way as the test labels, and the others ran without training.",
    "value": "0.929 vs 0.841",
    "unit": "accuracy",
    "label": "MEASURED",
@@ -906,6 +879,159 @@
    "label": "SOURCED",
    "n": 1,
    "date": "2026-11-26",
+   "files": []
+  },
+  "kit.vs.vllm.c1": {
+   "wording": "One at a time, a four-question request took 11.7 to 11.9 ms on our server and 45 to 47 ms on Strands Decider's own vLLM server, with the same model on the same L40S.",
+   "value": "11.7-11.9 vs 45-47",
+   "unit": "ms p50",
+   "label": "MEASURED",
+   "n": "20 s per point, 2 rounds",
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.vs.vllm.peak": {
+   "wording": "At its peak our server finished 283 requests a second and the vLLM server 96 to 99.",
+   "value": "283.5 vs 95.9-99.0",
+   "unit": "requests/s",
+   "label": "MEASURED",
+   "n": "20 s per point, 2 rounds",
+   "date": "2026-12-23",
+   "files": []
+  },
+  "loss.kit.vs.vllm.shared": {
+   "wording": "When every request repeats the same 1,000-token state, the vLLM server's cache wins under load: with 32 requests in flight it finished 74 to 80 a second and ours 44. By default our server keeps no cache between requests, and with a repeated state of about 2,000 tokens it was slower even one at a time: 60 ms against 55 to 58 ms.",
+   "value": "44 vs 74-80",
+   "unit": "requests/s",
+   "label": "MEASURED",
+   "n": "20 s per point, 2 rounds",
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.vs.vllm.parity": {
+   "wording": "On 500 reference questions our server gave the reference answer on 99.2% and the vLLM server on 99.4%.",
+   "value": "0.992 vs 0.994",
+   "unit": "top-1 agreement",
+   "label": "MEASURED",
+   "n": 500,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "loss.kit.audio": {
+   "wording": "Our server does not accept audio yet. It answers audio requests with an error instead of ignoring the sound.",
+   "value": null,
+   "unit": null,
+   "label": "MEASURED",
+   "n": 56,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.image.parity": {
+   "wording": "On 118 image questions our server gave the same answer as the open model's Python code every time.",
+   "value": "118 of 118",
+   "unit": "same answer",
+   "label": "MEASURED",
+   "n": 118,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.desk.labels0": {
+   "wording": "With no labelled messages, the larger open model (Gemma 4 E2B decision model) sent 80.8% of 1,002 role-played support messages to the right one of ten teams.",
+   "value": 80.8,
+   "unit": "percent right",
+   "label": "MEASURED",
+   "n": 1002,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.desk.labels200": {
+   "wording": "Fine-tuned on 200 labelled messages it was right on 87.7%. The word-count classifier with the same labels was right on 80.5%.",
+   "value": "87.7 vs 80.5",
+   "unit": "percent right",
+   "label": "MEASURED",
+   "n": 1002,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.desk.labels1000": {
+   "wording": "Fine-tuned on 1,000 labelled messages it was right on 92.7%. The word-count classifier with the same labels was right on 90.2%.",
+   "value": "92.7 vs 90.2",
+   "unit": "percent right",
+   "label": "MEASURED",
+   "n": 1002,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "loss.kit.desk.confident": {
+   "wording": "Without fine-tuning, the larger model was wrong on 8.2% of the answers it gave a probability of 0.9 or more. Set your cut-off on your own messages.",
+   "value": 8.2,
+   "unit": "percent wrong",
+   "label": "MEASURED",
+   "n": 636,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.pack.support": {
+   "wording": "One starter pack has a first result: the support pack's own seven-team question was right on 71.6% of 721 role-played messages, with no fine-tuning.",
+   "value": 71.6,
+   "unit": "percent right",
+   "label": "MEASURED",
+   "n": 721,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "loss.edge.order": {
+   "wording": "When we changed only the order of the answers, tiny changed its pick on 34.5% of 200 questions and small on 29.0%. nano and micro changed none.",
+   "value": "34.5 and 29.0",
+   "unit": "percent of answers",
+   "label": "MEASURED",
+   "n": 200,
+   "date": "2026-12-23",
+   "files": []
+  },
+  "kit.vs.vllm.tuned": {
+   "wording": "We then ran the vLLM server in four configurations, three of them tuned in its favour. For requests that do not repeat a long state the gap stayed: a four-question request took 12.7 ms on ours and 42.3 ms on the quickest vLLM run, and the peak was 283 requests a second against 98.",
+   "value": "12.7 vs 42.3-42.4; 283-285 vs 97-98",
+   "unit": "ms p50; requests/s",
+   "label": "MEASURED",
+   "n": "20 s per point, 2 rounds, 4 vLLM configurations",
+   "date": "2026-12-24",
+   "files": []
+  },
+  "loss.kit.vs.vllm.single": {
+   "wording": "With one question per request the lead is smaller: 9.4 ms on ours against 15 to 16 ms on the vLLM server. The larger gap is for requests that ask several questions at once.",
+   "value": "9.4 vs 15.2-16.3",
+   "unit": "ms median",
+   "label": "MEASURED",
+   "n": 200,
+   "date": "2026-12-24",
+   "files": []
+  },
+  "kit.cache.shared": {
+   "wording": "With the state cache switched on (it is off by default), the repeated 1,000-token case went from 45 requests a second to 214 with 32 in flight. The vLLM server did 50 to 55 on that machine, and 70 to 80 on the two machines we had used before.",
+   "value": "214 vs 45 vs 50-55",
+   "unit": "requests/s",
+   "label": "MEASURED",
+   "n": "20 s per point, 2 rounds",
+   "date": "2026-12-24",
+   "files": []
+  },
+  "loss.kit.cache": {
+   "wording": "The state cache is off by default and only helps when a whole state repeats. With more distinct states than fit in its memory limit the gain shrank to 53 to 55 requests a second against 46 without it, and with half the traffic sharing a state it was 72 to 82 against 47 to 51. Switching it on can move a probability by up to about 0.025, about as much as batching does.",
+   "value": "53-55 vs 46; 72-82 vs 50",
+   "unit": "requests/s",
+   "label": "MEASURED",
+   "n": "20 s per point",
+   "date": "2026-12-24",
+   "files": []
+  },
+  "loss.edge.embed": {
+   "wording": "With no labelled examples, a simpler free method does better than nano on the same 18 unfamiliar subjects. Picking the answer whose description is closest to the message in an open embedding model of about 30 MB was right on 414 of 600 requests, and on 428 with the answer's name added. sparrow-nano-general was right on 300. On the intent test it was right on 349 to 351 of 544, against 320.",
+   "value": "300 vs 414 to 428",
+   "unit": "of 600",
+   "label": "MEASURED",
+   "n": 600,
+   "date": "2026-12-23",
    "files": []
   },
   "ratio.own.engine": {

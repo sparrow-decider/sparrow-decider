@@ -5,15 +5,18 @@ What each released model is, what it was trained on and where it fails. For the 
 
 ## Released models
 
-| ID | Tier | Size | Base weights | Training data | Intended use |
-|---|---|---|---|---|---|
-| `sparrow-nano-general-v1.1` | nano | 2.2 MB | potion-base-8M (PCA to 128-d, 16k vocab) | general decision mix + robot | short text decisions on any device (3.8 ms on ESP32-S3) |
-| `sparrow-nano-robot-v1.2` | nano | 1.11 MB | potion-base-8M (PCA to 128-d, 8k vocab) | general decision mix + robot, key-value number pooling | decisions over sensor readings and operator commands (3.5 ms on ESP32-S3) |
-| `sparrow-micro-general-v1.1` | micro | 7.6 MB | potion-base-8M (full vocab, 256-d) | general decision mix + robot | broader text decisions |
-| `sparrow-tiny-general-v1.0` | tiny | 17.9 MB | Ettin encoder 32M | general decision mix | text decisions at a middle size |
-| `sparrow-small-general-v1.0` | small | 47 MB | Ettin encoder 68M | general decision mix | the most general tier |
-| `sparrow-pico-rover-v1.1` | pico | ~2 KB per question (501 parameters) | none | 3,000 states labelled by the public Strands Decider 2B | example compiled model for `c/examples/specs/rover.json` (9.3 µs on ESP32-S3) |
+| ID | Tier | Status | Size | Base weights | Training data | Intended use |
+|---|---|---|---|---|---|---|
+| `sparrow-nano-general-v1.1` | nano | Released | 2.2 MB | potion-base-8M (PCA to 128-d, 16k vocab) | general decision mix + robot | short text decisions on any device (3.8 ms on ESP32-S3) |
+| `sparrow-nano-robot-v1.2` | nano | Released | 1.11 MB | potion-base-8M (PCA to 128-d, 8k vocab) | general decision mix + robot, key-value number pooling | decisions over sensor readings and operator commands (3.5 ms on ESP32-S3) |
+| `sparrow-micro-general-v1.1` | micro | Released | 7.6 MB | potion-base-8M (full vocab, 256-d) | general decision mix + robot | broader text decisions |
+| `sparrow-tiny-general-v1.0` | tiny | **Experimental** | 17.9 MB | Ettin encoder 32M | general decision mix | trying a middle size; not for work you rely on |
+| `sparrow-small-general-v1.0` | small | **Experimental** | 47 MB | Ettin encoder 68M | general decision mix | trying the largest size; not for work you rely on |
+| `sparrow-pico-rover-v1.1` | pico | Released | ~2 KB per question (501 parameters) | none | 3,000 states labelled by the public Strands Decider 2B | example compiled model for `c/examples/specs/rover.json` (9.3 µs on ESP32-S3) |
 
+- **Experimental** means tiny and small: their answer can change when only the order of the answers changes. On 200
+  questions, each asked in four orders, tiny changed its pick on 34.5% and small on 29.0%; nano and micro changed
+  none ([Limits](limits.md#the-order-of-the-answers)). The Python package warns once when it loads either of them.
 - **Teacher:** the text models learned from a larger model. The teacher was my own unofficial fine-tune of a 4B
   model, made with the open source Strands Decider project. It is not one of that project's releases. The
   pico rover example was taught by the public Strands Decider 2B.
@@ -40,7 +43,7 @@ Two projects by the same author. Neither is part of the Python package.
 
 | Project | What it decides | Model | Runs on | Links |
 |---|---|---|---|---|
-| **Ezhuthu** | which candidate fill fits a gap in a damaged Tamil inscription, or none | `ezhuthu-sparrow-decider-2b`, a 2B fine-tune | GPU, or slowly on a CPU | [live app](https://ezhuthu.sparrowdecider.com), [model](https://huggingface.co/sparrow-decider/ezhuthu-sparrow-decider-2b), [code](https://github.com/Vivek0712/ezhuthu) |
+| **Ezhuthu** | which candidate fill fits a gap in a damaged Tamil inscription, or none | `ezhuthu-sparrow-decider-2b`, a 2B fine-tune | GPU, or slowly on a CPU | [app](https://ezhuthu.sparrowdecider.com), [model](https://huggingface.co/sparrow-decider/ezhuthu-sparrow-decider-2b), [code](https://github.com/Vivek0712/ezhuthu) |
 | **Drone** | `continue`, `hold`, `land` or `abort`, from five readings | pico, 1,540 parameters, about 6 KB, compiled from written rules | tested on a computer only | [site](https://drone.sparrowdecider.com), [code and results](../examples/drone/README.md) |
 
 ### ezhuthu-sparrow-decider-2b
@@ -68,12 +71,16 @@ editors supplied. That is expert judgement, and it may not be what the stone sai
 | Highest score possible, because the right text is not always among the three | 249 of 413 (60.3%) |
 
 - On an older 60-gap test in a request format it was not trained on, it matched 24. A general hosted model matched 27.
-- The live app also sends hard gaps to a second LLM. That full setup has not been scored on the 413 gaps.
+- The app also sends hard gaps to a second LLM. That full setup has not been scored on the 413 gaps.
+- The app's hosted copy of this model was taken down on 21 December 2026, so the app page may not be using it now.
+  The model itself is still on Hugging Face.
 - Weights: Apache-2.0. Training texts come from the [DHARMA project](https://dharmalekha.info) (ERC grant 809994) and the
   editors of each edition, mostly CC BY-SA 4.0.
 
 ## Limitations
 
+- **Order of the answers:** tiny and small can change their pick when the answers are listed in another order.
+  nano and micro cannot: they score each answer on its own.
 - **Static tiers (pico aside):** micro and nano pool words without order, so negation and long
   multi-step reasoning are weak.
 - **Language:** the Sparrow models are English only. Normalisation is exact for Latin scripts.

@@ -1,8 +1,8 @@
 # Sparrow Decider
 
-> Small open source models that answer fixed questions (yes/no, pick one, score) with a probability for each answer. They run inside your own program on a CPU, with no server, account or network. They work beside an LLM: they take small decisions with a known list of answers.
+> Sparrow is a decision model small enough to call like a function: you write the question and the answers you allow, and it picks one, with a probability for each, inside your own program. It is open source, runs on a CPU and needs no server, account or network. An LLM writes text. A decision model chooses from the answers you give it.
 
-Released version: 0.3.0. Independent project. Not affiliated with Google, AWS or the Strands team.
+Released version: 0.5.0. Independent project. Not affiliated with Google, AWS or the Strands team.
 
 Install: `pip install sparrow-decider`
 
@@ -30,22 +30,24 @@ Rules for good use:
 - English only. The bundled models read the first 512 tokens.
 - `value` is None when the model is unsure. `or_else(x)` gives your fallback.
 - `connect("http://...")` makes the same calls against a server.
-- Not released yet: the GPU kit for documents, images and audio.
+- In development, and not installable: a server for larger open decision models on your own GPU, and tools around it (console, packs, routers, gateway, Loop).
+- We do not host anything. There is no Sparrow cloud, account or API key.
 
 ## Pages
 
 - [Use cases](https://sparrowdecider.com/use-cases/)
 - [Models](https://sparrowdecider.com/models/)
-- [Quickstart](https://sparrowdecider.com/quickstart/)
 - [Benchmarks](https://sparrowdecider.com/benchmarks/)
 - [Limits](https://sparrowdecider.com/limits/)
-- [For your cloud](https://sparrowdecider.com/kit/)
-- [Pricing](https://sparrowdecider.com/pricing/)
+- [Open and paid](https://sparrowdecider.com/pricing/)
+- [Quickstart](https://sparrowdecider.com/quickstart/)
 - [How it works](https://sparrowdecider.com/how-it-works/)
 - [Guide](https://sparrowdecider.com/guide/)
 - [FAQ](https://sparrowdecider.com/faq/)
 - [About](https://sparrowdecider.com/about/)
 - [Contact](https://sparrowdecider.com/contact/)
+- [Server, in development and not installable](https://sparrowdecider.com/server/)
+- [Tools, in development and not installable](https://sparrowdecider.com/tools/)
 
 ## Source
 

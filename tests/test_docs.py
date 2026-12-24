@@ -26,8 +26,8 @@ def url():
 
 
 @pytest.mark.parametrize("path,want", [
-    ("README.md", ["refunds 0.9795", "billing | right now | None"]),
-    ("docs/quickstart/python.md", ["refunds 0.9795", "right now 1.7702", "True 0.3803", "escalated", "dock"]),
+    ("README.md", ["refunds 0.9782", "unsure, top answer: feature_request 0.5305", "billing | right now | None"]),
+    ("docs/quickstart/python.md", ["refunds 0.9795", "unsure, top answer: feature_request 0.5305", "right now 1.7702", "True 0.3803", "escalated", "dock"]),
     ("docs/versioning.md", []),
     ("docs/quickstart/agents.md", ["weather ask_the_llm", "billing\n", "small-model"])])
 def test_python_blocks(path, want, url, capsys, monkeypatch):
@@ -46,7 +46,7 @@ def test_python_blocks(path, want, url, capsys, monkeypatch):
     for text in want:
         assert text in out, out
     if path == "README.md":
-        assert ns["r"].value == "refunds" and ns["r"].probability == 0.9795
+        assert ns["r"].value == "refunds" and ns["r"].probability == 0.9782
 
 
 def _tracked(*patterns):

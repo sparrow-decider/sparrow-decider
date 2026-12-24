@@ -92,7 +92,10 @@ for p in ("index.html", "models/index.html", "architecture/index.html", "benchma
 
 # Wording. "calibrated", "fastest" and similar may appear only where the text says we do not claim them.
 NEVER = ["revolutionary", "production-ready", "enterprise-grade", "blazing", "state of the art", "self-healing", "hallucinat", "ROI", "payback",
-         "seamless", "Omni", "[edge.", "[kit.", "[loss."]
+         "seamless", "Omni", "[edge.", "[kit.", "[loss.",
+         "the kit", "The kit", "kit's", "Sparrow Edge", "Sparrow Cloud", "For your cloud"]
+# On pages only: retired product words, and a comparison that waits for a disclosure. The price list of the calculator may name these services.
+PAGE_NEVER = ["platform", "Bedrock", "Haiku", "Preview", "Edge"]
 if "--never" in sys.argv:       # a file with more words, one per line
     NEVER += Path(sys.argv[sys.argv.index("--never") + 1]).expanduser().read_text().split("\n")[:-1]
 CAREFUL = {"fastest": ("not claim", "do not call", "Is it the fastest"), "calibrated": ("do not", "Uncalibrated", "uncalibrated", "claim this"), "best": ("best guess", "best,", "[best", "`best`", "best done", ".best", "best_guess", " best ", '"best"')}
@@ -100,7 +103,7 @@ for u, t in TEXT.items():
     src = (WWW / u.lstrip("/") / "index.html" if u.endswith("/") else WWW / u.lstrip("/")).read_text()
     if not src.isascii():
         bad.append((u, "not ASCII", sorted({c for c in src if ord(c) > 127})))
-    for w in NEVER:
+    for w in NEVER + PAGE_NEVER:
         if re.search(rf"(?<![\w.]){re.escape(w)}", t):
             bad.append((u, "banned words", w))
     for w, ok in CAREFUL.items():

@@ -2,6 +2,7 @@
 """Draw every share picture of this site. Needs playwright.
 
     python3.10 og.py LAUNCH_DIR [--final]     # LAUNCH_DIR holds the brand and cards folders
+    python3.10 og.py LAUNCH_DIR --final --only og-server    # one picture
 
 --final leaves out the DRAFT stamp. The wording of og, og-limits and og-use-cases comes from the launch cards.
 """
@@ -28,9 +29,9 @@ CARDS = {
                          'r = choose(message, "Which tool fits this request?", tools)',
                          'print(r.or_else("ask a person"), round(r.probability, 2))', "", "refunds 0.98"],
                 "caption": f"Version {CONF['released_version']}"},
-    "og-kit": {"kind": "split", "theme": "dark", "tag": "The kit, in development", "title": "Decision models that run in your own cloud",
-               "left": ["Being built", ["Text and documents", "Images and audio", "A console to test decisions"]],
-               "right": ["Not ready yet", ["You cannot install it", "No published price", "No security certification"]]},
+    "og-server": {"kind": "split", "theme": "dark", "tag": "The server, in development", "title": "A faster server for open decision models",
+                  "left": ["Measured", ["Against one other server", "On one kind of GPU", "With the cases it loses"]],
+                  "right": ["Missing", ["You cannot install it yet", "No licence and no price", "No container image"]]},
 }
 CPU = FACTS["edge.cpu.nano_general"]
 assert "0.67 ms" in CPU["wording"]
@@ -51,7 +52,10 @@ CARDS |= {
 with sync_playwright() as p, tempfile.TemporaryDirectory() as t:
     b = p.chromium.launch()
     page = b.new_page(viewport={"width": 1200, "height": 630})
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     for name, card in CARDS.items():
+        if only and name != only:
+            continue
         html = mc.ms.frame(card, 1200, 630, mc.inner(card, 1200, 630), "--final" not in sys.argv).replace("</head>", "").replace("<body>", mc.EXTRA + "<style>.card .fam.six{grid-template-columns:repeat(4,1fr)}</style><body>", 1)
         f = Path(t) / f"{name}.html"
         f.write_text(mc.absolute(html))

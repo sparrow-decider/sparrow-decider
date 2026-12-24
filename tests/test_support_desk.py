@@ -311,11 +311,63 @@ def test_advice_names_the_better_method():
     assert D.advice(good, good, "word counts")[0] == "similar"
 
 
-def test_comparison_needs_scikit_learn_only_when_asked(monkeypatch, small):
+def test_comparison_works_without_scikit_learn(monkeypatch, small, tmp_path, capsys):
     monkeypatch.setitem(sys.modules, "sklearn", None)
     monkeypatch.setitem(sys.modules, "sklearn.feature_extraction.text", None)
     m, t = labelled(60)
-    assert D.tune_desk(small.router, m, t, small.folder)["comparison"] is None
+    c = D.tune_desk(small.router, m, t, small.folder)["comparison"]
+    assert c["made_with"] == "numpy (wordcount.py)" and set(c["methods"]) == {"tuned Sparrow", "word counts", "letter groups"}
+    assert c["methods"]["word counts"]["right"] >= 0.9, "the made-up messages differ by one word, which word counts can learn"
+    assert c["verdict"] in ("similar", "sparrow", "word counts")
+    path = tmp_path / "labelled.csv"
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows([("message", "team"), *zip(m, t)])
+    settings = tmp_path / "desk.json"
+    settings.write_text(json.dumps(SMALL))
+    assert D.main(["compare", str(path), "--settings", str(settings), "--data", str(tmp_path / "none")]) == 0
+    out = capsys.readouterr().out
+    assert "word counts" in out and "letter groups" in out and "made with numpy (wordcount.py)" in out
+
+
+def test_word_counts_in_numpy_learn_and_give_probabilities():
+    from wordcount import WordCounts, letter_features, word_features
+    assert word_features("My parcel is LATE, a") == ["my", "parcel", "is", "late", "my parcel", "parcel is", "is late"]
+    assert letter_features("ab") == [" a", "ab", "b ", " ab", "ab ", " ab "]
+    m, t = labelled(90)
+    y = np.array([list(WORDS).index(x) for x in t])
+    for letters in (False, True):
+        model = WordCounts(letters=letters).fit(m[:60], y[:60], teams=3)
+        p = model.predict_proba(m[60:] + ["", "zzzz qqqq"])
+        assert p.shape == (32, 3) and np.allclose(p.sum(1), 1) and (p >= 0).all()
+        assert (p[:30].argmax(1) == y[60:]).mean() >= 0.9
+        assert np.allclose(p[30], p[31]), "a message with no known word gets the same answer as an empty one"
+        assert (model.predict(m[60:]) == p[:30].argmax(1)).all()
+    with pytest.raises(ValueError):
+        WordCounts().fit(["a b"], [-1])
+    one = WordCounts().fit(["refund please", "refund now"], [1, 1], teams=3).predict_proba(["refund"])
+    assert one.argmax() == 1 and one.shape == (1, 3), "a team with no example is still a column"
+
+
+def test_word_counts_in_numpy_agree_with_scikit_learn():
+    pytest.importorskip("sklearn")
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from wordcount import WordCounts
+    with open(os.path.join(EX, "extra-messages.csv"), encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["team"] and r["team"] != D.NO_TEAM]
+    names = sorted({r["team"] for r in rows})
+    m, y = [r["message"] for r in rows], np.array([names.index(r["team"]) for r in rows])
+    test = np.arange(len(y)) % 4 == 0
+    tr, te = [x for x, k in zip(m, test) if not k], [x for x, k in zip(m, test) if k]
+    mine = WordCounts().fit(tr, y[~test], len(names)).predict(te)
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", FutureWarning)
+        sk = make_pipeline(TfidfVectorizer(sublinear_tf=True, ngram_range=(1, 2)), LogisticRegression(C=100, max_iter=2000))
+        theirs = sk.fit(tr, y[~test]).predict(te)
+    assert (mine == theirs).mean() >= 0.93, "same recipe, another solver: nearly every pick is the same"
+    assert abs(int((mine == y[test]).sum()) - int((theirs == y[test]).sum())) <= 4
 
 
 def test_word_count_recipe_and_comparison(small, monkeypatch, capsys):

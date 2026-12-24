@@ -11,7 +11,6 @@ attends over the pairs by similarity to the line they sit on, which binds "zone_
 """
 from __future__ import annotations
 
-import json
 import math
 import re
 from typing import Any
@@ -19,20 +18,13 @@ from typing import Any
 import numpy as np
 
 from .engine import gelu, softmax
+from .questions import content as _content
 from .wordpiece import WordPiece
 
 KINDS = {"noul": 0, "choice": 1, "score": 2}
 MAX_PAIRS = 16
 # key [:=] number [%]; the key may be preceded on the line by a label ("zone_a: dirt_level=34")
 _KV = re.compile(r"([A-Za-z][A-Za-z0-9_ .\-]{0,40}?)\s*[:=]\s*(-?\d+(?:\.\d+)?)\s*(%?)")
-
-
-def _content(c: Any) -> str:
-    if c is None:
-        return ""
-    if isinstance(c, str):
-        return c.strip()
-    return json.dumps(c, indent=2, ensure_ascii=False)
 
 
 def kv_pairs(text: str, max_pairs: int = MAX_PAIRS) -> list[tuple[str, str, float]]:

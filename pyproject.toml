@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sparrow-decider"
-version = "0.3.0"
+version = "0.5.0"
 description = "A decision step inside any software: ask a fixed question, get one of your answers and a probability. Runs in your own process on a CPU, with numpy as the only dependency."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -93,7 +93,7 @@ def test_closed_pipe_is_quiet(args):
     assert p.stderr == "" and p.returncode == 141
 
 
-@pytest.mark.parametrize("verb", ["ask", "demo", "doctor", "serve", "mcp", "models"])
+@pytest.mark.parametrize("verb", ["ask", "demo", "bench", "eval", "tune", "doctor", "serve", "mcp", "models"])
 def test_every_verb_has_examples(verb):
     r = run(verb, "--help")
     assert r.returncode == 0 and "examples:\n  " in r.stdout and f"sparrow-decider {verb}" in r.stdout.split("examples:")[1]

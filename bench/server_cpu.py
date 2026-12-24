@@ -1,5 +1,8 @@
 """Time per decision on a server CPU, one thread, every request different. Linux only.
 
+This is the script behind the published times (results/server-cpu-c7i-large.json). To time the same
+workload on your own machine, macOS or Linux, with nothing to download, run: sparrow-decider bench
+
 Run in a clean venv: pip install sparrow-decider && python bench/server_cpu.py
 Downloads three models from Hugging Face into /opt (needs write access).
 """
@@ -11,7 +14,7 @@ import sparrow_decider,numpy
 from importlib.metadata import version
 cpu=[l.split(":")[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")][0]
 out={"cpu":cpu,"version":version("sparrow-decider"),"numpy":numpy.__version__,"python":platform.python_version(),"threads":1,"import_s":round(imp,3),"models":{}}
-short="I was charged twice for order 1182, I want my money back"
+short="I was charged twice for order 1182, I want my money back"  # 12 words; the key below says 11, a miscount kept so old and new result files match
 long=" ".join(["Hello, I placed an order last week and the tracking page has not changed since Monday."]*12)
 q={"t":{"type":"choice","instructions":"Which team should handle this ticket?","criteria":{"billing":"charges, invoices and refunds","technical":"errors, crashes and bugs","account":"login, password and profile","sales":"plans, pricing and upgrades"}}}
 def run(d,s,n):

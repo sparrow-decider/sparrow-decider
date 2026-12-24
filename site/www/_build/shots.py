@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Screenshots and layout checks in headless Chromium. Needs playwright. Output: site/www/_shots (not committed).
 
-    python3.10 site/www/_build/shots.py [--pages home,kit] [--theme light] [--width 390]
+    python3.10 site/www/_build/shots.py [--pages home,server] [--theme light] [--width 390]
 """
 import argparse
 import functools

@@ -1,4 +1,4 @@
-Every Python and terminal sample below that shows an output was run on 2026-12-23 with version 0.3.0 on a Mac. The output is what it printed, with timings removed. The two C samples were run from a clone of the repository.
+Every Python and terminal sample below that shows an output was run on 2026-12-24 with version 0.5.0 on a Mac. The output is what it printed, with timings removed. The two C samples were run from a clone of the repository.
 
 Code written for 0.2.0, with `Decider.load()` and `ask()`, keeps working. [Several questions at once](#ask-several-questions-about-one-text) still uses `ask`.
 
@@ -70,11 +70,11 @@ Start with pick one. The small open source models are near chance on general yes
 | nano-general | 2.2 MB | Text | CPU, ESP32-S3 | Open source, in the package |
 | nano-robot | 1.11 MB | Text with sensor readings | CPU, ESP32-S3 | Open source, in the package |
 | micro-general | 7.6 MB | Text | CPU | Open source, separate download |
-| tiny-general | 17.9 MB | Text | CPU | Open source, separate download |
-| small-general | 47 MB | Text | CPU | Open source, separate download |
-| The kit | Larger models, built on Google Gemma 4 open weights | Text, then documents, images and audio | A GPU in your own cloud account | **In development** |
+| tiny-general | 17.9 MB | Text | CPU | Open source, separate download, experimental |
+| small-general | 47 MB | Text | CPU | Open source, separate download, experimental |
+| The server | For larger open models, built on Google Gemma 4 open weights | Text, documents and images | Your own GPU | **In development.** You cannot install it yet |
 
-The kit's models are built on Google's work, but this project is not affiliated with Google.
+Those larger models are built on Google's work, but this project is not affiliated with Google.
 
 A larger model is not always better at your question. Test two sizes on your own examples before you choose.
 
@@ -95,7 +95,8 @@ A larger model is not always better at your question. Test two sizes on your own
 |---|---|
 | Writing, summarising, conversation, long reasoning | An LLM |
 | Exact rules, such as "refunds over 500 need approval" | An if-statement. It is right every time |
-| One question that never changes, with plenty of labelled data | A trained classifier. It may be simpler and more accurate |
+| One question that never changes, with about 200 labelled examples or more | A word-count classifier. On our role-played support test it did as well or better from 200 labels on: 80.5% against 77.2% for tuned nano |
+| No labelled examples, and about 30 MB is fine | An embedding lookup. On our test it was right on 414 to 428 of 600 requests, where nano-general was right on 300 |
 | General yes/no judgement | A larger model or an LLM |
 | Low volume, and your data may leave your systems | A small hosted LLM or a hosted decision API. It will usually cost less than running a GPU |
 | Approving or blocking dangerous commands | Hard rules and a person. Do not use the small models for this |
@@ -106,9 +107,10 @@ A larger model is not always better at your question. Test two sizes on your own
 
 | Test | Result | Conditions |
 |---|---|---|
-| Sending requests to one of 18 subjects it was not trained on | nano-general is right on 300 of 600. When its top answer has a probability of 0.9 or more it is right on 70 of 72 | Amazon MASSIVE, English |
+| Sending requests to one of 18 subjects it was not trained on | nano-general is right on 300 of 600. At a cut-off of 0.9 it answers 72 of the 600 and is right on 70 of those 72 | Amazon MASSIVE, English |
+| The same 600 requests, embedding lookup with no training | Right on 414 to 428 of 600, so ahead of nano-general | An open embedding of about 30 MB. One run each, accuracy only |
 | The same test, all five downloadable text models | 0.37 to 0.67 right, against 0.86 for the open 2B model | 600 requests |
-| Mixed public tasks | nano-general gets 122 of 231 right. The open 2B model gets 180 | JevBench public tasks, our own local scoring, not leaderboard scores |
+| Mixed public tasks | nano-general gets 122 of 231 right. The open 2B model gets 180 | JevBench, a public set of test tasks for decision models. Our own local scoring, not leaderboard scores |
 | Yes/no questions in that set | Every small model is near chance | 74 items |
 | Robot decisions | nano-robot gets 36 of 55 right. The open 2B model gets 40 | Our own test set. One item is 1.8 points |
 
@@ -294,7 +296,9 @@ The right answer was flights. A threshold of 0.60 accepts this mistake, and 0.70
 
 A higher threshold gives fewer answers, and more of them are right. In the 18-subject test, nano-general was right on 300 of 600 with no threshold. At 0.9 it answered 72 and was right on 70. The other 528 would go to your fallback.
 
-In an easier test, picking the intent once the subject is known, it was right on 320 of 544 with no threshold. At 0.7 it answered 178 and was right on 154.
+In an easier test, picking the intent once the subject is known, it was right on 320 of 544 with no threshold. At 0.7 it answered 178 of the 544 and was right on 154 of those.
+
+Confident wrong answers still happen. A cut-off reduces them and does not remove them: in these two tests, 2 of the 72 and 24 of the 178 answers above the cut-off were wrong.
 
 Your numbers will differ. Measure them.
 
@@ -335,6 +339,8 @@ threshold  answered  right  cost
       0.8         7      7     3
       0.9         7      7     3
 ```
+
+From version 0.5.0, `sparrow-decider eval FILE.csv` prints this kind of table for your own labelled rows, with a word-count classifier beside it.
 
 Ten made-up cases show how the script works. They are far too few to pick a real threshold. Use a few hundred, and look at the mistakes as well as the counts.
 
@@ -443,7 +449,7 @@ print(tools[0].invoke({"text": "I was charged twice", "question": "Which team sh
 
 A pick-one question can choose between a small and a large chat model. Use it only after you have tested it on your own messages.
 
-Try a rule on message length first. On 740 test prompts choosing between Nova Lite and Nova Pro, our fine-tuned router matched Amazon Bedrock Intelligent Prompt Routing's quality at the same cost (0.855 vs 0.853, 95% CI of the difference -0.015 to 0.018). It did not beat it. A prompt-length rule and a TF-IDF model tied too. The 0.853 is Bedrock's choice of model replayed on the same direct answers we scored; as it answered, it scored 0.847. That was a larger model tuned for the task. The bundled model has not been tested on it.
+Try a rule on message length first. In our test a fine-tuned router did no better for the money than a rule on prompt length. That router was a larger model tuned for the task, and it is [in development](/tools/#routers). The bundled model has not been tested on this job.
 
 ```python
 from sparrow_decider.integrations.router import ModelRouter
@@ -500,19 +506,19 @@ except SparrowError as e:
 billing
 ```
 
-The kit's GPU server is being built to accept the same request. A larger model gives different probabilities, so set your thresholds again.
+Our server for larger models, in development, is being built to accept the same request. A larger model gives different probabilities, so set your thresholds again.
 
 **Next:** other kinds of input.
 
 ## 6. Documents, images and audio
 
-**In development.** The open source models read text only and refuse anything else. The rest of this section describes the kit, which cannot be installed yet.
+**In development.** The open source models read text only and refuse anything else. The rest of this section describes [the server](/server/), which cannot be installed yet.
 
 ### Documents
 
 Today, extract the text yourself and send the part that matters. Remember the 512-token limit of the bundled models.
 
-The kit will also pull fields out of a document, such as an invoice number. The method picks a piece of the original text, so the answer is always text that is in the document. It can still be the wrong piece, or too long.
+The server will also pull fields out of a document, such as an invoice number. The method picks a piece of the original text, so the answer is always text that is in the document. It can still be the wrong piece, or too long.
 
 What we measured on 200 SQuAD 2.0 questions, on one A100, one at a time, without fine-tuning:
 
@@ -527,7 +533,7 @@ Very long documents are slow. One long contract took 2.28 s on our server.
 
 ### Images and audio
 
-These results come from the open Gemma 4 E4B decision model running on open source Python code, without fine-tuning, in one run on one L40S. Support in our own server is in development.
+These results come from the open Gemma 4 E4B decision model running on open source Python code, without fine-tuning, in one run on one L40S. They are not results of our server. On 118 image questions our server gave the same answer as that code every time. Our server does not accept audio yet: it answers audio requests with an error.
 
 | Input | Question | Right | Chance | Clips or questions |
 |---|---|---|---|---|
@@ -653,21 +659,21 @@ To flash a real board, follow `docs/quickstart/esp32.md`. That step was not run 
 - [ ] Sensor values outside the range in the spec are handled before the model sees them.
 - [ ] The model version is recorded in the firmware.
 
-**Next:** packs, if you use the kit.
+**Next:** packs.
 
 ## 8. Packs
 
-**In development.** A starter pack is a ready-made set of questions and answers for one job, with suggested thresholds, saved as one signed file. It can also carry a tuned model layer.
+**In development.** A starter pack is a ready-made set of questions and answers for one job, with suggested thresholds, saved as one file that can be signed. It can also carry a tuned model layer.
 
 | File in a pack | What it holds |
 |---|---|
 | `pack.json` | Questions, thresholds, the exact base model version, status |
 | `card.md` | What it is for, limits, evidence |
-| `calibration.json` | Optional. Temperature settings and how they were fitted. If it is missing, the probabilities are uncalibrated |
+| `calibration.json` | Optional. Temperature settings and how they were fitted. If it is missing, read each probability as a score, not as a hit rate |
 | `adapter.safetensors` | Optional. The tuned layer |
 | `SHA256SUMS`, `SHA256SUMS.sig` | Proof that nothing changed since it was signed |
 
-Six starter packs exist, for the kit: support triage, model router, prompt injection screen, agent action check, invoice field checks, and insurance claims intake. All are marked **preview**. Their accuracy has not been measured, and their thresholds are the author's starting guesses. Use them as examples of how to write questions.
+Six starter packs exist. One starter pack has a first result: the support pack's own seven-team question was right on 71.6% of 721 role-played messages, with no fine-tuning. The other five have no accuracy result, and their thresholds are the author's starting guesses. None is signed with a release key yet.
 
 Read a pack's status before you rely on it:
 
@@ -704,7 +710,7 @@ sparrow-nano-general-v1.1
 
 To update:
 
-1. Pin the version you run now, for example `sparrow-decider==0.3.0`.
+1. Pin the version you run now, for example `sparrow-decider==0.5.0`.
 2. Install the new version somewhere else.
 3. Run your saved test cases on both. Compare the answers that changed, one by one.
 4. Set thresholds again if the model changed.
@@ -750,9 +756,9 @@ billing
 
 `sparrow-decider serve` has no login and no encryption. Anyone who can reach its address can use it. Leave it on 127.0.0.1, or put your own proxy with a login in front.
 
-### The kit
+### The server
 
-**In development.** It runs in your own cloud account. We have not yet run the network test that would show no data leaves it, so check this yourself before you send anything sensitive.
+**In development.** We do not host anything. When the server is released, you will run it on your own GPU, in your own cloud account or your own building. We have not yet run the network test that would show no data leaves it, so check this yourself before you send anything sensitive.
 
 What the design says:
 
@@ -813,17 +819,16 @@ Open an issue at https://github.com/sparrow-decider/sparrow-decider/issues with 
 |---|---|
 | Adapter | A small tuned layer added to a base model |
 | Base model | The open model a larger one is built on |
-| Calibrated | Said of a model whose 0.8 answers are right about 80% of the time. We do not claim this for our models |
 | Confidence | The top probability rescaled so that a guess is 0 and certainty is 1 |
-| Console | The kit's web page for trying packs and testing them on your data. In development |
+| Console | A web page for trying packs and testing them on your data. In development |
 | Criteria | In the HTTP format, the options or levels you allow |
 | Decision model | A model that chooses from answers you give it and does not write text |
 | Fallback | What your code does when the model is unsure |
 | Held-out cases | Examples kept aside and never used for tuning, so a test on them is fair |
-| Kit | The commercial product for your own cloud account. In development |
 | Noul | The name for a yes/no question in the HTTP format |
 | p50, p95 | Half the requests finished within the p50 time. 95 in 100 finished within the p95 time |
-| Pack | Questions, thresholds and evidence for one job, saved as one signed file |
+| Pack | Questions, thresholds and evidence for one job, saved as one file that can be signed. In development |
+| Server | Our server for larger open decision models, for your own GPU. In development; it cannot be installed yet |
 | State | The text or readings the question is about |
 | Temperature | A setting that spreads out or sharpens the probabilities. It does not change which answer comes first |
 | Threshold | The lowest probability you will act on |

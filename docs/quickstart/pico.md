@@ -60,8 +60,8 @@ python training/pico_compile.py build greenhouse.json --work runs/pico-greenhous
 
 - **`build`:** trains one MLP per question, prints its agreement with the teacher on held-out
   states, and writes `sparrow_pico_greenhouse.h`.
-- **Labelling time:** about 9,000 labels take about 40 minutes on an Apple M-series GPU, and much
-  less on a CUDA GPU. The script picks CUDA, then Apple's GPU, then the CPU; `--device` overrides it. It can be stopped and
+- **Labelling time:** labelling is the slow step: about 9,000 labels from a 2B model. Use a CUDA GPU if you
+  have one. The script picks CUDA, then Apple's GPU, then the CPU; `--device` overrides it. It can be stopped and
   started again.
 
 ## 3. Use it
@@ -80,10 +80,10 @@ greenhouse_action(&s, p);                  /* probabilities over the options */
 
 `c/examples/specs/rover.json` was compiled from the public 2B. On 600 held-out states:
 
-| Question | pico vs teacher | Teacher vs the rules | pico vs the rules |
-|---|---|---|---|
-| action (5 options) | 97.7% | 94.2% | 94.0% |
-| needs charging | 99.8% | 99.0% | 99.2% |
+| Question | Teacher vs the rules | pico vs the rules |
+|---|---|---|
+| action (5 options) | 94.2% | 94.0% |
+| needs charging | 99.0% | 99.2% |
 
 MEASURED on `sparrow-pico-rover-v1.1` (16 hidden units, 501 parameters for the action question), from
 `bench/results/pico-rover-v1.1.json`. The larger v1.0 build (about 1,500 parameters) scored 94.3% and

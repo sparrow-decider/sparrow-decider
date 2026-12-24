@@ -1,33 +1,33 @@
 {
  "note": "Every number has conditions. Read them at https://sparrowdecider.com/benchmarks/ before you quote one.",
  "name": "Sparrow Decider",
- "released_version": "0.3.0",
+ "released_version": "0.5.0",
  "independence": "Independent project. Not affiliated with Google, AWS or the Strands team.",
- "facts_updated": "2026-12-23",
+ "facts_updated": "2026-12-24",
  "facts": {
   "edge.cpu.nano_general": {
    "wording": "0.53 ms on one server core, for one question with four answers. The median for sparrow-nano-general. 95 in 100 finish within 0.67 ms. A message of about 180 words takes 1.29 ms.",
-   "conditions": "An 11-word message on one core of an Intel Xeon 8488C (AWS c7i.large). One run, no network.",
+   "conditions": "A 12-word message on one core of an Intel Xeon 8488C (AWS c7i.large). One run, no network. Measured with package 0.2.0; the models have not changed since.",
    "page": "/#numbers",
    "label": "MEASURED"
   },
   "edge.cpu.micro_general": {
    "wording": "sparrow-micro-general answers in 0.94 ms at the median on one server core.",
-   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), version 0.2.0, one question with four answers, an 11-word message. One run, no network. 2,000 messages, p95 1.11 ms. About 180 words: 1.16 ms",
+   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), package 0.2.0 (the models have not changed since), one question with four answers, a 12-word message. One run, no network. 2,000 messages, p95 1.11 ms. About 180 words: 1.16 ms",
    "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-22"
   },
   "edge.cpu.tiny_general": {
    "wording": "sparrow-tiny-general takes 39 ms at the median on one server core.",
-   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), version 0.2.0, one question with four answers, an 11-word message. One run, no network. 300 messages, p95 41 ms. About 180 words: 112 ms",
+   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), package 0.2.0 (the models have not changed since), one question with four answers, a 12-word message. One run, no network. 300 messages, p95 41 ms. About 180 words: 112 ms",
    "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-22"
   },
   "edge.cpu.small_general": {
    "wording": "sparrow-small-general takes 127 ms at the median on one server core.",
-   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), version 0.2.0, one question with four answers, an 11-word message. One run, no network. 300 messages, p95 129 ms. About 180 words: 336 ms",
+   "conditions": "One core of an Intel Xeon 8488C (AWS c7i.large), package 0.2.0 (the models have not changed since), one question with four answers, a 12-word message. One run, no network. 300 messages, p95 129 ms. About 180 words: 336 ms",
    "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-22"
@@ -96,7 +96,7 @@
    "date": "2026-12-22"
   },
   "edge.unsure.intent": {
-   "wording": "154 of 178 right, when it accepts only answers at 0.70 or more. With no cut-off it is right on 320 of 544. At 0.70 the other 366 go to your LLM or a person.",
+   "wording": "178 of 544 answered at a cut-off of 0.70, and 154 of those 178 were right. The other 366 go to your LLM or a person. With no cut-off it is right on 320 of 544, and an embedding lookup of about 30 MB on 349 to 351. Confident wrong answers still happen: 24 of the 178 were wrong. A cut-off reduces them and does not remove them.",
    "conditions": "Amazon MASSIVE intent questions with the subject already known, never trained on.",
    "page": "/#numbers",
    "label": "MEASURED"
@@ -124,7 +124,7 @@
   },
   "kit.l40s.peak": {
    "wording": "About 256 four-question requests per second on one L40S.",
-   "conditions": "Same run, with 64 requests in flight. This is the most it handled. At that load half the requests took 249 ms or longer",
+   "conditions": "A run on 21 December 2026 with 64 requests in flight, where half the requests took 249 ms or longer. The build of 23 December peaked at 283, in the comparison rows above",
    "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-21"
@@ -199,12 +199,12 @@
    "label": "MEASURED",
    "date": "2026-12-22"
   },
-  "route.bedrock.tie": {
-   "wording": "On 740 test prompts choosing between Nova Lite and Nova Pro, our fine-tuned router matched Amazon Bedrock Intelligent Prompt Routing's quality at the same cost (0.855 vs 0.853, 95% CI of the difference -0.015 to 0.018). It did not beat it. A prompt-length rule and a TF-IDF model tied too.",
-   "conditions": "740 public benchmark prompts in English, one pair of LLMs, one run. The 0.853 is Bedrock's choice of model replayed on the same direct answers we scored. As it answered, it scored 0.847.",
+  "route.homeground": {
+   "wording": "On a small four-level difficulty test, a router we fine-tuned scored 0.929 against 0.841 for the next of 11 open-weight routers. When we trained it again it scored 0.920, and the lead was no longer clear of zero (95% CI 0.000 to 0.159). We trained on labels made the same way as the test labels, and the others ran without training.",
+   "conditions": "113 test prompts, labels agreed by two LLM graders, one seed each. First run 21 December 2026; retrained 23 December 2026 with the same recipe",
    "page": "/benchmarks/",
    "label": "MEASURED",
-   "date": "2026-12-16"
+   "date": "2026-12-21"
   },
   "ft.time": {
    "wording": "A fine-tune on 12,215 examples took 18 minutes of training on one L40S.",
@@ -215,29 +215,57 @@
   },
   "cal.ece": {
    "wording": "After temperature scaling, expected calibration error was 0.037 on one routing task and 0.053 on another (740 prompts each).",
-   "conditions": "Fine-tuned model. The per-bin check has not been run, so we do not call the probabilities calibrated",
+   "conditions": "Fine-tuned model. The per-bin check has not been run, so read each probability as a score, not as a hit rate",
    "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-21"
   },
   "desk.route.labels0": {
    "wording": "On 1,002 role-played store messages, sparrow-nano-general as shipped picked the right one of ten teams 54.3% of the time.",
-   "conditions": "On the page.",
-   "page": "/use-cases/",
+   "conditions": "ABCD v1.1 by ASAPP Research, MIT licence: 1,002 role-played messages to a made-up online store, ten teams, test set opened once. Not real customer mail. As shipped, no cut-off kept errors under 10%. Always picking the most common team is right 10.0% of the time",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "desk.route.labels50": {
+   "wording": "With 50 labelled messages, tuned nano was right on 65.2% and TF-IDF on 57.3%.",
+   "conditions": "ABCD v1.1 by ASAPP Research, MIT licence: 1,002 role-played messages to a made-up online store, ten teams, test set opened once. Not real customer mail. Mean of three draws of labelled messages. TF-IDF is the better of two word-count classifiers, trained on the same labels. Neither was safe to leave alone at 50 labels: two of three nano runs, and every TF-IDF run, found no safe cut-off",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "desk.route.labels200": {
+   "wording": "With 200 labelled messages, TF-IDF did better: 80.5% right against 77.2% for tuned nano.",
+   "conditions": "ABCD v1.1 by ASAPP Research, MIT licence: 1,002 role-played messages to a made-up online store, ten teams, test set opened once. Not real customer mail. Mean of three draws of labelled messages. TF-IDF is the better of two word-count classifiers, trained on the same labels",
+   "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-23"
   },
   "desk.route.labels1000": {
    "wording": "After tuning on 1,000 labelled messages, nano was right on 87.7%. TF-IDF with the same labels was right on 90.2%.",
-   "conditions": "On the page.",
-   "page": "/use-cases/",
+   "conditions": "ABCD v1.1 by ASAPP Research, MIT licence: 1,002 role-played messages to a made-up online store, ten teams, test set opened once. Not real customer mail. Mean of three draws of labelled messages. TF-IDF is the better of two word-count classifiers, trained on the same labels",
+   "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-23"
   },
   "desk.route.alone1000": {
    "wording": "With 1,000 labels and a cut-off set on them, nano handled 94.8% of the test messages without a person and got 9.4% of those wrong. TF-IDF handled 98.2% and got 8.8% wrong.",
-   "conditions": "On the page.",
-   "page": "/use-cases/",
+   "conditions": "Same test. The cut-off rule aims at no more than 10% wrong. At 200 labels nano missed that aim: 12.7% wrong",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "desk.ready.new": {
+   "wording": "On 220 messages about topics the first version missed, written by a separate AI agent, the ready-made model sent 50 to a team, 4 of them wrongly, and left the rest to a person.",
+   "conditions": "The ready-made model, cut-off 0.90 from a rule fixed beforehand. Used once. No real customer mail. 85 of the 220 fit no team; 2 of those were sent",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "desk.ready.abcd": {
+   "wording": "The ready-made desk model picked the right team for 861 of 1,002 role-played messages. A word-count classifier with the same 1,000 role-played labels got 906.",
+   "conditions": "The ready-made model, cut-off 0.90. This test set had been opened before, so it is a regression check",
+   "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-23"
   },
@@ -285,7 +313,7 @@
   },
   "loss.kit.longdoc": {
    "wording": "One long contract took 2.28 s on our server.",
-   "conditions": "On the page.",
+   "conditions": "One A100, one run, three requests, the last about 12,800 tokens",
    "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-22"
@@ -334,14 +362,189 @@
   },
   "loss.route.threetier": {
    "wording": "Asked to choose among three model sizes, our router lost to a simple TF-IDF model: quality 0.831 against 0.854 at similar cost.",
-   "conditions": "Same 740 prompts. No confidence interval was computed",
+   "conditions": "740 public benchmark prompts in English, one run. No confidence interval was computed",
    "page": "/benchmarks/",
    "label": "MEASURED",
    "date": "2026-12-16"
   },
+  "built.ezhuthu.rank": {
+   "wording": "On 413 gaps it had not seen, the fine-tuned model picked the editors' text 226 times. The same model before fine-tuning did so 172 times.",
+   "conditions": "413 gaps from inscriptions held out of training, scored once. A match is the editors' supplied text, which is expert judgement. Candidates came from an LLM. The editors' text was among the three candidates in 249",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-11-02"
+  },
+  "built.ezhuthu.restorer": {
+   "wording": "With this model ranking, the whole restorer matched the editors on 270 of 413 gaps. Without it, 244.",
+   "conditions": "413 gaps from inscriptions held out of training, scored once. A match is the editors' supplied text, which is expert judgement. Candidates came from an LLM, replayed from a cache. This is not the live app's setup",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-11-02"
+  },
+  "loss.built.ezhuthu.live": {
+   "wording": "The live app also sends hard gaps to a second LLM. That full setup has not been scored on the 413 gaps.",
+   "conditions": "We do not run a hosted copy of this model, so the live app does not use it at present",
+   "page": "/benchmarks/",
+   "label": "SOURCED",
+   "date": "2026-11-04"
+  },
+  "loss.built.ezhuthu.old60": {
+   "wording": "On an older 60-gap test in a request format it was not trained on, it matched 24. A general hosted model matched 27.",
+   "conditions": "Hard gaps only. The difference is not significant (1 against 4 items, p = 0.375)",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-11-02"
+  },
+  "loss.built.ezhuthu.long": {
+   "wording": "On gaps of four or more letters the restorer with this model matched the editors on 14 of 51.",
+   "conditions": "Same run as the whole-restorer row. 51 gaps of four or more letters",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-11-02"
+  },
+  "built.drone.rules": {
+   "wording": "It gives the same answer as its written rules on 11,958 of 12,000 test states. 9 of the misses were less severe than the rules.",
+   "conditions": "Simulated held-out states, half near a threshold. 33 misses were more severe. A check against its own rules, not of the rules. Not a safety system",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "built.drone.cases": {
+   "wording": "The compiled model follows the rules on 27 of 27 hand-picked cases and 997 of 1,000 random states.",
+   "conditions": "Run on a computer",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "loss.built.drone.nano": {
+   "wording": "The general nano-robot model followed the same rules on 4 of 27 cases, which is why this decision is compiled.",
+   "conditions": "sparrow-nano-robot-v1.2, never trained on these thresholds; 372 of 1,000 random states",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.vs.vllm.c1": {
+   "wording": "One at a time, a four-question request took 11.7 to 11.9 ms on our server and 45 to 47 ms on Strands Decider's own vLLM server, with the same model on the same L40S.",
+   "conditions": "One L40S, 23 December 2026, two rounds, each server first once. Their server is Strands Decider's serve-vllm command with vLLM 0.34.0",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.vs.vllm.peak": {
+   "wording": "At its peak our server finished 283 requests a second and the vLLM server 96 to 99.",
+   "conditions": "One L40S, 23 December 2026, two rounds, each server first once. Their server is Strands Decider's serve-vllm command with vLLM 0.34.0",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "loss.kit.vs.vllm.shared": {
+   "wording": "When every request repeats the same 1,000-token state, the vLLM server's cache wins under load: with 32 requests in flight it finished 74 to 80 a second and ours 44. By default our server keeps no cache between requests, and with a repeated state of about 2,000 tokens it was slower even one at a time: 60 ms against 55 to 58 ms.",
+   "conditions": "One L40S, 23 December 2026, two rounds, each server first once. Their server is Strands Decider's serve-vllm command with vLLM 0.34.0. The 2,000-token figures are from another rented L40S on 24 December 2026, with the state cache off",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.vs.vllm.parity": {
+   "wording": "On 500 reference questions our server gave the reference answer on 99.2% and the vLLM server on 99.4%.",
+   "conditions": "One L40S, 23 December 2026, two rounds, each server first once. Their server is Strands Decider's serve-vllm command with vLLM 0.34.0",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "loss.kit.audio": {
+   "wording": "Our server does not accept audio yet. It answers audio requests with an error instead of ignoring the sound.",
+   "conditions": "56 audio requests, all refused",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.image.parity": {
+   "wording": "On 118 image questions our server gave the same answer as the open model's Python code every time.",
+   "conditions": "40 requests, one at a time and 32 in flight. Agreement, not accuracy",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.desk.labels0": {
+   "wording": "With no labelled messages, the larger open model (Gemma 4 E2B decision model) sent 80.8% of 1,002 role-played support messages to the right one of ten teams.",
+   "conditions": "ABCD v1.1 test set, ten teams, role-played messages, one run",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.desk.labels200": {
+   "wording": "Fine-tuned on 200 labelled messages it was right on 87.7%. The word-count classifier with the same labels was right on 80.5%.",
+   "conditions": "Mean of three draws of labelled messages",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.desk.labels1000": {
+   "wording": "Fine-tuned on 1,000 labelled messages it was right on 92.7%. The word-count classifier with the same labels was right on 90.2%.",
+   "conditions": "Mean of three draws. Difference 2.5 points, 95% interval 1.2 to 3.9",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "loss.kit.desk.confident": {
+   "wording": "Without fine-tuning, the larger model was wrong on 8.2% of the answers it gave a probability of 0.9 or more. Set your cut-off on your own messages.",
+   "conditions": "636 of 1,002 answers were at 0.9 or more",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.pack.support": {
+   "wording": "One starter pack has a first result: the support pack's own seven-team question was right on 71.6% of 721 role-played messages, with no fine-tuning.",
+   "conditions": "The 721 messages whose team matches one of the pack's seven. The other five packs have no result",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "loss.edge.order": {
+   "wording": "When we changed only the order of the answers, tiny changed its pick on 34.5% of 200 questions and small on 29.0%. nano and micro changed none.",
+   "conditions": "Version 0.3.0, 200 questions, four orders. tiny and small are marked experimental for this reason",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
+  "kit.vs.vllm.tuned": {
+   "wording": "We then ran the vLLM server in four configurations, three of them tuned in its favour. For requests that do not repeat a long state the gap stayed: a four-question request took 12.7 ms on ours and 42.3 ms on the quickest vLLM run, and the peak was 283 requests a second against 98.",
+   "conditions": "One L40S, 23 to 24 December 2026, two rounds. vLLM at its default and in three tuned configurations that serve-vllm does not expose. The 98 is its default configuration, so tuning did not raise its peak",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-24"
+  },
+  "loss.kit.vs.vllm.single": {
+   "wording": "With one question per request the lead is smaller: 9.4 ms on ours against 15 to 16 ms on the vLLM server. The larger gap is for requests that ask several questions at once.",
+   "conditions": "Same run. 200 single-question requests sent one after another, median time at the client. 15 to 16 ms is the range over all four configurations",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-24"
+  },
+  "kit.cache.shared": {
+   "wording": "With the state cache switched on (it is off by default), the repeated 1,000-token case went from 45 requests a second to 214 with 32 in flight. The vLLM server did 50 to 55 on that machine, and 70 to 80 on the two machines we had used before.",
+   "conditions": "One L40S, 24 December 2026, two rounds, text only. The cache holds 54 to 55 states of about 1,000 tokens in its 1,024 MB limit. Not run on the pinned build of the server",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-24"
+  },
+  "loss.kit.cache": {
+   "wording": "The state cache is off by default and only helps when a whole state repeats. With more distinct states than fit in its memory limit the gain shrank to 53 to 55 requests a second against 46 without it, and with half the traffic sharing a state it was 72 to 82 against 47 to 51. Switching it on can move a probability by up to about 0.025, about as much as batching does.",
+   "conditions": "Same run. Over the limit: 200 distinct states with room for 55, one round. Mixed: half the requests share one state. Not run with adapters, packs, images or audio, nor for longer than about nine minutes",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-24"
+  },
+  "loss.edge.embed": {
+   "wording": "With no labelled examples, a simpler free method does better than nano on the same 18 unfamiliar subjects. Picking the answer whose description is closest to the message in an open embedding model of about 30 MB was right on 414 of 600 requests, and on 428 with the answer's name added. sparrow-nano-general was right on 300. On the intent test it was right on 349 to 351 of 544, against 320.",
+   "conditions": "The open potion-base-8M embedding, about 30 MB, with no training and no labels. The 414 wording was fixed before any score was read; 428 was the first wording of a second run. Other ways of joining the text scored 191 to 406 of 600. Same public test files, one run each, accuracy only",
+   "page": "/benchmarks/",
+   "label": "MEASURED",
+   "date": "2026-12-23"
+  },
   "edge.pkg.size": {
    "wording": "3.4 MB to download, with two models inside. Smaller than any numpy wheel it can use. numpy is the only other package it needs.",
-   "conditions": "Version 0.3.0 on PyPI. Download size, not installed size.",
+   "conditions": "Version 0.5.0 on PyPI. Download size, not installed size.",
    "page": "/#numbers",
    "label": "MEASURED"
   }

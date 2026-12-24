@@ -3,7 +3,7 @@
 What we are working on, without dates. Nothing here is a promise. Released work is in [CHANGELOG.md](CHANGELOG.md).
 
 **Now**
-- Feedback on 0.3.0 and on the [support desk](docs/guides/support-desk.md), our first finished job.
+- Feedback on 0.5.0 and on the [support desk](docs/guides/support-desk.md), our first finished job.
 - A model for English, Tamil and Spanish. It is **not part of any release**. The
   [test plan](training/languages/PLAN.md) and its pass bar were written before training. The first version met five of
   the eight targets and missed three: it was not better than simpler methods on requests it had not trained on in English
