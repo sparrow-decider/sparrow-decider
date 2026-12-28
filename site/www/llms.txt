@@ -2,7 +2,7 @@
 
 > Sparrow is a decision model small enough to call like a function: you write the question and the answers you allow, and it picks one, with a probability for each, inside your own program. It is open source, runs on a CPU and needs no server, account or network. An LLM writes text. A decision model chooses from the answers you give it.
 
-Released version: 0.5.0. Independent project. Not affiliated with Google, AWS or the Strands team.
+Released version: 0.5.1. Independent project. Not affiliated with Google, AWS or the Strands team.
 
 Install: `pip install sparrow-decider`
 

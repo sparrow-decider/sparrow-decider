@@ -1,7 +1,7 @@
 {
  "note": "Every number has conditions. Read them at https://sparrowdecider.com/benchmarks/ before you quote one.",
  "name": "Sparrow Decider",
- "released_version": "0.5.0",
+ "released_version": "0.5.1",
  "independence": "Independent project. Not affiliated with Google, AWS or the Strands team.",
  "facts_updated": "2026-12-24",
  "facts": {
@@ -544,7 +544,7 @@
   },
   "edge.pkg.size": {
    "wording": "3.4 MB to download, with two models inside. Smaller than any numpy wheel it can use. numpy is the only other package it needs.",
-   "conditions": "Version 0.5.0 on PyPI. Download size, not installed size.",
+   "conditions": "Version 0.5.1 on PyPI. Download size, not installed size.",
    "page": "/#numbers",
    "label": "MEASURED"
   }

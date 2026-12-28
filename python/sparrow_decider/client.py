@@ -19,6 +19,7 @@ import os
 import random
 import socket
 import ssl
+import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -347,6 +348,8 @@ def connect(target: Any = None, **options: Any) -> Any:
             options.setdefault("api_key", os.environ["SPARROW_API_KEY"])
     if is_url(target):
         return RemoteDecider(target, **options)
+    if isinstance(target, str) and re.match(r"[A-Za-z][A-Za-z0-9+.-]*://", target):
+        raise ValueError(f"{target!r} is not an address this package can call: a server URL starts with http:// or https://")
     if options:
         raise TypeError(f"{', '.join(sorted(options))}: only for a server URL, not a local model")
     return Decider.load(None if target is None else os.fspath(target))

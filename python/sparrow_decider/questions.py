@@ -53,6 +53,8 @@ def options(q: Mapping[str, Any]) -> tuple[str, list[tuple[str, str]]]:
         if not isinstance(crit, dict) or not 2 <= len(crit) <= 255:
             raise ValueError("a choice question needs criteria: {name: description}, at least 2 (at most 255)")
         opts = [(str(k), content(v)) for k, v in crit.items()]
+        if any(not n.strip() for n, _ in opts):
+            raise ValueError("an option has an empty name; give each option a name")
         if len({n for n, _ in opts}) != len(opts):  # 1 and "1": one name on the wire, so one name here too
             raise ValueError("two options have the same name once written as text; give each option its own name")
         return kind, opts
@@ -108,8 +110,9 @@ def yes_no_question(question: str, yes: str | None = None, no: str | None = None
 
 
 def choice_question(question: str, opts: Mapping[str, str] | Iterable[str]) -> dict[str, Any]:
-    if isinstance(opts, str):
-        raise ValueError("options must be a list of names or a dict {name: description}, not one string")
+    if opts is None or isinstance(opts, (str, bytes)):
+        raise ValueError("options must be a list of names or a dict {name: description}, not "
+                         + ("None" if opts is None else "one string"))
     if not isinstance(opts, Mapping):
         names = [str(o) for o in opts]
         if len(set(names)) != len(names):
@@ -119,6 +122,6 @@ def choice_question(question: str, opts: Mapping[str, str] | Iterable[str]) -> d
 
 
 def score_question(question: str, levels: Iterable[str]) -> dict[str, Any]:
-    if isinstance(levels, (str, Mapping)):
+    if levels is None or isinstance(levels, (str, bytes, Mapping)):
         raise ValueError("levels must be a list of 2-10 descriptions, lowest first")
     return {"type": "score", "instructions": question, "criteria": list(levels)}

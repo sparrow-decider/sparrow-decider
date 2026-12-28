@@ -179,7 +179,12 @@ I need to get to Delhi on Monday morning
   without other: technical 0.45 | with other: other 0.59
 ```
 
-An "other" option helps, but it will not catch everything. Keep a threshold as well.
+An "other" option helped on these two messages. It will not catch everything, and it can make things worse:
+when a tester added a described catch-all to a list of tools, it took requests away from the right tools and
+still missed requests that fitted nothing. The threshold is the safer start: an unsure answer is the nearest thing to a
+"none of these" that you get. It is not a reliable one, and a tuned model is more sure on off-topic text, not
+less: `sparrow-decider tune` and `eval` take `--off-topic FILE.csv` and count how many such rows come back
+sure. If you add an "other" option, check both ways on your own rows with `sparrow-decider eval`.
 
 ### Describe the levels of a score
 
@@ -209,7 +214,7 @@ The first answer is badly wrong and has a very high probability. A high probabil
 - [ ] One decision per question. Split "is it urgent and about billing?" into two.
 - [ ] Options do not overlap. If two people would choose differently, rewrite them.
 - [ ] Every option has a short description in the words users write.
-- [ ] There is an "other" option if a message might fit none.
+- [ ] A message that fits none is handled: by the threshold, or by an "other" option you have checked on your own rows.
 - [ ] The facts needed are in the text you send. The model cannot look anything up.
 - [ ] Sensor readings are one per line, as `battery: 6%`, and go to `nano-robot`.
 - [ ] Long text is cut to the part that matters. The bundled models read the first 512 tokens (roughly 350 to 400 English words) and ignore the rest, with a warning.
@@ -470,7 +475,7 @@ The last answer shows a limit: the router reads only the newest message, so a sh
 
 ### Over HTTP
 
-Start a local server. It holds one model, has no login and no encryption, and is meant for development. Keep it on 127.0.0.1.
+Start a local server. It holds one model and has no login and no encryption, so keep it on 127.0.0.1. Behind a proxy it can run as a small service on one machine; the "Run it as a service" guide in the repository has a systemd unit and a container file.
 
 ```bash
 sparrow-decider serve --port 8000
@@ -800,7 +805,7 @@ Work through these in order, and stop when it is good enough:
 
 1. Look at the probability. If it is low, raise the threshold and let the fallback take it.
 2. Rewrite the option descriptions with the words in the message that failed.
-3. Add an "other" option.
+3. Add an "other" option, and check with `sparrow-decider eval` that it helps on your rows.
 4. Turn a yes/no question into pick one, with a description for each side.
 5. Try another model. Use `nano-robot` for readings, and a larger model for varied text.
 6. Give that question to an LLM or a trained classifier. For some questions this is the right end point.

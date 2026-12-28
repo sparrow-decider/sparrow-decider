@@ -16,8 +16,8 @@ import sys
 import time
 from importlib.metadata import version
 
-THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
-               "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS")
+from . import THREAD_VARS  # noqa: F401 - kept here too, for code that reads bench.THREAD_VARS
+
 CHILD = "_SPARROW_BENCH_ONE_THREAD"
 
 MESSAGE = "I was charged twice for order 1182, I want my money back"

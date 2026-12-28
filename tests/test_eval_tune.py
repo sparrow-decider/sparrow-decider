@@ -265,7 +265,7 @@ def test_eval_through_a_server_gives_the_same_counts(tmp_path, report):
 
 
 @pytest.mark.parametrize("args,why", [
-    (["eval", "no-such.csv"], "No such file"), (["eval", "{f}", "-o", "billing=x", "-o", "shipping=y"], "not one of the answers"),
+    (["eval", "no-such.csv"], "there is no file at no-such.csv"), (["eval", "{f}", "-o", "billing=x", "-o", "shipping=y"], "not one of the answers"),
     (["eval", "{f}", "--cutoff", "1.5"], "between 0 and 1"), (["eval", "{f}", "--model", "nope"], "no model 'nope'"),
     (["tune", "{f}", "--out", "sparrow-mine"], "kept for the released models"),
     (["tune", "{f}", "--out", "my model"], "cannot be a model name"),
@@ -384,11 +384,12 @@ def test_tune_says_plainly_when_the_word_count_classifier_is_ahead_or_tuning_did
 def test_eval_says_plainly_when_the_word_count_classifier_is_ahead(report):
     r = {**report, "word_count": {"held_apart": 20, "learned_from": 60, "sparrow_right": 9, "word_count_right": 18,
                                   "ahead": "word-count classifier", "gap_is_clear": True, "seed": 0}}
-    out = ev.render(r)
+    out = ev.render(r).split("Beside a lookup")[0]           # the word-count section; the sections after it have their own tests
     assert "The word-count classifier is ahead on these rows." in out and "can be chance" not in out
     assert "a word-count classifier is the better tool for this job" in out
     r["word_count"].update(sparrow_right=18, word_count_right=17, ahead="sparrow", gap_is_clear=False)
-    assert "Sparrow is ahead on these rows." in ev.render(r) and "With 20 rows a gap of this size can be chance" in ev.render(r)
+    out = ev.render(r).split("Beside a lookup")[0]
+    assert "Sparrow is ahead on these rows." in out and "With 20 rows a gap of this size can be chance" in out
 
 
 def test_a_name_saved_by_tune_is_found_exactly_and_released_names_still_resolve(models):

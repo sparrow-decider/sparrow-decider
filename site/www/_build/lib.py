@@ -303,7 +303,7 @@ def page(path, title, desc, body, og="og.png", og_alt="Sparrow Decider", extra="
 <footer class="foot"><div class="wrap">
 <div class="fcols">
 <div class="fbrand"><a class="brand" href="/" aria-label="Sparrow Decider, home">{logo}</a>
-<p class="muted">Small models for the small decisions in your software.</p>{install_button("btn slim")}</div>
+<p class="muted">Small models for the small decisions in agentic workflows.</p>{install_button("btn slim")}</div>
 <div><h2>Product</h2><ul>{col(pick("use-cases/", "models/", "quickstart/", "pricing/"))}{"".join(f'<li><a href="/{h}">{t}, in development</a></li>' for h, t in DEVNAV)}</ul></div>
 <div><h2>Learn</h2><ul>{col(pick("how-it-works/", "guide/", "benchmarks/", "limits/", "faq/"))}</ul></div>
 <div><h2>Project</h2><ul>{ext(REPO, "GitHub")}{ext(PYPI, "PyPI")}{ext(HF, "Hugging Face")}{col(pick("about/", "contact/"))}</ul></div>

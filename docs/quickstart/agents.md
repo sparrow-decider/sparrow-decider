@@ -10,7 +10,8 @@ Use Sparrow for the small, frequent calls an agent makes, and keep the LLM for o
 dangerous, with a high probability. Use fixed rules and a person there. Plain yes/no questions are their
 weakest kind; see [Limits](../limits.md).
 
-Always handle "unsure". It is the normal way to hand a case to something stronger.
+Always handle "unsure". It is the normal way to hand a case to something stronger. It does not catch every
+request that fits no tool: read [the cut-off for routing](#the-cut-off-for-routing) before you rely on it.
 
 ## As a plain function
 
@@ -31,6 +32,44 @@ print(route("will it rain in Paris tomorrow?"), route("hmm"))     # weather ask_
 Every integration below takes `decider=`: a decider, a model name, a server URL, or nothing for the
 default model.
 
+**Requests that fit no tool.** Do not add a described `escalate` or `none_of_these` answer to the list. A
+tester building an agent tried it on made-up requests: the catch-all took in-scope requests away from their
+tools and still missed out-of-scope ones, and a cut-off with no such answer handed the out-of-scope requests on.
+No words describe "everything else", and these models match words. Use the cut-off, as `route()` does above:
+an unsure result is the escalation. To compare the two ways on your own
+requests without writing a script, keep examples and test rows in two CSV files and run
+`sparrow-decider eval examples.csv --test test.csv`: see [Your own data](../guides/your-own-data.md).
+
+### The cut-off for routing
+
+**The default cut-off is too low for picking a tool.** `route()` above uses it, and it falls as the list of
+tools grows: about 0.49 for 7 tools. A blind tester ran 70 made-up requests through 7 tools, 10 of them out of
+scope (their data and their harness, not ours):
+
+| Method | Right tool | Wrong tool | Out-of-scope requests handed over, of 10 |
+|---|--:|--:|--:|
+| Model, default cut-off (0.49) | 44 | 11 | 4 |
+| Model, `min_probability=0.7` | 39 | 2 | 8 |
+| Lookup with 5 examples per tool, its own 0.90 cut-off (experimental) | 35 | 0 | 10 |
+| Model tuned on 42 rows, default cut-off | 51 | 16 | 2 |
+| Model tuned on 42 rows, `min_probability=0.7` | 50 | 8 | 7 |
+
+At the default cut-off 11 of the 55 tool calls were wrong, and 6 of the 10 out-of-scope requests got a tool
+("What is the capital of Australia" went to a product tool at 0.77). A higher cut-off, or the lookup with
+examples at 0.90, did better there, and both handed more requests to the LLM. That is one tester and 70 rows.
+So:
+
+- Pass a cut-off of your own, `choose(..., min_probability=0.7)` or higher, and choose it on your own requests.
+- For the lookup: `choose(text, question, TOOLS, method="lookup", examples={"weather": ["will it rain", ...]})`.
+  It is [experimental](../limits.md#the-experimental-lookup).
+- **A tuned model is more sure on requests that fit no tool, not less.** The tester's tuned model was wrong at
+  0.98 on one. [What we measured](../limits.md#text-that-fits-no-answer-and-tuned-models).
+- Score the out-of-scope requests too. `eval` refuses a label that is not a tool name, such as `handover`, so
+  put those requests in a file of their own with a `text` column:
+  `sparrow-decider eval examples.csv --test test.csv --off-topic out-of-scope.csv`. The report counts how many
+  of them come back sure at each cut-off. Without it, the cut-off table sees in-scope requests only: the
+  tester's showed 0 wrong at 0.70, and with the out-of-scope requests there were 2.
+
 ## LangChain
 
 `pip install "sparrow-decider[langchain]"`
@@ -46,6 +85,9 @@ print(chain.invoke("I was charged twice and want a refund"))      # billing
 
 tools = sparrow_tools()     # for llm.bind_tools(tools) or an agent
 ```
+
+**LangGraph** needs no extra: call `choose` in the function you pass to `add_conditional_edges`. A short example
+that runs is in the [LangGraph guide](../guides/langgraph.md).
 
 ## LlamaIndex
 

@@ -5,7 +5,8 @@
 
     r = d.choose("User: I was charged twice, I want my money back", "Which tool fits this request?",
                  {"flights": "search and book flights", "refunds": "refund a payment", "weather": "forecasts"})
-    r.value, r.probability, r.unsure         # value is None when the model is unsure
+    r.value, r.probability, r.unsure         # value is None when the model is unsure: there is a default
+                                             # cut-off (0.60 for three answers); r.best is the top answer
 
     d.ask("User: I was charged twice", {     # several questions at once, wire format
         "refund": {"type": "noul", "instructions": "Is the user asking for money back?"},
@@ -37,12 +38,12 @@ from .client import (AsyncDecider, RemoteDecider, SparrowAPIError, SparrowConnec
 from .engine import Encoder, PointerHead, branch_roles, softmax
 from .friendly import Friendly
 from .questions import HEADERS, NOUL_DEFAULT, check_questions, check_state  # noqa: F401
-from .questions import content as _content, options as _options
+from .questions import content as _content, kind_of as _kind_of, options as _options
 from .results import Answers, Choice, Score, YesNo, decide
 from .static import StaticModel
 from .tokenizer import BPETokenizer
 
-__version__ = "0.5.0"
+__version__ = "0.5.1"
 __all__ = ["Decider", "RemoteDecider", "AsyncDecider", "connect", "connect_async", "yes_no", "choose", "score",
            "Answers", "YesNo", "Choice", "Score", "decide", "SparrowError", "SparrowAPIError",
            "SparrowConnectionError", "SparrowTimeout", "available_models", "add_model", "__version__"]
@@ -53,6 +54,11 @@ DEFAULT_MODEL = "sparrow-nano-general-v1.1"
 
 LIMITS_URL = "https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md#the-order-of-the-answers"
 EXPERIMENTAL = ("sparrow-tiny-", "sparrow-small-")
+LOOKUP_URL = "https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md#the-experimental-lookup"
+MODELS_URL = "https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/models.md#maths-threads"
+# What limits the threads of the maths library numpy uses. Read when numpy loads, so set before Python starts.
+THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+               "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS")
 _warned: set[str] = set()
 
 # What a model file may hold. The largest released model is 47 MB; these leave room and still stop a
@@ -258,6 +264,23 @@ def _same_bytes(a: str, b: str) -> bool:
 
 
 _LAZY = ("encoder.embeddings.tok_embeddings.weight", "emb.weight")
+_OUTSIDE: dict = {"skip_file_prefixes": (_HERE,)} if sys.version_info >= (3, 12) else {}   # a warning points at the caller's line
+
+
+def _caller_level() -> int:
+    """The stacklevel of the first frame outside this package, for Python before 3.12 (no skip_file_prefixes)."""
+    frame, level = sys._getframe(1), 1
+    while frame is not None and os.path.abspath(frame.f_code.co_filename).startswith(_HERE):
+        frame, level = frame.f_back, level + 1
+    return level
+
+
+def _threads_hint() -> str:
+    """One more sentence for the two larger models on a machine with many cores and no thread limit set."""
+    if (os.cpu_count() or 1) <= 4 or any(os.environ.get(v) for v in THREAD_VARS):
+        return ""
+    return (f". It can also be several times slower than it should be on this machine's {os.cpu_count()} cores, because the "
+            f"maths library starts a thread for each: set OPENBLAS_NUM_THREADS=1 (or 4) before Python starts. See {MODELS_URL}")
 
 
 def _dequant(z: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
@@ -294,6 +317,9 @@ class Decider(Friendly):
         self.tok = tok
         self.name = cfg.get("name", "sparrow_decider")
         self.temps = cfg.get("temperature_by_kind", {})
+        self._tuned_note = False       # set once this object has said that it was asked a question it was not tuned on
+        self.path: str | None = None   # the file it was loaded from, when it came from one
+        self._lookup = None            # the experimental lookup over this model's table, made on first use
         self.static = StaticModel(cfg, weights, static_vocab) if cfg.get("arch") in ("static", "pico") else None
         if self.static:
             return
@@ -327,14 +353,15 @@ class Decider(Friendly):
                 tok = BPETokenizer(vocab, tk["merges"], added, keep, vocab["[CLS]"], vocab["[SEP]"], vocab["[PAD]"])
                 d = cls(cfg, weights, tok)
             d._self_check()
+            d.path = path
         except (KeyError, IndexError, TypeError, ValueError, AttributeError, ArithmeticError, MemoryError) as e:
             raise _bad(path, f"its parts do not fit together ({type(e).__name__}: {e})") from None
         if d.name.startswith(EXPERIMENTAL) and d.name not in _warned:
             _warned.add(d.name)
             warnings.warn(f"{d.name} is experimental: its answer can change when only the order of the answers changes. "
                           "In our test of 200 questions, each asked in four orders, tiny changed its pick on 34.5% and "
-                          f"small on 29.0%; nano and micro changed none. See {LIMITS_URL}", UserWarning, stacklevel=2,
-                          **({"skip_file_prefixes": (_HERE,)} if sys.version_info >= (3, 12) else {}))
+                          f"small on 29.0%; nano and micro changed none. See {LIMITS_URL}" + _threads_hint(),
+                          UserWarning, stacklevel=2, **_OUTSIDE)
         return d
 
     def _self_check(self) -> None:
@@ -413,6 +440,8 @@ class Decider(Friendly):
             raise ValueError("local Sparrow models read text only: no images, audio or packs; use a server for those")
         check_state(state)
         check_questions(questions)
+        if self.cfg.get("tuned") and not self._tuned_note:
+            self._note_other_question(questions)
         started = time.perf_counter()
         if self.static:
             text, limit = _content(state), self.static.max_len
@@ -440,6 +469,56 @@ class Decider(Friendly):
         return Answers(out, model=self.name, latency_ms=round((time.perf_counter() - started) * 1000, 2))
 
     __call__ = ask
+
+    def _note_other_question(self, questions: Mapping[str, dict]) -> None:
+        """Warn, once for this object, when a tuned model is asked something other than what it was tuned on."""
+        tuned = self.cfg["tuned"]
+        if not isinstance(tuned, dict) or not tuned.get("question") or not tuned.get("options"):
+            return
+        want = set(map(str, tuned["options"]))
+        for q in questions.values():
+            crit = q.get("criteria")
+            if _kind_of(q) != "choice":
+                what = "asks a yes/no question" if _kind_of(q) == "noul" else "asks for a score"
+            elif set(map(str, crit)) != want:
+                what = "gives it other answers"
+            elif _content(q.get("instructions")) != str(tuned["question"]).strip():
+                what = "asks another question"
+            else:
+                continue
+            self._tuned_note = True
+            names = ", ".join(list(map(str, tuned["options"]))[:8]) + (", ..." if len(want) > 8 else "")
+            start = self.cfg.get("tuned_from") or "the model it was tuned from"
+            warnings.warn(f"{self.name} was tuned for one question, {tuned['question']!r}, with the answers {names}. This call "
+                          f"{what}, which its tuning report does not cover: the answer may be confident and wrong. "
+                          f"Use {start} for anything else.", UserWarning, stacklevel=3 if _OUTSIDE else _caller_level(), **_OUTSIDE)
+            return
+
+    def _other_method(self, method: str, state: Any, question: str, options: Any, examples: Any) -> Any:
+        """choose(..., method="lookup"): EXPERIMENTAL, see sparrow_decider.lookup. The model itself is not run."""
+        if method != "lookup":
+            raise ValueError(f'method must be "lookup" or left out, not {method!r}')
+        from . import lookup as lk
+        from .friendly import _plain
+        from .questions import choice_question
+        check_state(state)
+        q = choice_question(question, options)
+        try:
+            check_questions({"q": q})
+        except ValueError as e:
+            raise _plain(e) from None
+        if self._lookup is None:
+            self._lookup = lk.Lookup.of(self)
+        if "lookup" not in _warned:
+            _warned.add("lookup")
+            warnings.warn('method="lookup" is experimental. It picks the answer whose description is nearest to the text in '
+                          "this model file's embedding table: the model is not run and the question is not read. With "
+                          "sparrow-nano-general it was measured on one public set (365 of 600 right, against 300 for the "
+                          "model as shipped). An answer counts as sure at 0.90 or above unless you pass min_probability. It can be "
+                          "wrong with a high probability. Its settings and results may change in any release. Check it on "
+                          f"your own rows with sparrow-decider eval. See {LOOKUP_URL}", UserWarning,
+                          stacklevel=2 if _OUTSIDE else 4, **_OUTSIDE)      # the line that called choose()
+        return lk.answer(self._lookup, state, {n: d for n, d in _options(q)[1]}, examples)
 
     def _warn_long(self, what: str) -> None:
         warnings.warn(f"{self.name}: {what}. Put the facts that matter in a shorter state.", stacklevel=4)
@@ -494,7 +573,11 @@ def choose(state: Any, question: str, options: Mapping[str, str] | Iterable[str]
     There is a default cut-off even when you pass none: 0.70 for two options, 0.60 for three, 0.55 for four,
     towards 0.40 for many. Below it `value` is None and `unsure` is True; `best` always holds the top answer and
     `or_else(x)` gives `value`, or `x` when unsure. Pass `min_probability` to set your own (0 always answers).
-    `model` names another model to ask, such as one saved by `sparrow-decider tune --out NAME`."""
+    `model` names another model to ask, such as one saved by `sparrow-decider tune --out NAME`.
+
+    EXPERIMENTAL: `method="lookup"` picks the answer nearest to the text in the model file's own embedding table
+    and does not run the model; `examples={answer: [texts]}` adds labelled texts with no training step. It warns
+    once, and its cut-off is 0.90 unless you pass `min_probability`. Without `method` nothing changes."""
     return _one(model).choose(state, question, options, **kw)
 
 

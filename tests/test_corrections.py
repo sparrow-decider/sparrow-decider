@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLI = [sys.executable, "-m", "sparrow_decider.cli"]
 ENV = {k: v for k, v in os.environ.items() if not k.startswith(("SPARROW_", "_SPARROW_"))}
 NANO = os.path.join(os.path.dirname(sparrow_decider.__file__), "models", "sparrow-nano-general-v1.1.sparrow")
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 
 
 def read(*path):
@@ -60,9 +60,9 @@ def renamed(path, name):
 def test_the_version_is_the_same_everywhere():
     assert sparrow_decider.__version__ == VERSION
     assert f'\nversion = "{VERSION}"\n' in read("pyproject.toml")
-    assert f'version: "{VERSION}"' in read("CITATION.cff") and 'date-released: "2026-12-24"' in read("CITATION.cff")
+    assert f'version: "{VERSION}"' in read("CITATION.cff") and 'date-released: "2026-12-28"' in read("CITATION.cff")
     first = re.search(r"^## (.+)$", read("CHANGELOG.md"), re.M)[1]
-    assert first == f"{VERSION} (2026-12-24)", "the changelog's first entry is the released version, with its date"
+    assert first == f"{VERSION} (2026-12-28)", "the changelog's first entry is the released version, with its date"
     assert "Unreleased" not in read("CHANGELOG.md")
     assert run("--version").stdout.strip() == f"sparrow-decider {VERSION}"
     for card in ("nano-general", "nano-robot", "micro-general", "tiny-general", "small-general", "pico-rover"):

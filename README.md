@@ -17,6 +17,14 @@ Sparrow is a decision model small enough to call like a function: you write the 
 you allow, and it picks one, with a probability for each, inside your own program. It needs no server, GPU,
 account or network.
 
+**Where it fits, stated narrowly.** Use it where a 30 MB embedding table or torch cannot go, and when you have
+only a few labelled rows per answer. At 5 rows per answer (50 role-played support messages, ten teams) the
+tuned model was right on 65.2% and a word-count classifier with the same labels on 57.3%. At 100 rows per
+answer the word-count classifier was ahead, 90.2% to 87.7%. Where a 30 MB embedding model can be installed,
+lookup in it is right more often with no training: 414 to 428 of 600 against nano's 300.
+`sparrow-decider eval rows.csv` prints the word-count result beside the model's on your own rows, and
+`sparrow-decider sort inbox.csv --options answers.txt --out sorted.csv` sorts a file of unlabelled rows.
+
 ```bash
 pip install sparrow-decider        # Python 3.10 or newer; numpy is the only dependency
 sparrow-decider bench              # times it on your CPU and scores 600 test requests, in a few seconds
@@ -49,6 +57,8 @@ tools = {"flights": "search and book flights", "refunds": "refund a payment",
          "weather": "forecasts for a city", "calendar": "create or move meetings"}
 r = choose(message, "Which tool fits this request?", tools)
 print(r.or_else("ask a person"), r.probability)      # refunds 0.9782
+# r.value is "refunds" here. It is None when the top answer is below the default cut-off (0.55 for four
+# answers): r.best then still holds the top answer, and print(r) says why.
 ```
 
 An LLM writes text. A decision model chooses from the answers you give it. When Sparrow is unsure, `r.value` is
@@ -64,7 +74,9 @@ if weak.unsure:                                      # weak.value is None: 0.530
     print("unsure, top answer:", weak.best, weak.probability)      # unsure, top answer: feature_request 0.5305
 ```
 
-Pass `min_probability=` to set your own cut-off; `min_probability=0` always answers.
+Pass `min_probability=` to set your own cut-off; `min_probability=0` always answers. If a script fails with a
+`TypeError` that names `NoneType`, this is the reason: it used `r.value` on an unsure result. `print(r)` on such a
+result adds a line that says so.
 
 **Do not use it for** general yes/no judgement, long text, or approving commands, payments or deletions.
 
@@ -101,12 +113,19 @@ print(team.value, "|", urgency.label, "|", upset.value)      # billing | right n
 ```
 
 **From the command line.** `sparrow-decider demo` shows three decisions, `sparrow-decider doctor` checks the
-install, `sparrow-decider ask --help` has examples, and `sparrow-decider eval` and `tune` work on a file of your
-own labelled rows ([below](#measure-it-on-your-own-data)).
+install, `sparrow-decider ask --help` has examples, `sparrow-decider eval` and `tune` work on a file of your
+own labelled rows, and `sparrow-decider sort` writes an answer beside every row of an unlabelled file
+([below](#measure-it-on-your-own-data)). `ask`, `eval`, `tune` and `sort` take the same flags for the question
+and the answers: `--question` (or `--choice`), `-o "name=description"` and `--options FILE`.
 
 **From another process.** `sparrow-decider serve --port 8000` puts one of these small models behind HTTP on
 your own machine, and `connect("http://127.0.0.1:8000")` asks it with the same calls. The server has no sign-in. By
 default only programs on the same computer can reach it; `--host 0.0.0.0` opens it to everyone on your network.
+`GET /health` is the health check, `GET /metrics` gives request counts, and `--access-log` prints a line for each
+request. [Run it as a service](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/guides/run-as-a-service.md)
+has a systemd unit and a container file, and
+[Offline install](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/guides/offline-install.md)
+covers a machine with no network.
 
 **In your framework.** Optional extras, each with an example that the tests run:
 [LangChain](https://github.com/sparrow-decider/sparrow-decider/blob/main/examples/langchain_routing.py),
@@ -139,24 +158,95 @@ to a team, 4 of them wrongly, and left the rest to a person.
 
 ## Measure it on your own data
 
-The numbers above are ours. `sparrow-decider eval` gives you yours, from a CSV file with the columns `text` and
-`label`, with nothing more to install and nothing to write:
+The numbers above are ours. If you have a spreadsheet of messages, this is the shortest path to yours. Save it as
+a CSV file with a column called `text`. Every step is one command; nothing is sent anywhere and nothing more is
+installed.
+
+**1. Sort it, with no labels.** `sparrow-decider sort` writes the same file with three columns added: `answer`,
+`probability`, and `unsure` (yes when the probability is below the cut-off, so a person looks at that row). It
+prints how many rows it answered and how many it left for a person.
+
+```bash
+sparrow-decider sort inbox.csv --options answers.txt --out sorted.csv     # answers.txt: one name=description on each line
+```
+
+How many rows come back unsure varies widely with the task, and a row marked sure can be wrong: on one tester's
+made-up messages with five answers, 49 of 60 rows were marked sure and 9 of those were wrong. So label a few rows
+and run `sparrow-decider eval` on them first (step 3): it shows how many answered rows are wrong at each cut-off.
+
+Do not add a described "other" or "none of these" answer to catch rows that fit nothing: when we tried that on
+made-up requests it made results worse. Leave it out. `unsure = yes` is the nearest thing to a "none of these"
+that you get, and it is not a reliable one: on a made-up set of ours the model as shipped marked 3 of 20
+off-topic messages as sure, and a tuned model 18 to 20 of 20 (step 4).
+[What we measured](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md#text-that-fits-no-answer-and-tuned-models)
+
+**2. Label a few rows and use them as examples (experimental).** Put the rows you have labelled in a second
+file with the columns `text` and `label`. No training step, no model file:
+
+```bash
+sparrow-decider sort inbox.csv --examples labelled.csv --options answers.txt --out sorted-examples.csv
+```
+
+This does not run the model. It is a lookup in the embedding table the model file already holds, with your rows
+added to each answer, and its cut-off is 0.90. What we measured, on two tasks from one public set (Amazon
+MASSIVE, 60 and 18 answers): with 2 to 5 example rows per answer the lookup was level with tuning the model
+(within 1 point); from 10 rows per answer tuning was ahead, by 1.5 points at 10 and by 2.5 to 3.5 at 25. Rows
+at or above 0.90 were right 92 to 98% of the time in each of 40 runs, and on average those were 15 to 24% of
+rows with 60 answers and 32 to 42% with 18; the rest came back unsure. In an independent check on the 600
+benchmark requests, one draw of 20 gave 89.4%. 0.90 does not mean 90% on your rows.
+[What the lookup is, and its limits](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md#the-experimental-lookup)
+
+**3. Score it on your labelled rows.** `sparrow-decider eval` reads a CSV file with the columns `text` and
+`label`:
 
 ```bash
 printf 'text,label\n"I was charged twice for one order",billing\n"Where is my parcel? It was due on Tuesday",shipping\n' > rows.csv
 sparrow-decider eval rows.csv -o "billing=charges, payments, refunds" -o "shipping=parcels, delivery, tracking"
+sparrow-decider eval labelled.csv --test test.csv --options answers.txt   # your own split: learn from one file, score on the other
 ```
 
 It prints how many rows are right when the model always answers and, for several cut-offs, how many rows it
 answers and how many of those are right, so accuracy never stands without coverage. It lists the wrong answers
 the model gave at a probability of 0.70 or more. From 40 labelled rows on, it holds one row in four apart and
-prints a word-count classifier's count on those rows beside the model's, and says which is ahead.
+prints a word-count classifier's count on those rows beside the model's, and says which is ahead. With fewer
+than 40 rows the report is reduced: the word-count classifier and the table of arms are left out, because the
+held-apart part would be under 10 rows, and each row is scored by the lookup with the other rows as examples
+in their place. If your columns have other names, say which: `--text-column body --label-column bucket`.
 
-`sparrow-decider tune rows.csv --out desk-v1` tunes the default model on your rows, in numpy, on your computer.
-It needs at least 40 labelled rows. It reports the held-apart rows before and after tuning, again beside the
-word-count classifier, and says so plainly when that classifier is ahead. The tuned model then loads by name:
-`--model desk-v1` on the command line, `choose(..., model="desk-v1")` in Python. To try it on the 535 role-played
-messages of the support desk example, from that folder of the clone:
+From 0.5.1 the report also sets the experimental lookup beside the model, with and without your labelled rows
+as examples, and ends with every arm on the held-apart rows, the best one, and the smallest arm within 2 points
+of it. Read that as a prompt to look, not a guarantee: in the experiment behind it, picking the arm with the
+best held-apart score did not beat simply tuning the default model on 13 of 14 small sets (12 of them made up
+by us). On the 600 benchmark requests the lookup is right on 365 where the model as shipped is right on 300; on
+the 80 made-up rows of our own tests (in the repository, not in the package) it is behind, 64 to 74.
+
+**4. Tune, from 40 labelled rows.** `sparrow-decider tune labelled.csv --out desk-v1` tunes the default model
+on your rows (40 or more: the two-row `rows.csv` above is refused), in numpy, on your computer, and prints a line on stderr after each of its six passes. It reports the
+held-apart rows before and after tuning, again beside the word-count classifier, and says so plainly when that
+classifier is ahead. With `--test test.csv` it tunes on every row and reports on your test rows. The tuned
+model then loads by name: `--model desk-v1` on the command line, `choose(..., model="desk-v1")` in Python, and
+it carries its question and answers:
+
+```bash
+sparrow-decider sort inbox.csv --model desk-v1 --out sorted-tuned.csv     # with the model that tune saved
+```
+
+**A tuned model is more sure on text unlike its training rows, not less.** Every row it learned from had an
+answer, so it gives one to text that fits none, and its unsure mark is not a reliable "none of these". On one
+made-up set of ours (5 answers, 60 rows to tune on, 20 off-topic messages, 3 tunings) 18 to 20 of the 20
+off-topic messages came back sure after tuning, against 3 before; at a cut-off of 0.90, 4 to 8 still did. Two
+blind testers saw the same on their own made-up data. The `tune` report prints this warning. Test it on your
+own rows: put messages that fit no answer in a CSV file with a `text` column, and `tune` and `eval` count how
+many come back sure at each cut-off:
+
+```bash
+sparrow-decider tune labelled.csv --off-topic off-topic.csv --out desk-v1 --overwrite
+sparrow-decider eval labelled.csv --off-topic off-topic.csv --options answers.txt
+```
+
+[What we measured, and what helped](https://github.com/sparrow-decider/sparrow-decider/blob/main/docs/limits.md#text-that-fits-no-answer-and-tuned-models)
+
+To try tuning on the 535 role-played messages of the support desk example, from that folder of the clone:
 
 ```bash
 sparrow-decider tune extra-messages.csv --out ./desk-v1.sparrow

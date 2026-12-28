@@ -243,13 +243,21 @@ def target_path(out: str | os.PathLike) -> tuple[str, str, bool]:
 
 def tune_rows(texts: Sequence[str], labels: Sequence[str], out: str | os.PathLike,
               options: Mapping[str, str] | Sequence[str] | None = None, *, question: str | None = None,
-              model: str | None = None, seed: int = 0, overwrite: bool = False, progress=None, source: str = "") -> dict:
+              model: str | None = None, seed: int = 0, overwrite: bool = False, progress=None, source: str = "",
+              test_texts: Sequence[str] | None = None, test_labels: Sequence[str] | None = None, test_source: str = "",
+              off_topic: Sequence[str] | None = None, off_topic_source: str = "") -> dict:
     """Hold one row in four apart, tune on the others, save the tuned model at `out` and report how the starting
     model, the tuned model and a word-count classifier did on the held-apart rows.
 
     `out` is a name (the model then loads with connect(name) and --model name) or a path to a .sparrow file.
     `model` is the model to start from: nano-general (the default) or micro-general. Raises ValueError with what
-    to fix; nothing is saved then."""
+    to fix; nothing is saved then.
+
+    Your own split: with `test_texts` and `test_labels` no row is held apart. The model is tuned on every row of
+    `texts`, and the report is on the test rows.
+
+    `off_topic` is a list of texts that fit no answer: report["off_topic"] then counts how many of them come back
+    sure at each cut-off, before and after tuning. A tuned model is MORE sure on such text: see report["warning"]."""
     from . import _resolve, __version__
     from . import evaluate as ev
     if len(texts) != len(labels):
@@ -257,7 +265,10 @@ def tune_rows(texts: Sequence[str], labels: Sequence[str], out: str | os.PathLik
     if len(texts) < MIN_ROWS:
         raise ValueError(f"tuning needs at least {MIN_ROWS} labelled rows, to tune on some and hold the others apart; "
                          f"there are {len(texts)}. 200 or more is better.")
-    opts, origin = ev.settle_options(options, labels)
+    own_split = test_texts is not None
+    if own_split and (test_labels is None or len(test_texts) != len(test_labels) or not len(test_texts)):
+        raise ValueError("tune needs one label for each test text, and at least one test row")
+    opts, origin = ev.settle_options(options, [*labels, *test_labels] if own_split else labels)
     question = question or ev.QUESTION
     path, name, by_name = target_path(out)
     if os.path.exists(path) and not overwrite:
@@ -271,20 +282,29 @@ def tune_rows(texts: Sequence[str], labels: Sequence[str], out: str | os.PathLik
             raise ValueError(f"the name {name!r} already loads {taken}. Choose another --out name.")
     base_path = _resolve(model)
     base = Decider.load(base_path)
+    base._tuned_note = True                                    # asked its new question below: not the misuse that note is for
     names = list(opts)
+    rows = len(texts)
+    if own_split:                                              # learn from every row given, report on the test rows
+        seen = set(texts)
+        again = sum(1 for t in test_texts if t in seen)
+        texts, labels = [*texts, *test_texts], [*labels, *test_labels]
     y = np.array([names.index(x) for x in labels])
-    held = ev.hold_out(y, seed)
+    held = np.arange(len(y)) >= rows if own_split else ev.hold_out(y, seed)
     learn, apart = np.where(~held)[0], np.where(held)[0]
     learn_texts, apart_texts = [texts[i] for i in learn], [texts[i] for i in apart]
     tr, weights, temperature, _, _ = tune(base, question, opts, learn_texts, [labels[i] for i in learn], seed, progress)
     before = ev.probabilities(base, apart_texts, question, opts)
+    off_before = ev.probabilities(base, off_topic, question, opts) if off_topic else None
     wc = ev.word_count_scores(texts, y, held, len(names))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     notes = {"question": question, "options": opts, "rows": int(len(learn)), "held_apart": int(len(apart)), "seed": seed,
              "package": __version__}
     save(tr, weights, temperature, base_path, path, name, notes)
     try:
-        after = ev.probabilities(Decider.load(path), apart_texts, question, opts)     # the file itself, as a program will load it
+        saved = Decider.load(path)                                                    # the file itself, as a program will load it
+        after = ev.probabilities(saved, apart_texts, question, opts)
+        off_after = ev.probabilities(saved, off_topic, question, opts) if off_topic else None
     except Exception:
         os.remove(path)
         raise
@@ -292,10 +312,18 @@ def tune_rows(texts: Sequence[str], labels: Sequence[str], out: str | os.PathLik
     right_before, right_after = before.argmax(1) == ya, after.argmax(1) == ya
     default = ev.default_min_probability(len(names))
     ahead, clear = ev.compare(right_after, wc)
+    off = {}
+    if off_topic:
+        tops = {"before": off_before.max(1), "after": off_after.max(1)}
+        off = {"off_topic": {"file": off_topic_source, "rows": len(off_topic),
+                             "cutoffs": ev.off_topic_counts(tops, [default, *ev.CUTOFFS, *ev.OFF_TOPIC_CUTOFFS]),
+                             "sure": ev.off_topic_sure(off_topic, off_after, names, default)}}
     return {
         "package": __version__, "file": source, "saved": path, "name": name, "loads_by_name": by_name, "saved_bytes": os.path.getsize(path),
-        "started_from": base.name, "question": question, "answers": opts, "answers_from": origin,
-        "rows": len(texts), "learned_from": int(len(learn)), "held_apart": int(len(apart)), "seed": seed,
+        "started_from": base.name, "started_from_tuned": bool(base.cfg.get("tuned")), "question": question, "answers": opts, "answers_from": origin,
+        "rows": rows, "learned_from": int(len(learn)), "held_apart": int(len(apart)), "seed": seed,
+        "split": "yours" if own_split else "one row in four", "test_file": test_source if own_split else None,
+        "test_rows_also_in_learn": again if own_split else None,
         "before": {"right": int(right_before.sum()),
                    "cutoffs": ev.cutoff_table(before.max(1), right_before, [default, *ev.CUTOFFS])},
         "after": {"right": int(right_after.sum()),
@@ -305,6 +333,7 @@ def tune_rows(texts: Sequence[str], labels: Sequence[str], out: str | os.PathLik
         "tuning_helped": bool(right_after.sum() > right_before.sum()),
         "ahead": {"first": "tuned model", "second": "word-count classifier", "level": "level"}[ahead],
         "gap_is_clear": clear,
+        "warning": ev.TUNED_WARNING, **off,
     }
 
 
@@ -313,21 +342,30 @@ def render(r: Mapping) -> str:
     from . import evaluate as ev
     h, names = r["held_apart"], list(r["answers"])
     b, a, w = r["before"]["right"], r["after"]["right"], r["word_count"]["right"]
+    mine = r.get("split") == "yours"
+    kind = "test" if mine else "held-apart"
     lines = [
         f"sparrow-decider tune: {os.path.basename(r['file']) or 'your rows'}, tuned on this machine, just now. No network was used.",
         "",
         f"  package     sparrow-decider {r['package']}",
-        f"  start       {r['started_from']}, the model before tuning",
-        f"  rows        {r['rows']} with a text and a label: {r['learned_from']} to learn from, {h} held apart and never used in tuning",
+        f"  start       {r['started_from']}, the model before tuning"
+        + (". It was tuned before: if these rows are the ones it learned from then, the counts below flatter it"
+           if r.get("started_from_tuned") else ""),
+        (f"  rows        {r['learned_from']} with a text and a label, all used in tuning; {h} test rows from "
+         f"{os.path.basename(r.get('test_file') or '') or 'your test rows'}, never used in tuning" if mine else
+         f"  rows        {r['rows']} with a text and a label: {r['learned_from']} to learn from, {h} held apart and never used in tuning"),
         f"  question    \"{r['question']}\"",
         f"  answers     {len(names)}: " + ev._wrap(names, "              "),
         "",
-        f"Right answers on the {h} held-apart rows, always answering",
+        f"Right answers on the {h} {kind} rows, always answering",
         f"  before tuning            {b:>5} of {h}",
         f"  after tuning             {a:>5} of {h}",
         f"  word-count classifier    {w:>5} of {h}    learned from the same {r['learned_from']} rows (TF-IDF and logistic regression, numpy)",
         "",
     ]
+    if mine and r.get("test_rows_also_in_learn"):
+        lines += [f"  {r['test_rows_also_in_learn']} of the {h} test rows have a text that is also among the rows tuned on: those rows flatter",
+                  "  the tuned model and the word-count classifier. Take them out of one of the two files for a fair count.", ""]
     if not r["tuning_helped"]:
         lines.append(f"  Tuning did not help on these rows: {a} right after, {b} before. The file is saved, but nothing here says it is")
         lines.append("  better than the model you started from.")
@@ -340,14 +378,21 @@ def render(r: Mapping) -> str:
                   *ev.chance_note(h, r["gap_is_clear"])]
     else:
         lines.append(f"  The tuned model and the word-count classifier are level on these rows: {a} right each.")
-    lines += ["", "The tuned model with a cut-off, on the same held-apart rows",
+    lines += ["", f"The tuned model with a cut-off, on the same {kind} rows",
               *ev.render_cutoffs(r["after"]["cutoffs"], h, r["default_cutoff"]),
+              *(ev.render_off_topic(r["off_topic"], {"before": "before tuning", "after": "after tuning"}, r["default_cutoff"])
+                if r.get("off_topic") else []),
+              "", *ev._para(ev.TUNED_WARNING + ("" if r.get("off_topic") else " " + ev.TUNED_ADVICE), ""),
               "", f"Saved: {r['saved']} ({r['saved_bytes'] / 1e6:.2f} MB)",
+              (f"  It learned from all {r['learned_from']} rows of {os.path.basename(r['file']) or 'your file'}; the {h} test rows are not in it."
+               if mine else f"  It learned from the {r['learned_from']} rows only: the {h} held-apart rows are not in it."),
               "  It is tuned for this one question with these answers. Use the model you started from for anything else.",
               "  Score it only on rows it did not learn from. To use it:"]
     ref = r["name"] if r["loads_by_name"] else _shorter(r["saved"])
     lines += [f"    sparrow-decider eval other-rows.csv --model {ref}",
               "        the question and the answers are stored in the model, so eval needs no -o",
+              f"    sparrow-decider sort new-rows.csv --model {ref} --out sorted.csv",
+              "        rows with no label: adds the answer, its probability and whether it is unsure to each row",
               f"    choose(text, question, answers, model={ref!r})",
               "        in Python, with the same question and the same answers"]
     return "\n".join(lines)
@@ -363,16 +408,33 @@ def _shorter(path: str) -> str:
 def main(a) -> int:
     """The `tune` verb."""
     import sys
+    import time
     from . import evaluate as ev
     if getattr(a, "url", None):
         raise ValueError("tune changes a model file on this computer; it cannot take --url")
     target_path(a.out)                                         # a bad name fails before the file is read
-    texts, labels, left_out = ev.read_rows(a.file)
+    texts, labels, left_out = ev.read_rows(a.file, getattr(a, "text_column", None), getattr(a, "label_column", None))
     options = ev.read_options(a.option, a.options)
-    show = sys.stderr.isatty() and not a.json
-    bar = (lambda k, n: print(f"\rtuning: step {k} of {n}", end="\n" if k == n else "", file=sys.stderr, flush=True)) if show else None
+    bar = None
+    if not getattr(a, "quiet", False):                         # progress goes to stderr, so --json on stdout stays clean
+        started = time.monotonic()
+
+        def bar(k, n):
+            print(f"tuning: pass {k} of {n} done, {time.monotonic() - started:.0f} s so far", file=sys.stderr, flush=True)
+
+        print(f"tuning: {len(texts)} rows, {len(options) or len(set(labels))} answers, {FOLDS + 1} passes; one line for each. "
+              "This takes seconds for a hundred rows and can take minutes for thousands.", file=sys.stderr, flush=True)
+    test = {}
+    if getattr(a, "test", None):                               # your own split: tune on every row of FILE.csv, report on --test
+        if os.path.exists(a.test) and os.path.exists(a.file) and os.path.samefile(a.test, a.file):
+            raise ValueError(f"--test is the file to tune on ({a.file}). A count on the rows a model learned from says nothing: give "
+                             "two files, or leave --test out and tune holds one row in four apart")
+        t_texts, t_labels, _ = ev.read_rows(a.test, getattr(a, "text_column", None), getattr(a, "label_column", None))
+        test = {"test_texts": t_texts, "test_labels": t_labels, "test_source": os.fspath(a.test)}
+    if getattr(a, "off_topic", None):
+        test.update(off_topic=ev.read_off_topic(a.off_topic, getattr(a, "text_column", None)), off_topic_source=os.fspath(a.off_topic))
     report = tune_rows(texts, labels, a.out, options, question=a.question, model=a.model, seed=a.seed,
-                       overwrite=a.overwrite, progress=bar, source=os.fspath(a.file))
+                       overwrite=a.overwrite, progress=bar, source=os.fspath(a.file), **test)
     report["rows_left_out"] = {k: left_out[k] for k in ("no_text", "no_label")}
     print(json.dumps(report, indent=1, ensure_ascii=False) if a.json else render(report))
     return 0

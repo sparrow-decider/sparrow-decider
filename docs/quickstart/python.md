@@ -28,6 +28,8 @@ upset = d.yes_no(message, "Is the user upset?")
 print(tool.value, tool.probability)    # refunds 0.9795
 print(urgency.label, urgency.value)    # right now 1.7702
 print(upset.unsure, upset.p_yes)       # True 0.3803
+# upset.value is None: 0.62 for "no" is below the default cut-off of 0.70, so the answer is unsure.
+# Any result can be unsure. Use .best for the top answer or .or_else(x) for a fallback; print(r) says why.
 ```
 
 `from sparrow_decider import choose, score, yes_no` gives the same calls on the default model, without
@@ -74,6 +76,11 @@ The default minimum is 40% of the way from chance to certainty: 0.70 for yes/no 
 your-rows.csv` prints, for several cut-offs, how many of your rows are answered and how many of those are right
 ([Your own data](../guides/your-own-data.md)). `min_probability=0` always answers, so `value` is never `None`.
 
+**If your script fails with `TypeError: unsupported format string passed to NoneType.__format__`**, or with
+another error that names `NoneType`, it formatted or compared `r.value` on an unsure result. `print(r)` shows the
+result, and for an unsure one it adds a line with the probability, the cut-off that was applied (also in
+`r.min_probability`) and what to use instead.
+
 `if d.yes_no(...):` raises a `TypeError` on purpose, because an unsure answer is neither yes nor no.
 Use `.value` or `.or_else(False)`.
 
@@ -108,8 +115,25 @@ The calls are the same. Only `connect` changes. The server keeps its terminal bu
 Stop the server with Ctrl+C.
 
 ```bash
-sparrow-decider serve --port 8000          # one local model, for development
+sparrow-decider serve --port 8000          # one local model, on this computer only; no sign-in and no TLS
 ```
+
+| Route | What it gives |
+|---|---|
+| `POST /v1/systemone` | answers; the body is `{"state": ..., "questions": {...}}` |
+| `GET /health` | `{"status": "ok", "model": ..., "version": ...}`. Use it as the health check; `GET /` gives the same |
+| `GET /metrics` | requests by HTTP status and seconds spent since the start, in the Prometheus text format |
+| `GET /v1/packs` | always empty: this server loads no packs |
+
+The route is called `/v1/systemone` because the request and the answer follow Strands Decider's contract of that
+name, so a client written for one works with the other. The server is small on purpose: one model, one process,
+no sign-in and no TLS. It is fit for a program on the same computer and, behind a proxy, as a small service on
+one machine; [Run it as a service](../guides/run-as-a-service.md) says how and where it stops.
+
+The server prints its start line and then nothing, unless you start it with `--access-log`: then it prints one
+line on stderr for each request, with the time, the client address, the method, the path, the status, the bytes
+sent and the milliseconds. The line never holds the text that was sent or the answer. A unit file, a container
+file and the limits are in [Run it as a service](../guides/run-as-a-service.md).
 
 ```python
 from sparrow_decider import SparrowError, connect
@@ -214,14 +238,39 @@ sparrow-decider doctor                   # check the install; add --url to check
 sparrow-decider models
 sparrow-decider ask $'battery: 6%\nfront_obstacle_m: 7.0' --model nano-robot \
     --choice "What next?" -o "continue=keep driving toward the goal" -o "dock=go back to the charging dock"
-cat message.txt | sparrow-decider ask - --yes-no "Is this about a refund?" --url http://127.0.0.1:8000
-sparrow-decider serve --port 8000
+cat message.txt | sparrow-decider ask - --choice "Which team?" -o "billing=charges, refunds" -o "travel=flights, hotels" \
+    --url http://127.0.0.1:8000
+sparrow-decider serve --port 8000        # add --access-log for one line on stderr for each request
 sparrow-decider eval rows.csv -o "billing=charges, refunds" -o "shipping=parcels, delivery"   # score your own labelled rows
 sparrow-decider tune rows.csv --out desk-v1      # tune on them; then --model desk-v1 loads the result
+sparrow-decider tune rows.csv --out desk-v1 --options answers.txt --question "Which team should handle this?"
+sparrow-decider sort inbox.csv --options answers.txt --out sorted.csv    # rows with no label: adds answer, probability, unsure
+sparrow-decider sort inbox.csv --model desk-v1 --out sorted-tuned.csv    # the same, with the tuned model
+sparrow-decider sort inbox.csv --examples labelled.csv --out sorted-examples.csv   # experimental: labelled rows as examples, no training
+sparrow-decider eval examples.csv --test test.csv                        # your own split: learn from one file, score on the other
 ```
 
-`eval` and `tune` read a CSV file with the columns `text` and `label`: see [Your own data](../guides/your-own-data.md).
+**If you have a spreadsheet and no code,** the shortest path is `sort` with no labels, then `sort --examples`
+with a few labelled rows, then `eval`, then `tune` from 40 rows:
+[Your own data](../guides/your-own-data.md#the-shortest-path-if-you-have-a-spreadsheet). `sort --examples` is an
+experimental lookup that does not run the model; its cut-off is 0.90, and the guide gives what was measured.
+
+`ask`, `eval`, `tune` and `sort` take the same flags for the question and the answers: `--question` (or
+`--choice`), `-o "name=description"` once for each answer, or `--options FILE` with one `name=description` on
+each line. A flag that a command does not have is answered with the nearest one it does have.
+
+`eval` and `tune` read a CSV file with the columns `text` and `label`, or the ones you name with `--text-column`
+and `--label-column`; `sort` needs the `text` column only: see [Your own data](../guides/your-own-data.md). `eval`,
+`tune`, `sort`, `serve` and `bench` limit the maths library to one thread unless you set a limit yourself: see
+[Maths threads](../models.md#maths-threads).
 In the JSON that `ask` prints, `"unsure": true` means the top answer is below the default cut-off.
+
+**Rows that fit none of the answers.** Do not add a described "other" or "none of these" answer for them: in a
+trial on made-up requests that made results worse. Leave it out and read an unsure result as "this may fit
+none of them": `r.value is None`, or `unsure = yes` in the file that `sort` writes. That reading has a limit:
+text unlike anything in your answers can still come back sure, and a tuned model does this far more often than
+the shipped one. See [Limits](../limits.md#text-that-fits-no-answer-and-tuned-models), and check your own
+off-topic rows with `--off-topic`.
 
 Write line breaks as `$'...\n...'` or pipe the text in: inside plain quotes the shell passes `\n` as two
 characters.

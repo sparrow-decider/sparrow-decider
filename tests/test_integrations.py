@@ -258,6 +258,7 @@ def test_mcp_over_stdio_to_a_remote_model(url):
     assert [t.name for t in tools] == ["sparrow_choose", "sparrow_yes_no", "sparrow_score"]
     assert json.loads(good.content[0].text)["answer"] == "billing"
     assert (getattr(bad, "is_error", None) or getattr(bad, "isError", None)) and bad.content[0].text
+    assert "at least 2" in bad.content[0].text, "the caller is told why: " + bad.content[0].text
 
 
 # ---- every example runs ------------------------------------------------------------------------
@@ -266,13 +267,15 @@ def test_mcp_over_stdio_to_a_remote_model(url):
     ("quickstart.py", None, "refunds"), ("openai_router.py", None, "large-model (chosen)"),
     ("langchain_routing.py", "langchain_core", "billing takes: I was charged twice"),
     ("llamaindex_router.py", "llama_index.core", "from the travel docs"),
+    ("langgraph_routing.py", "langgraph", "unsure, so your chat model takes: hmm"),
     ("strands_tools.py", "strands.decisions", "{'team': 'billing'}"), ("mcp_client.py", "mcp", '"answer": "billing"')])
 def test_example(name, needs, want):
     if needs:
         pytest.importorskip(needs)
     p = subprocess.run([sys.executable, os.path.join(ROOT, "examples", name)], capture_output=True, text=True,
                        timeout=60, env=ENV)
-    assert p.returncode == 0 and want in p.stdout, p.stdout + p.stderr
+    # mcp 2.4 writes JSON with no space after the colon, older versions with one
+    assert p.returncode == 0 and want.replace(": ", ":") in p.stdout.replace(": ", ":"), p.stdout + p.stderr
 
 
 def test_remote_example(url):

@@ -10,6 +10,7 @@ Sparrow Decider is in beta. The version number is `0.MINOR.PATCH`.
 | Commands, their flags, `ask` JSON output and exit codes | Same |
 | `POST /v1/systemone` request and answer shapes | Fields may be added. Existing ones follow the rule above |
 | Integrations (`sparrow_decider.integrations`) | Same intent, but a framework can force a quicker change |
+| `choose(..., method="lookup", examples=...)`, `--method lookup`, `--examples`, the lookup rows of `eval`, and `sparrow_decider.lookup` | **Experimental** (new in 0.5.1). They can change or go in any release, a patch release included. Without them nothing changes |
 | Anything else, including `engine`, `static`, `tokenizer` and `_names` | Internal. It can change at any time |
 
 A security fix may break this rule. The changelog will say so.

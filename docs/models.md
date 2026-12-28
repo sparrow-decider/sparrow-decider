@@ -77,6 +77,42 @@ editors supplied. That is expert judgement, and it may not be what the stone sai
 - Weights: Apache-2.0. Training texts come from the [DHARMA project](https://dharmalekha.info) (ERC grant 809994) and the
   editors of each edition, mostly CC BY-SA 4.0.
 
+## Maths threads
+
+numpy hands matrix products to a maths library (OpenBLAS in the Linux wheels), and that library starts one
+thread for each core it sees. For these small models the threads cost more than they save.
+
+What we measured, in a python:3.12-slim container with 14 cores on an Apple-silicon laptop, numpy 2.5.5. A
+container on a laptop is not a publishable speed, and none of this was measured on bare metal:
+
+| Work | Default threads | `OPENBLAS_NUM_THREADS=1` | `OPENBLAS_NUM_THREADS=4` |
+|---|---|---|---|
+| One answer from `tiny-general` (experimental), four answers | 485 ms | 47 ms | 36 ms |
+| One `nano-general` answer, four answers | 0.4 ms | 0.3 ms | not measured |
+| `sparrow-decider tune` on 535 rows with 11 answers, 0.5.0 | 3 min 20 s, 38 CPU-minutes | 17 s | not measured |
+| The same `tune` with 0.5.1, which sets the limit itself | 13 s | | |
+
+What the package does about it:
+
+- `sparrow-decider eval`, `tune`, `serve` and `bench` limit the maths library to one thread. They do it by starting
+  themselves again with the limit set, because numpy reads it when it loads. If you set `OPENBLAS_NUM_THREADS`,
+  `OMP_NUM_THREADS`, `MKL_NUM_THREADS` or `VECLIB_MAXIMUM_THREADS` yourself, your value is kept.
+- In your own Python program the package does not change the limit: other code in your process may rely on the
+  threads. For `tiny-general` and `small-general`, and for `tune_rows()` called from Python, set
+  `OPENBLAS_NUM_THREADS=1` (or 4 for the two larger models) in the environment before Python starts. Setting it
+  after numpy is imported has no effect.
+- On a machine with more than four cores and no limit set, loading `tiny-general` or `small-general` adds this
+  advice to its warning, and `sparrow-decider doctor` has a "maths threads" line.
+
+`nano` and `micro` answers are not affected in a way that matters: the difference above is 0.1 ms.
+
+## Removing the package
+
+`pip uninstall sparrow-decider` removes the package and the two models inside it. It leaves the folder
+`~/.cache/sparrow-decider` (or the folders in `$SPARROW_MODELS`), which holds only what you put there: models
+saved by `sparrow-decider tune --out NAME` and files added with `sparrow-decider models --add`. Delete that folder
+to remove them. To remove one model, delete its `.sparrow` file. The package writes nowhere else.
+
 ## Limitations
 
 - **Order of the answers:** tiny and small can change their pick when the answers are listed in another order.
